@@ -1,0 +1,37 @@
+# SAB-063: Settings
+
+| Lane | Priority | Size | Target | Depends on |
+|---|---|---|---|---|
+| C Student app and gamification | P2 | S (under 1 h) | Day 3 | SAB-007 |
+
+Feature: C-18. Spec: [03-student-app.md](../spec/03-student-app.md#c-18-settings-p2), [06-architecture.md](../spec/06-architecture.md#motion-d-33-c-18), [08-api-and-events.md](../spec/08-api-and-events.md#xp-boards-goals-settings-and-attendance-c-02-c-09-to-c-18-b-17-b-18). Board: [BOARD.md](BOARD.md).
+
+## Goal
+
+Motion (Auto, Calm, Full), sound (off by default), and leave the boards.
+
+## Build
+
+- Backend: the collections, endpoints, events and worker steps for C-18, by their names in [07-data-model.md](../spec/07-data-model.md) and [08-api-and-events.md](../spec/08-api-and-events.md).
+- Frontend: the student screens in the linked section of [03-student-app.md](../spec/03-student-app.md), mobile first from 360 px wide.
+- Tests: one check of the main path on a phone-sized window, and unit tests for any rule (XP, caps, stars, board order).
+
+## Acceptance criteria
+
+- [ ] Motion (Auto, Calm, Full), sound (off by default), and leave the boards
+- [ ] It behaves as the linked spec section says, including its empty, loading and error states.
+- [ ] Every query filters by schoolId, and a teacher reaches only their own classes.
+- [ ] If a DTO changed, the client is generated again and the app builds.
+- [ ] New UI words follow the glossary in [01-product.md](../spec/01-product.md) and pass the house checker.
+
+## Files
+
+- frontend/src/student/ (the screens of this feature)
+- backend/ (the feature folder or worker consumer for this area)
+
+## Notes for your AI agent
+
+- Read CLAUDE.md (SAB-002), then this ticket and the linked spec sections.
+- Never write a Quran verse, a hadith, an Arabic dua or a ruling from memory. Quran text comes only from the Tanzil file, by surah and ayah.
+- Demo people and places are fictional. Students earn achievements; a teacher opens a subtopic.
+- Keep to the scope of this ticket. Name any gap you find in the spec instead of guessing.

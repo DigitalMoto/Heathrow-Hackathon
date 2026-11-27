@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Sabaq team briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+:root { --ink:#17302d; --muted:#5a6d6a; --brand:#0e5a52; --brand-soft:#e7f1ef; --gold:#b98a2e; --gold-soft:#f8f1e2; --line:#d3e0dd; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-size: 9.4pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 15mm 16mm 16mm; position: relative; page-break-after: always; overflow: hidden; }
+.page:last-child { page-break-after: auto; }
+.foot { position: absolute; left: 16mm; right: 16mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 7.8pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.6mm; }
+h2 { font-size: 16pt; color: var(--brand); margin: 0 0 3mm; padding-bottom: 1.6mm; border-bottom: 2px solid var(--gold); }
+h3 { font-size: 10.6pt; color: var(--brand); margin: 3.4mm 0 1.2mm; }
+p { margin: 0 0 2mm; }
+ul, ol { margin: 0 0 2mm; padding-left: 5mm; }
+li { margin: 0 0 0.8mm; }
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 2.6mm; font-size: 8.5pt; }
+th, td { text-align: left; vertical-align: top; padding: 1.1mm 1.6mm; border-bottom: 1px solid var(--line); }
+th { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+pre { font-family: Menlo, Consolas, monospace; font-size: 8pt; background: #f3f7f6; border: 1px solid var(--line); border-radius: 2mm; padding: 2.2mm 3mm; margin: 1mm 0 2.4mm; white-space: pre-wrap; }
+code { font-family: Menlo, Consolas, monospace; font-size: 8.2pt; }
+.lead { font-size: 10.4pt; color: var(--muted); margin-bottom: 3mm; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.5mm; }
+.card { border: 1px solid var(--line); border-radius: 2.5mm; padding: 2.4mm 3.2mm; background: #fff; }
+.card h3 { margin-top: 0; }
+.note { background: var(--gold-soft); border-left: 3px solid var(--gold); padding: 2.2mm 3.2mm; margin: 1.6mm 0 2.6mm; }
+.flow { list-style: none; padding: 0; margin: 1.5mm 0 3mm; display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; counter-reset: s; }
+.flow li { counter-increment: s; border: 1px solid var(--line); border-radius: 2.5mm; padding: 2.6mm 3.2mm 2.6mm 11.5mm; position: relative; background: #fff; min-height: 16mm; margin: 0; }
+.flow li::before { content: counter(s); position: absolute; left: 3mm; top: 2.6mm; width: 6mm; height: 6mm; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: 8.6pt; display: flex; align-items: center; justify-content: center; }
+.flow li b { display: block; color: var(--brand); margin-bottom: 0.6mm; }
+.box { border: 1px solid var(--brand); border-radius: 2.5mm; padding: 2.2mm 3mm; background: var(--brand-soft); font-size: 8.6pt; }
+.box b { color: var(--brand); display: block; margin-bottom: 0.5mm; }
+.box.gold { border-color: var(--gold); background: var(--gold-soft); }
+.box.gold b { color: #7d5a14; }
+.tier { display: inline-block; min-width: 9mm; text-align: center; background: var(--brand); color: #fff; border-radius: 1.2mm; font-weight: 600; font-size: 8pt; padding: 0.2mm 1mm; }
+.cover { background: var(--brand); color: #fff; padding: 0; }
+.cover svg.pattern { position: absolute; inset: 0; width: 210mm; height: 297mm; }
+.cover .inner { position: absolute; inset: 0; padding: 34mm 22mm 26mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .ar { font-family: Amiri, "Geeza Pro", serif; font-size: 64pt; color: #e2bd6d; line-height: 1; direction: rtl; text-align: left; }
+.cover h1 { font-size: 46pt; margin: 4mm 0 5mm; letter-spacing: -0.5pt; }
+.cover .tag { font-size: 14pt; line-height: 1.4; max-width: 140mm; color: #e9f3f1; }
+.cover .meta { font-size: 10.5pt; color: #cfe3df; border-top: 1px solid rgba(226,189,109,0.6); padding-top: 4mm; }
+.cover .meta b { color: #fff; font-weight: 600; }
+.small { font-size: 8.2pt; color: var(--muted); }
+.tight { font-size: 8.6pt; line-height: 1.38; }
+.tight table { font-size: 7.9pt; }
+.tight h3 { margin: 2.4mm 0 1mm; }
+.tight .lead { font-size: 9.6pt; margin-bottom: 2.2mm; }
+.tight pre { font-size: 7.6pt; }
+.tight .box { font-size: 7.9pt; padding: 1.8mm 2.6mm; }
+.tight .small { font-size: 7.6pt; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <svg class="pattern" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="star" width="21" height="21" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#e2bd6d" stroke-opacity="0.16" stroke-width="0.5">
+          <rect x="5.5" y="5.5" width="10" height="10"/>
+          <rect x="5.5" y="5.5" width="10" height="10" transform="rotate(45 10.5 10.5)"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="210" height="297" fill="url(#star)"/>
+  </svg>
+  <div class="inner">
+    <div>
+      <div class="ar">سبق</div>
+      <h1>Sabaq</h1>
+      <p class="tag">A learning platform for UK evening and weekend madrasahs. Teachers set and mark work. Each student's curriculum, Next up list, stars and class boards update from the results.</p>
+    </div>
+    <div class="meta">
+      <b>Team briefing, 3-day hackathon</b><br>
+      27 November 2026<br>
+      Three people, three lanes, 67 tickets. The spec, the plan and the tickets are in the team folder.
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2>What we build and why</h2>
+  <p class="lead">Sabaq gives an evening or weekend madrasah one place to set, mark and follow work, and gives each student a phone app that always says what to do next.</p>
+
+  <h3>The problem</h3>
+  <p>A UK madrasah runs classes 2 to 5 times a week after school and at weekends, often with mixed ages grouped by level. Quran reading, Tajweed and hifz are taught out loud, one child at a time. No national syllabus exists, so each madrasah sets its own.</p>
+  <p>The tools we found (IBEAMS, OurMadrasah, MadrasaSIMS and QuranRecord, by their own descriptions) cover attendance, fees, parent messages and recitation logs. We found no product that gives each student a personal curriculum, or that makes steady practice rewarding for children.</p>
+
+  <h3>What Sabaq does</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3>Teacher app (desktop and tablet)</h3>
+      <ul>
+        <li>Lessons and questions tagged by subject, topic and subtopic.</li>
+        <li>Homework and exams set to a class or to chosen students.</li>
+        <li>Marking, including recitation heard in class or recorded on the phone.</li>
+        <li>A heatmap of mastery across students, subjects, topics and subtopics, and a heatmap of classes.</li>
+        <li>Each student's curriculum, with focus points, exceptions and overrides.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Student app (a phone-first PWA)</h3>
+      <ul>
+        <li>Next up: five cards, each with a line that says why it is next.</li>
+        <li>Homework, practice and exams on the phone, and a schedule.</li>
+        <li>My curriculum: stars and progress, which only the student and their teachers see.</li>
+        <li>XP, levels, achievements and weekly streaks.</li>
+        <li>Race to Good: class boards built to be kind.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Who uses it</h3>
+  <table>
+    <tr><th style="width:24%">Role</th><th style="width:22%">Who</th><th>Sees and does</th></tr>
+    <tr><td>Head (SchoolAdmin)</td><td>The lead of the madrasah</td><td>Everything a teacher does, for every class. School settings, terms, staff invites and the school board switch.</td></tr>
+    <tr><td>Teacher</td><td>Teaches one or more classes</td><td>Only their own classes: content, set work, marking, heatmaps, each student's curriculum and the board settings.</td></tr>
+    <tr><td>Student</td><td>Aged 5 to 16</td><td>Their own work, curriculum, progress and achievements, and the class boards in the kind view.</td></tr>
+  </table>
+  <p>Students sign in with a school code, a username and a 4-digit PIN that the teacher sets. We keep no student email, photo or date of birth, only an age band: A (5 to 7), B (8 to 10), C (11 to 13) and D (14 to 16). There is no parent login and no messaging between students.</p>
+  <div class="foot"><span>Sabaq team briefing</span><span>Page 2 of 7</span></div>
+</section>
+
+<section class="page">
+  <h2>The core loop</h2>
+  <p class="lead">Every feature serves this loop. By the end of day 1 it must run end to end, even in a thin form.</p>
+  <ol class="flow">
+    <li><b>The teacher plans</b>The teacher opens subtopics for the class (the class scheme) and sets work: homework, an exam or a recitation task.</li>
+    <li><b>The student sees it</b>On the phone, the work is a Next up card with a line that says why it is next.</li>
+    <li><b>The student does it</b>The student answers and hands in. Objective questions mark themselves at hand-in.</li>
+    <li><b>The teacher marks the rest</b>Short answers, teacher checks and recitations, with feedback on the work.</li>
+    <li><b>The worker records evidence</b>Each mark becomes evidence events, one per subtopic, and the worker replays mastery.</li>
+    <li><b>Progress moves</b>Bands, stars, review dates and focus points change. XP and achievements follow.</li>
+    <li><b>The student sees the change</b>Next up, the curriculum and the boards update live over SignalR.</li>
+    <li><b>The teacher sees the class</b>The heatmap shows the new state, and the teacher sets the next piece of work.</li>
+  </ol>
+  <div class="note">Progress in Qaida reading, Tajweed and Hifz moves only on a teacher's listening result, in class or from a recording of up to 60 seconds. A quiz cannot judge recitation. All other subjects move on marked work.</div>
+
+  <h3>Principles</h3>
+  <ul>
+    <li>Faith fit: no images of people or animals, sound off by default, competition framed as racing in good deeds, and a neutral core for Fiqh with tradition tags.</li>
+    <li>Children first: we adopt the ICO Children's code as a design standard. High privacy by default, minimal data, no messages between students, and feedback that sits on the work.</li>
+    <li>Explainable: every number has a trace that a teacher can open ("Why this number?"), and a teacher can override the model.</li>
+    <li>Effort over rank: boards rank effort XP with caps. Stars show mastery and never appear on a board.</li>
+    <li>Quran text comes only from the Tanzil file, by surah and ayah. Nobody types or generates it, AI agents included. Religious demo content says "Demo content, not yet reviewed by a scholar".</li>
+  </ul>
+
+  <h3>The demo in 5 minutes</h3>
+  <ol>
+    <li>The class heatmap shows the Seerah subtopic The Hijrah as weak, with a "Reteach?" marker.</li>
+    <li>The teacher sets homework on it for the class, and one individual task for one student.</li>
+    <li>On a phone, the student opens Next up, does the homework and hands it in. The result screen counts up the XP and lights a star.</li>
+    <li>On the projector, the class screen glides the board and lights a tile of the class goal mosaic.</li>
+    <li>The teacher marks a Hifz recording of Al-Ikhlas. The curriculum, Next up and the heatmap cell all change.</li>
+  </ol>
+  <div class="foot"><span>Sabaq team briefing</span><span>Page 3 of 7</span></div>
+</section>
+
+<section class="page tight">
+  <h2>The learning model on one page</h2>
+  <p class="lead">No machine learning and no AI. Mastery is replayed from stored evidence, so a re-mark is safe and every number has a trace.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Evidence</h3>
+      <p>One evidence event per submission per subtopic. A question with k tags counts 1/k for each tag.</p>
+      <table>
+        <tr><th>Source</th><th>Weight</th></tr>
+        <tr><td>Exam, teacher grade</td><td>1.0</td></tr>
+        <tr><td>Recitation mark</td><td>0.9</td></tr>
+        <tr><td>Homework</td><td>0.7</td></tr>
+        <tr><td>Diagnostic</td><td>0.6</td></tr>
+        <tr><td>Practice</td><td>0.4</td></tr>
+      </table>
+      <p class="small">A repeat attempt weighs 0.5. Difficulty is easy, medium or hard (30, 50 or 70). A recitation rating from 1 to 5 becomes a score from 0.2 to 1.0.</p>
+    </div>
+    <div class="card">
+      <h3>Mastery replay</h3>
+<pre>start:    M = 30, E = 0
+adjusted = clamp(100*score
+           + 0.5*(difficulty-50), 0, 100)
+step     = max(0.2, 0.6/(1 + 0.3*E))
+           * weight
+M        = M + step*(adjusted-M)
+E        = E + weight</pre>
+      <p class="small">Early results move mastery most. Confidence falls with time (45-day half-life). Mastery itself never decays.</p>
+    </div>
+  </div>
+
+  <h3>Status bands</h3>
+  <table>
+    <tr><th style="width:18%">Band</th><th>Rule (first that fits)</th><th style="width:20%">Student sees</th></tr>
+    <tr><td>Mastered</td><td>M at least 90, E at least 3, confidence at least 0.6</td><td>Mastered</td></tr>
+    <tr><td>Secure</td><td>M at least 70, E at least 2</td><td>Got it</td></tr>
+    <tr><td>Practising</td><td>M at least 40</td><td>Practising</td></tr>
+    <tr><td>Learning</td><td>Has evidence, M under 40</td><td>Getting going</td></tr>
+    <tr><td>Not started</td><td>No evidence</td><td>Not started</td></tr>
+  </table>
+  <p>Struggling is a flag for staff only: the last two results are both under 50, or M is under 35 with E at least 2. Students never see the word.</p>
+
+  <h3>Next up</h3>
+  <table>
+    <tr><th style="width:17%">Card</th><th style="width:9%">Base</th><th>Why line (template)</th></tr>
+    <tr><td>Due work</td><td><span class="tier">500</span></td><td>"Due Thursday: {title}. It practises {subtopic}."</td></tr>
+    <tr><td>Focus point</td><td><span class="tier">400</span></td><td>"{Teacher} picked {subtopic} for you: {note}."</td></tr>
+    <tr><td>Practise</td><td><span class="tier">300</span></td><td>"{Subtopic} is tricky right now. A short practice will help."</td></tr>
+    <tr><td>Review</td><td><span class="tier">200</span></td><td>"You secured {subtopic} {n} days ago. A quick refresh keeps your stars shining."</td></tr>
+    <tr><td>Build up</td><td><span class="tier">150</span></td><td>"One more good result makes {subtopic} secure."</td></tr>
+    <tr><td>New</td><td><span class="tier">100</span></td><td>"You are ready for {subtopic}. You have finished {prerequisite}."</td></tr>
+  </table>
+  <p>Priority is the base plus 100 times an urgency from 0 to 0.99. One card per subtopic, five cards shown, and one New card at a time. A New card needs a subtopic that the teacher opened for the class (or for this student) and prerequisites at 60 or more. Reviews follow Leitner boxes of 3, 7, 14, 30 and 60 days.</p>
+
+  <h3>Focus points</h3>
+  <p>The worker makes a focus point when Struggling turns on, when a secure subtopic gets a result under 50, or when a prerequisite stays under 60 for 14 days. When 40% of a class (at least 3 students) struggles on one subtopic, the heatmap shows "Reteach?". Teachers add, pin and remove focus points. Every number above is a starting value in model.config.json, to tune on demo data.</p>
+  <div class="foot"><span>Sabaq team briefing</span><span>Page 4 of 7</span></div>
+</section>
+
+<section class="page">
+  <h2>Gamification and the leaderboard</h2>
+  <p class="lead">XP rewards effort and regularity, so a steady student who struggles can still top a weekly board.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>XP</h3>
+      <table>
+        <tr><th>Action</th><th>XP</th></tr>
+        <tr><td>Hand in homework</td><td>20, +5 on time, up to +10 for the score</td></tr>
+        <tr><td>Sit an exam</td><td>30, up to +20 for the score</td></tr>
+        <tr><td>Finish a practice quiz</td><td>10 (30 a week per subtopic)</td></tr>
+        <tr><td>Pass a review</td><td>15</td></tr>
+        <tr><td>Attend a class</td><td>10</td></tr>
+        <tr><td>Recitation marked</td><td>10, +4 per rating point</td></tr>
+        <tr><td>Move up a band</td><td>25</td></tr>
+        <tr><td>Resolve a focus point</td><td>30</td></tr>
+      </table>
+      <p class="small">Caps: 150 XP a day from automatic sources and 600 a week on boards. Levels: <code>xpForLevel(n) = 50*n*(n-1)</code>, so level 5 needs 1,000 XP. A re-mark never takes XP away.</p>
+    </div>
+    <div class="card">
+      <h3>Stars and achievements</h3>
+      <p>Each subtopic has 0 to 3 stars: Practising 1, Secure 2, Mastered 3. A star shows the best band ever reached, so it never goes down. When work goes stale, the star dims and a review card appears; a passed review lights it again.</p>
+      <p>34 achievements: 10 ladders of bronze, silver and gold, plus 4 single badges. Examples: Istiqamah (steady effort), Homework Hero, Bounce Back, Careful Reciter, Muraja'ah (revising what you memorised), Kind Helper, and Bismillah for the first Next up card.</p>
+      <p>Streaks count weeks, not days, with two grace passes a term. After that, a missed week halves the streak instead of ending it.</p>
+    </div>
+  </div>
+
+  <h3>Boards</h3>
+  <table>
+    <tr><th style="width:20%">Board</th><th>Ranks</th><th style="width:30%">Window</th></tr>
+    <tr><td>Race to Good</td><td>Board XP</td><td>Weekly, resets Monday 00:00</td></tr>
+    <tr><td>Term board</td><td>The best 8 of 12 weekly totals</td><td>Term</td></tr>
+    <tr><td>Most improved</td><td>Mastery points gained</td><td>Weekly</td></tr>
+    <tr><td>School race</td><td>Classes by XP per active student, and the top 10 students</td><td>Weekly and term, when the head switches it on</td></tr>
+  </table>
+  <p>The kind view: a student sees the top 10, and their own row with the two rows above it, never the bottom of the list. Teachers see the full list, and can hide a student, show tiers instead of ranks, reset a week or pause the boards. Each class has a mode: goal only, kind or full. A class whose youngest student is under 8 starts in goal only. The class goal is a weekly XP target for the whole class, shown as a mosaic of 36 tiles.</p>
+  <div class="note">The name comes from Quran 2:148, "So race to [all that is] good" (Sahih International). No board shows marks, grades, stars or the Struggling flag, and there are no prizes for rank.</div>
+
+  <h3>Presentation</h3>
+  <p>Motion and canvas-confetti drive six signature animations: the podium rise, the rank glide, the XP count-up with the level ring, the level-up burst, the star light-up, and the class goal mosaic. The class screen shows the boards full screen on a projector, with a key that hides names. Sound is off by default, and a motion setting (Auto, Calm, Full) follows the device's reduced-motion setting.</p>
+  <div class="foot"><span>Sabaq team briefing</span><span>Page 5 of 7</span></div>
+</section>
+
+<section class="page tight">
+  <h2>Architecture</h2>
+  <p class="lead">The BlueWave stack, simplified for a local-only build: MongoDB replaces Postgres JSONB, Elasticsearch and the generic CRUD handler, and everything runs on our laptops.</p>
+
+  <div class="grid3" style="margin-bottom:2.6mm">
+    <div class="box" style="grid-column: span 3"><b>Browser: one Vite React app</b>/teacher for desktop and tablet; /student as a phone-first PWA over HTTPS on the local network (mkcert).</div>
+    <div class="box" style="grid-column: span 2"><b>API (webapi mode)</b>FastEndpoints, role and class scope, the SignalR hub, an internal endpoint for the worker.</div>
+    <div class="box gold"><b>FusionAuth</b>Logins and the JWT with schoolId and role.</div>
+    <div class="box"><b>MongoDB 8</b>One replica set. schoolId on every tenant document. GridFS for recordings.</div>
+    <div class="box"><b>Pub/Sub emulator</b>Carries the events from the API to the worker.</div>
+    <div class="box gold"><b>Mailpit</b>Catches staff invites and PIN reset emails.</div>
+    <div class="box"><b>Worker mode</b>Auto-marking, evidence and mastery, XP, stars, achievements, boards, notifications.</div>
+    <div class="box"><b>Scheduler mode</b>The nightly tick, the weekly board close, deletion of recordings after 60 days.</div>
+    <div class="box"><b>Seed mode</b>The fictional demo madrasah with 3 weeks of past evidence.</div>
+  </div>
+  <p>The browser talks only to the API. The API writes MongoDB and publishes events. The worker consumes them, writes the results, and calls the API's internal endpoint, which pushes live updates to the browsers. One backend image runs all four modes.</p>
+
+  <h3>Stack</h3>
+  <table>
+    <tr><th style="width:22%">Part</th><th>Choice</th></tr>
+    <tr><td>Backend</td><td>.NET 10 LTS (support for .NET 8 ended on 10 November 2026), FastEndpoints 9.0.0 with FastEndpoints.OpenApi (fallback 8.3.0)</td></tr>
+    <tr><td>Data</td><td>MongoDB 8.0 single-node replica set, C# driver 3.14.1, a text index for search, GridFS for recordings</td></tr>
+    <tr><td>Events</td><td>Google Pub/Sub emulator, one AddEvent registration per event, idempotent consumers</td></tr>
+    <tr><td>Auth</td><td>FusionAuth 1.61.1 with a kickstart; roles SchoolAdmin, Teacher, Student; student PIN login; plan B is our own JWT issuer</td></tr>
+    <tr><td>Notifications</td><td>The BlueWave pattern without Novu: in-app notifications in MongoDB, pushed over SignalR; email to Mailpit; Web Push last</td></tr>
+    <tr><td>Frontend</td><td>React 19, Vite 8, Tailwind CSS 4, react-router 8, TanStack Query 5, vite-plugin-pwa</td></tr>
+    <tr><td>Animation and charts</td><td>Motion, canvas-confetti and Recharts; the heatmap is a CSS grid</td></tr>
+    <tr><td>Contract</td><td>OpenAPI from FastEndpoints and a client generated with openapi-typescript and openapi-fetch</td></tr>
+    <tr><td>Arabic</td><td>Tanzil Uthmani text (CC BY 3.0) by surah and ayah; Amiri Quran and Noto Naskh Arabic, self-hosted</td></tr>
+  </table>
+
+  <h3>Events</h3>
+  <p><code>SubmissionHandedIn</code>, <code>SubmissionMarked</code>, <code>RecitationMarked</code>, <code>ProgressChanged</code>, <code>XpAwarded</code>, <code>AchievementAwarded</code>, <code>BoardChanged</code>, <code>NotificationRaised</code>. Scheduler jobs: the nightly tick and the weekly board close.</p>
+
+  <h3>Rules for every line of code</h3>
+  <ul>
+    <li>Every query filters by schoolId. A teacher reaches only their own classes; the head reaches all. Architecture tests fail the build on a leak.</li>
+    <li>DTOs on the wire, enums stored as strings, System.Text.Json only.</li>
+    <li>Pub/Sub delivers at least once, so every consumer is idempotent.</li>
+    <li>Agents never write a Quran verse, a hadith or a ruling from memory.</li>
+  </ul>
+  <div class="foot"><span>Sabaq team briefing</span><span>Page 6 of 7</span></div>
+</section>
+
+<section class="page">
+  <h2>The 3-day plan</h2>
+  <p class="lead">67 tickets in one priority order, in three lanes. Each person builds the backend and the frontend of their lane.</p>
+  <table>
+    <tr><th style="width:27%">Lane</th><th style="width:12%">Owner</th><th>Owns</th></tr>
+    <tr><td>A Platform and learning model</td><td>Person A</td><td>Stack, auth, scope, contract, events, seed, auto-marking, the model, notifications, live updates, recordings</td></tr>
+    <tr><td>B Teacher app</td><td>Person B</td><td>Classes and students, content, assessments, set work, marking, recitation marking, heatmaps, a student's curriculum, board settings</td></tr>
+    <tr><td>C Student app and gamification</td><td>Person C</td><td>Shell and PWA, Next up, the player, curriculum, work, progress, XP, stars, boards, achievements, streaks, the class screen</td></tr>
+  </table>
+
+  <h3>Milestones</h3>
+  <table>
+    <tr><th style="width:18%">When</th><th>What</th></tr>
+    <tr><td>Day 0</td><td>Read the spec. Install Docker, the .NET 10 SDK, Node 22.22 or later and mkcert.</td></tr>
+    <tr><td>Day 1, midday</td><td>Checkpoint: logins work and the generated client builds. Decide on auth plan B.</td></tr>
+    <tr><td>Day 1, end</td><td>The loop: a teacher sets homework, a student does it on a phone, and the curriculum and the board change.</td></tr>
+    <tr><td>Day 2, end</td><td>Feature complete for the demo: marking, heatmap, curriculum, recitation, focus points, reviews, achievements, class screen.</td></tr>
+    <tr><td>Day 3</td><td>P2, then P3. The demo story in the seed data, two rehearsals, and a code freeze before judging.</td></tr>
+  </table>
+
+  <h3>Priorities</h3>
+  <table>
+    <tr><th style="width:12%">Priority</th><th style="width:12%">Tickets</th><th>Meaning</th></tr>
+    <tr><td>P0</td><td>27</td><td>The demo loop. Thin by the end of day 1, solid by midday on day 2.</td></tr>
+    <tr><td>P1</td><td>29</td><td>Completes the demo. Day 2.</td></tr>
+    <tr><td>P2</td><td>7</td><td>Depth. Day 3 morning.</td></tr>
+    <tr><td>P3</td><td>4</td><td>Stretch. Only if time is left.</td></tr>
+  </table>
+
+  <h3>Working agreements</h3>
+  <ul>
+    <li>Short branches that merge to main several times a day. Each lane owns its folders.</li>
+    <li>Shared files (the contract, the generated client, the compose files, CLAUDE.md) change only through Person A, or after a message to the team.</li>
+    <li>One ticket per AI agent session: paste the ticket and its linked spec sections, ask for a plan, read the diff, run the tests.</li>
+  </ul>
+
+  <h3>Open questions</h3>
+  <ul>
+    <li>OQ-1: What is the hackathon's rule on code written before the event? It decides whether we may copy BlueWave code and set up before day 1.</li>
+    <li>OQ-2: Which phone runs the demo? An iPhone needs the mkcert root certificate installed as a profile, and installs a PWA only from Safari.</li>
+  </ul>
+  <p class="small">Detail: README.md, spec/01 to spec/09 and tickets/BOARD.md in the team folder. Quran text credit: the Tanzil project, CC BY 3.0.</p>
+  <div class="foot"><span>Sabaq team briefing</span><span>Page 7 of 7</span></div>
+</section>
+
+</body>
+</html>
