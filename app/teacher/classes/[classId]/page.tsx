@@ -304,24 +304,20 @@ function SchemeTab({ classId }: { classId: string }) {
           {subject.topics.map((topic) => (
             <div key={topic.id} className="flex flex-col gap-2 border p-3">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-sm">{topic.name}</p>
+                <p className="font-medium">{topic.name}</p>
                 <Button variant="outline" className="h-11" onClick={() => {
                   topic.subtopics.forEach((item) => teacher.saveSubtopicOpen(classId, item.id, true))
                   toast.success(`Opened ${topic.name}`)
                 }}>Open all</Button>
               </div>
               {topic.subtopics
-                .filter((item) => item.madrasahFit !== "exclude")
                 .filter((item) => !openOnly || teacher.data.scheme.some((row) => row.classId === classId && row.subtopicId === item.id && row.open))
                 .map((item) => {
                   const row = teacher.data.scheme.find((entry) => entry.classId === classId && entry.subtopicId === item.id)
                   const exceptions = teacher.data.exceptions.filter((entry) => entry.subtopicId === item.id && studentsInClass(teacher, classId, entry.studentId))
                   return (
                     <div key={item.id} className="flex flex-wrap items-center gap-3">
-                      <span className="text-sm">
-                        {item.name}
-                        {item.madrasahFit === "optional" ? " (optional RE)" : ""}
-                      </span>
+                      <span className="text-sm">{item.name}</span>
                       {item.arabicName ? <span lang="ar" dir="rtl" className="font-arabic">{item.arabicName}</span> : null}
                       <Switch
                         checked={!!row?.open}

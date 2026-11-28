@@ -113,20 +113,7 @@ function TeacherNav({ waiting }: { waiting: number }) {
   const pathname = usePathname()
   const { state, isMobile } = useSidebar()
   const rail = state === "collapsed" && !isMobile
-  const [openGroups, setOpenGroups] = useState<string[]>(() =>
-    nav.filter((item) => item.children?.some((child) => pathActive(pathname, child.href))).map((item) => item.label),
-  )
-
-  useEffect(() => {
-    const labels = nav
-      .filter((item) => item.children?.some((child) => pathActive(pathname, child.href)))
-      .map((item) => item.label)
-    if (labels.length === 0) return
-    setOpenGroups((current) => {
-      const missing = labels.filter((label) => !current.includes(label))
-      return missing.length === 0 ? current : [...current, ...missing]
-    })
-  }, [pathname])
+  const [toggled, setToggled] = useState<Record<string, boolean>>({})
 
   return (
     <SidebarMenu>
@@ -148,7 +135,7 @@ function TeacherNav({ waiting }: { waiting: number }) {
           )
         }
         const groupActive = item.children.some((child) => pathActive(pathname, child.href))
-        const open = openGroups.includes(item.label)
+        const open = toggled[item.label] ?? groupActive
         return (
           <SidebarMenuItem key={item.label}>
             {rail ? (
@@ -168,35 +155,42 @@ function TeacherNav({ waiting }: { waiting: number }) {
                 className="h-11"
                 aria-expanded={open}
                 onClick={() =>
-                  setOpenGroups((current) =>
-                    current.includes(item.label)
-                      ? current.filter((label) => label !== item.label)
-                      : [...current, item.label],
-                  )
+                  setToggled((current) => ({
+                    ...current,
+                    [item.label]: !(current[item.label] ?? groupActive),
+                  }))
                 }
               >
                 <Icon />
                 <span>{item.label}</span>
                 <ChevronRightIcon
-                  className={`ml-auto transition-transform group-data-[collapsible=icon]:hidden rtl:-scale-x-100 ${open ? "rotate-90" : ""} ${item.badge && waiting > 0 ? "mr-6" : ""}`}
+                  className={`ml-auto transition-transform duration-200 ease-(--ease-out) group-data-[collapsible=icon]:hidden rtl:-scale-x-100 ${open ? "rotate-90" : ""} ${item.badge && waiting > 0 ? "mr-6" : ""}`}
                 />
               </SidebarMenuButton>
             )}
             {item.badge && waiting > 0 ? <SidebarMenuBadge>{waiting}</SidebarMenuBadge> : null}
-            {open ? (
-              <SidebarMenuSub>
-                {item.children.map((child) => (
-                  <SidebarMenuSubItem key={child.href}>
-                    <SidebarMenuSubButton
-                      isActive={pathActive(pathname, child.href)}
-                      className="h-11"
-                      render={<Link href={child.href} />}
-                    >
-                      <span>{child.label}</span>
-                    </SidebarMenuSubButton>
-                  </SidebarMenuSubItem>
-                ))}
-              </SidebarMenuSub>
+            {!rail ? (
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-200 ease-(--ease-out) ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                aria-hidden={!open}
+              >
+                <div className="overflow-hidden">
+                  <SidebarMenuSub>
+                    {item.children.map((child) => (
+                      <SidebarMenuSubItem key={child.href}>
+                        <SidebarMenuSubButton
+                          isActive={pathActive(pathname, child.href)}
+                          className="h-11"
+                          tabIndex={open ? undefined : -1}
+                          render={<Link href={child.href} />}
+                        >
+                          <span>{child.label}</span>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    ))}
+                  </SidebarMenuSub>
+                </div>
+              </div>
             ) : null}
           </SidebarMenuItem>
         )

@@ -39,12 +39,7 @@ export default function CurriculumPage() {
         <Column title="Subtopics">
           {(tree.find((item) => item.id === subjectId)?.topics.find((item) => item.id === topicId)?.subtopics ?? []).map((item) => (
             <div key={item.id} className="flex items-center justify-between gap-2 text-sm">
-              <span>
-                {item.name}
-                {item.madrasahFit ? ` · ${item.madrasahFit}` : ""}
-                {item.teacherLed ? " · Teacher-led" : ""}
-                {item.tradition ? ` · ${item.tradition}` : ""}
-              </span>
+              <span>{item.name}{item.teacherLed ? " · Teacher-led" : ""}{item.tradition ? ` · ${item.tradition}` : ""}</span>
               {head ? <Button variant="outline" className="h-11" onClick={() => teacher.archiveSubtopic(item.id)}>Archive</Button> : null}
             </div>
           ))}

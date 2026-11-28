@@ -42,11 +42,12 @@ export default function MarkingScreenPage() {
       <div className="flex flex-col gap-4">
         <h1 className="text-xl font-medium">{teacher.data.assessments.find((item) => item.id === work.assessmentId)?.title}</h1>
         {current.items.map((item, index) => (
-          <div key={item.questionId ?? index} className="flex flex-col gap-2 border p-3 text-sm">
-            <p>{item.prompt}</p>
-            <p>Answer: {item.answer || "—"}</p>
-            {item.auto ? <p>{item.auto}</p> : null}
-            {item.modelAnswer ? <p>Model answer: {item.modelAnswer}</p> : null}
+          <div key={item.questionId ?? index} className="flex flex-col gap-3 border p-3">
+            <div>
+              <p className="font-medium">{item.prompt}</p>
+              <p className="text-sm text-muted-foreground">Answer: {item.answer || "—"}{item.auto ? ` · ${item.auto}` : ""}</p>
+              {item.modelAnswer ? <p className="text-sm text-muted-foreground">Model: {item.modelAnswer}</p> : null}
+            </div>
             <div className="flex flex-wrap gap-2">
               <Button variant="outline" className="h-11" onClick={() => patch(index, item.max)}>Full marks</Button>
               <Button variant="outline" className="h-11" onClick={() => patch(index, item.max / 2)}>Half</Button>

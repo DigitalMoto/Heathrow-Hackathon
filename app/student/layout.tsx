@@ -1,38 +1,31 @@
-import Link from "next/link"
+"use client"
 
-import { readStudentSession } from "@/lib/auth/session"
-import { Button } from "@/components/ui/button"
+import { usePathname, useRouter } from "next/navigation"
+import { useEffect } from "react"
 
-export default async function StudentLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  const session = await readStudentSession()
+import { StudentFrame } from "@/components/student/shell"
+import { StudentProvider } from "@/lib/student/store"
+import { useTeacher } from "@/lib/teacher/store"
 
+function Gate({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname()
+  const router = useRouter()
+  const teacher = useTeacher()
+  const login = pathname === "/student/login"
+
+  useEffect(() => {
+    if (teacher.session && !login) router.replace("/teacher")
+  }, [login, router, teacher.session])
+
+  if (teacher.session && !login) return null
+  if (login) return children
+  return <StudentFrame>{children}</StudentFrame>
+}
+
+export default function StudentLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-svh bg-background">
-      <header className="border-b px-4 py-3">
-        <div className="mx-auto flex max-w-lg items-center justify-between gap-2">
-          <Link href="/student" className="font-medium">
-            Sabaq
-          </Link>
-          {session ? (
-            <Link href="/student/work">
-              <Button variant="outline" size="sm">
-                My work
-              </Button>
-            </Link>
-          ) : (
-            <Link href="/student/login">
-              <Button variant="outline" size="sm">
-                Sign in
-              </Button>
-            </Link>
-          )}
-        </div>
-      </header>
-      {children}
-    </div>
+    <StudentProvider>
+      <Gate>{children}</Gate>
+    </StudentProvider>
   )
 }

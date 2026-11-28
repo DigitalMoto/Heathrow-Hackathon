@@ -67,9 +67,11 @@ export default function MarkingPage() {
               {recordings.map((item) => {
                 const student = teacher.data.students.find((entry) => entry.id === item.studentId)
                 return (
-                  <div key={item.id} className="flex flex-col gap-2 border p-3 text-sm">
-                    <p>{student?.displayName} · {item.label} · {item.length} · {formatDay(item.handedInAt)}</p>
-                    <p>{item.deleted ? "Recording deleted after 60 days." : `Deleted in ${item.daysLeft} days`}</p>
+                  <div key={item.id} className="flex flex-col gap-3 border p-3">
+                    <div>
+                      <p className="font-medium">{student?.displayName}</p>
+                      <p className="text-sm text-muted-foreground">{item.label} · {item.length} · {formatDay(item.handedInAt)} · {item.deleted ? "Deleted" : `${item.daysLeft} days left`}</p>
+                    </div>
                     {item.returned ? <p>Returned</p> : (
                       <Button className="h-11 w-fit" onClick={() => {
                         const result = teacher.returnRecording(item.id, 4)

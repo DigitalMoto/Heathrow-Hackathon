@@ -1,11 +1,17 @@
-import type { Metadata } from "next"
-import { Amiri, Geist_Mono, Inter, Noto_Naskh_Arabic } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import { Amiri, Fraunces, Geist_Mono, Inter, Noto_Naskh_Arabic } from "next/font/google"
 
 import "./globals.css"
 import { Providers } from "@/app/providers"
 import { cn } from "@/lib/utils"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-fraunces",
+})
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -24,8 +30,16 @@ const naskh = Noto_Naskh_Arabic({
   variable: "--font-arabic",
 })
 
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#ede8df",
+}
+
 export const metadata: Metadata = {
   title: "Sabaq",
+  applicationName: "Sabaq",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "Sabaq", statusBarStyle: "default" },
 }
 
 export default function RootLayout({
@@ -42,6 +56,7 @@ export default function RootLayout({
         fontMono.variable,
         "font-sans",
         inter.variable,
+        fraunces.variable,
         amiri.variable,
         naskh.variable,
       )}
