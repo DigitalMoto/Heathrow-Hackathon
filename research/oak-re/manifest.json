@@ -1,0 +1,3398 @@
+{
+  "generatedAt": "2026-11-28T14:55:33.673Z",
+  "baseDirectory": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads",
+  "zipCount": 39,
+  "unitZipCount": 34,
+  "entries": [
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/Curriculum-Religious-education-Primary.zip",
+      "zipFile": "Curriculum-Religious-education-Primary.zip",
+      "kind": "curriculum-meta",
+      "unitTitle": "Curriculum Religious education Primary",
+      "unitSlug": "curriculum-religious-education-primary",
+      "lessonCount": 0,
+      "lessonSlugs": [],
+      "lessons": [],
+      "estimatedQuizItems": 0,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy",
+      "metaAssets": [
+        "Checking-pupil-understanding.pdf",
+        "Curriculum-plan-explainer.docx",
+        "Frequently-asked-questions.pdf"
+      ]
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/Curriculum-Religious-education-Secondary-AQA.zip",
+      "zipFile": "Curriculum-Religious-education-Secondary-AQA.zip",
+      "kind": "curriculum-meta",
+      "unitTitle": "Curriculum Religious education Secondary AQA",
+      "unitSlug": "curriculum-religious-education-secondary-aqa",
+      "lessonCount": 0,
+      "lessonSlugs": [],
+      "lessons": [],
+      "estimatedQuizItems": 0,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy",
+      "metaAssets": [
+        "Checking-pupil-understanding.pdf",
+        "Curriculum-plan-explainer.docx",
+        "Frequently-asked-questions.pdf"
+      ]
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/Curriculum-Religious-education-Secondary-Core.zip",
+      "zipFile": "Curriculum-Religious-education-Secondary-Core.zip",
+      "kind": "curriculum-meta",
+      "unitTitle": "Curriculum Religious education Secondary Core",
+      "unitSlug": "curriculum-religious-education-secondary-core",
+      "lessonCount": 0,
+      "lessonSlugs": [],
+      "lessons": [],
+      "estimatedQuizItems": 0,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy",
+      "metaAssets": [
+        "Checking-pupil-understanding.pdf",
+        "Curriculum-plan-explainer.docx",
+        "Frequently-asked-questions.pdf"
+      ]
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/Curriculum-Religious-education-Secondary-Edexcel B.zip",
+      "zipFile": "Curriculum-Religious-education-Secondary-Edexcel B.zip",
+      "kind": "curriculum-meta",
+      "unitTitle": "Curriculum Religious education Secondary Edexcel B",
+      "unitSlug": "curriculum-religious-education-secondary-edexcel b",
+      "lessonCount": 0,
+      "lessonSlugs": [],
+      "lessons": [],
+      "estimatedQuizItems": 0,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy",
+      "metaAssets": [
+        "Checking-pupil-understanding.pdf",
+        "Curriculum-plan-explainer.docx",
+        "Frequently-asked-questions.pdf"
+      ]
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/Curriculum-Religious-education-Secondary-Eduqas.zip",
+      "zipFile": "Curriculum-Religious-education-Secondary-Eduqas.zip",
+      "kind": "curriculum-meta",
+      "unitTitle": "Curriculum Religious education Secondary Eduqas",
+      "unitSlug": "curriculum-religious-education-secondary-eduqas",
+      "lessonCount": 0,
+      "lessonSlugs": [],
+      "lessons": [],
+      "estimatedQuizItems": 0,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy",
+      "metaAssets": [
+        "Checking-pupil-understanding.pdf",
+        "Curriculum-plan-explainer.docx",
+        "Frequently-asked-questions.pdf"
+      ]
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world-1169.zip",
+      "zipFile": "11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world-1169.zip",
+      "kind": "unit",
+      "unitTitle": "11th century islamic worlds HOW similar were THE regions OF THE islamic world",
+      "unitSlug": "11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world",
+      "lessonCount": 3,
+      "lessonSlugs": [
+        "1-baghdad-in-the-11th-century",
+        "2-cordoba-in-the-11th-century",
+        "3-sicily-and-other-islamic-worlds-in-the-11th-century"
+      ],
+      "lessons": [
+        {
+          "slug": "1-baghdad-in-the-11th-century",
+          "order": 1,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-cordoba-in-the-11th-century",
+          "order": 2,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-sicily-and-other-islamic-worlds-in-the-11th-century",
+          "order": 3,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 36,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-4319.zip",
+      "zipFile": "abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-4319.zip",
+      "kind": "unit",
+      "unitTitle": "Abraham what IS THE significance OF covenants FOR jews christians and muslims",
+      "unitSlug": "abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-meaning-and-examples-of-covenants",
+        "2-the-world-of-abram",
+        "3-becoming-abraham",
+        "4-father-of-many-nations",
+        "5-the-promised-lands",
+        "6-the-new-covenant"
+      ],
+      "lessons": [
+        {
+          "slug": "1-meaning-and-examples-of-covenants",
+          "order": 1,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-the-world-of-abram",
+          "order": 2,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-becoming-abraham",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-father-of-many-nations",
+          "order": 4,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-the-promised-lands",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-the-new-covenant",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/caring-how-do-stories-inspire-actions-4272.zip",
+      "zipFile": "caring-how-do-stories-inspire-actions-4272.zip",
+      "kind": "unit",
+      "unitTitle": "Caring HOW DO stories inspire actions",
+      "unitSlug": "caring-how-do-stories-inspire-actions",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-thought-experiment-the-idea-of-care",
+        "2-the-story-of-the-good-samaritan",
+        "3-the-good-samaritan-christian-caring-today",
+        "4-the-story-of-muhammad-and-the-hungry-stranger",
+        "5-the-hungry-stranger-muslim-caring-today",
+        "6-how-faith-can-inspire-others-to-care"
+      ],
+      "lessons": [
+        {
+          "slug": "1-thought-experiment-the-idea-of-care",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-the-story-of-the-good-samaritan",
+          "order": 2,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-the-good-samaritan-christian-caring-today",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-the-story-of-muhammad-and-the-hungry-stranger",
+          "order": 4,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-the-hungry-stranger-muslim-caring-today",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-how-faith-can-inspire-others-to-care",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/changing-world-how-should-the-earths-resources-be-used-4332.zip",
+      "zipFile": "changing-world-how-should-the-earths-resources-be-used-4332.zip",
+      "kind": "unit",
+      "unitTitle": "Changing world HOW should THE earths resources BE used",
+      "unitSlug": "changing-world-how-should-the-earths-resources-be-used",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-stewardship-versus-dominion",
+        "2-khalifah-muslim-perspectives-on-the-earth",
+        "3-tikkun-olam-and-the-role-of-personal-responsibility",
+        "4-pope-francis-and-the-laudato-si-encyclical",
+        "5-peter-singer-and-animal-rights",
+        "6-mary-midgley-and-why-animals-matter"
+      ],
+      "lessons": [
+        {
+          "slug": "1-stewardship-versus-dominion",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-khalifah-muslim-perspectives-on-the-earth",
+          "order": 2,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-tikkun-olam-and-the-role-of-personal-responsibility",
+          "order": 3,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-pope-francis-and-the-laudato-si-encyclical",
+          "order": 4,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-peter-singer-and-animal-rights",
+          "order": 5,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-mary-midgley-and-why-animals-matter",
+          "order": 6,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/crime-and-punishment-5055.zip",
+      "zipFile": "crime-and-punishment-5055.zip",
+      "kind": "unit",
+      "unitTitle": "Crime and punishment",
+      "unitSlug": "crime-and-punishment",
+      "lessonCount": 9,
+      "lessonSlugs": [
+        "1-muslim-attitudes-towards-justice",
+        "2-muslim-attitudes-towards-crime",
+        "3-the-muslim-chaplains-association-and-mosaic",
+        "4-muslim-teachings-about-good-evil-and-suffering",
+        "5-islam-and-the-aims-of-punishment",
+        "6-muslim-attitudes-towards-punishment",
+        "7-muslim-teachings-about-forgiveness",
+        "8-islam-and-the-treatment-of-criminals",
+        "9-muslim-attitudes-towards-the-death-penalty"
+      ],
+      "lessons": [
+        {
+          "slug": "1-muslim-attitudes-towards-justice",
+          "order": 1,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-muslim-attitudes-towards-crime",
+          "order": 2,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-the-muslim-chaplains-association-and-mosaic",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-muslim-teachings-about-good-evil-and-suffering",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-islam-and-the-aims-of-punishment",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-muslim-attitudes-towards-punishment",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "7-muslim-teachings-about-forgiveness",
+          "order": 7,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "8-islam-and-the-treatment-of-criminals",
+          "order": 8,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "9-muslim-attitudes-towards-the-death-penalty",
+          "order": 9,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 108,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/early-islamic-civilisation-essay-writing-769.zip",
+      "zipFile": "early-islamic-civilisation-essay-writing-769.zip",
+      "kind": "unit",
+      "unitTitle": "Early Islamic civilisation: essay writing",
+      "unitSlug": "early-islamic-civilisation-essay-writing",
+      "lessonCount": 7,
+      "lessonSlugs": [
+        "1-identifying-features-of-an-essay-for-writing-about-early-islamic-civilisation",
+        "2-researching-early-islamic-civilisation",
+        "3-plan-and-write-the-introduction-of-an-essay-about-early-islamic-civilisation",
+        "4-planning-and-writing-section-one-of-an-essay-about-early-islamic-civilisation",
+        "5-planning-and-writing-section-two-of-an-essay-about-early-islamic-civilisation",
+        "6-planning-and-writing-the-conclusion-of-an-essay-about-early-islamic-civilisation",
+        "7-presenting-our-knowledge-related-to-early-islamic-civilisation"
+      ],
+      "lessons": [
+        {
+          "slug": "1-identifying-features-of-an-essay-for-writing-about-early-islamic-civilisation",
+          "order": 1,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-researching-early-islamic-civilisation",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-plan-and-write-the-introduction-of-an-essay-about-early-islamic-civilisation",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-planning-and-writing-section-one-of-an-essay-about-early-islamic-civilisation",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-planning-and-writing-section-two-of-an-essay-about-early-islamic-civilisation",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-planning-and-writing-the-conclusion-of-an-essay-about-early-islamic-civilisation",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "7-presenting-our-knowledge-related-to-early-islamic-civilisation",
+          "order": 7,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 84,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-1340.zip",
+      "zipFile": "early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-1340.zip",
+      "kind": "unit",
+      "unitTitle": "Early islamic civilisation HOW DID baghdad become THE city OF peace",
+      "unitSlug": "early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-muhammad-the-quran-and-the-rise-of-islam",
+        "2-the-early-success-of-islam",
+        "3-the-early-caliphates-and-the-spread-of-islam",
+        "4-the-geography-of-the-umayyad-caliphate",
+        "5-baghdad-the-city-of-peace",
+        "6-how-baghdad-became-the-city-of-peace"
+      ],
+      "lessons": [
+        {
+          "slug": "1-muhammad-the-quran-and-the-rise-of-islam",
+          "order": 1,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-the-early-success-of-islam",
+          "order": 2,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-the-early-caliphates-and-the-spread-of-islam",
+          "order": 3,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-the-geography-of-the-umayyad-caliphate",
+          "order": 4,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-baghdad-the-city-of-peace",
+          "order": 5,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-how-baghdad-became-the-city-of-peace",
+          "order": 6,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-1341.zip",
+      "zipFile": "early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-1341.zip",
+      "kind": "unit",
+      "unitTitle": "Early islamic civilisation what connected baghdad TO THE wider world",
+      "unitSlug": "early-islamic-civilisation-what-connected-baghdad-to-the-wider-world",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-europe-the-mediterranean-and-asia-in-the-early-9th-century-world",
+        "2-baghdads-connections-to-the-east",
+        "3-baghdads-connections-to-the-west",
+        "4-baghdad-and-the-spread-of-ideas",
+        "5-baghdad-and-cordoba",
+        "6-baghdads-connection-to-the-medieval-world"
+      ],
+      "lessons": [
+        {
+          "slug": "1-europe-the-mediterranean-and-asia-in-the-early-9th-century-world",
+          "order": 1,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-baghdads-connections-to-the-east",
+          "order": 2,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-baghdads-connections-to-the-west",
+          "order": 3,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-baghdad-and-the-spread-of-ideas",
+          "order": 4,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-baghdad-and-cordoba",
+          "order": 5,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-baghdads-connection-to-the-medieval-world",
+          "order": 6,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/ethics-how-do-we-decide-what-is-good-4303.zip",
+      "zipFile": "ethics-how-do-we-decide-what-is-good-4303.zip",
+      "kind": "unit",
+      "unitTitle": "Ethics HOW DO WE decide what IS good",
+      "unitSlug": "ethics-how-do-we-decide-what-is-good",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-ethics-and-values",
+        "2-christian-values",
+        "3-muslim-values",
+        "4-humanist-values",
+        "5-aristotle-and-the-golden-mean",
+        "6-deciding-what-is-a-good-life"
+      ],
+      "lessons": [
+        {
+          "slug": "1-ethics-and-values",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-christian-values",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-muslim-values",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-humanist-values",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-aristotle-and-the-golden-mean",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-deciding-what-is-a-good-life",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/islam-beliefs-5079.zip",
+      "zipFile": "islam-beliefs-5079.zip",
+      "kind": "unit",
+      "unitTitle": "Islam: beliefs",
+      "unitSlug": "islam-beliefs",
+      "lessonCount": 15,
+      "lessonSlugs": [
+        "1-the-six-articles-of-faith",
+        "2-the-five-roots-of-usul-ad-din",
+        "3-tawhid",
+        "4-the-nature-of-allah",
+        "5-nature-and-role-of-angels",
+        "6-the-last-day-resurrection-and-judgement",
+        "7-predestination-and-human-freedom",
+        "8-human-responsibility-and-accountability",
+        "9-life-after-death-in-islam",
+        "10-role-and-importance-of-adam",
+        "11-role-and-importance-of-ibrahim",
+        "12-role-and-importace-of-muhammad",
+        "13-revelation-and-authority-of-the-quran",
+        "14-authority-of-other-sacred-texts-in-islam",
+        "15-the-imamate-in-shia-islam"
+      ],
+      "lessons": [
+        {
+          "slug": "1-the-six-articles-of-faith",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-the-five-roots-of-usul-ad-din",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-tawhid",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-the-nature-of-allah",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-nature-and-role-of-angels",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-the-last-day-resurrection-and-judgement",
+          "order": 6,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "7-predestination-and-human-freedom",
+          "order": 7,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "8-human-responsibility-and-accountability",
+          "order": 8,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "9-life-after-death-in-islam",
+          "order": 9,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "10-role-and-importance-of-adam",
+          "order": 10,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "11-role-and-importance-of-ibrahim",
+          "order": 11,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "12-role-and-importace-of-muhammad",
+          "order": 12,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "13-revelation-and-authority-of-the-quran",
+          "order": 13,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "14-authority-of-other-sacred-texts-in-islam",
+          "order": 14,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "15-the-imamate-in-shia-islam",
+          "order": 15,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 180,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/islam-beliefs-and-teachings-5084.zip",
+      "zipFile": "islam-beliefs-and-teachings-5084.zip",
+      "kind": "unit",
+      "unitTitle": "Islam: beliefs and teachings",
+      "unitSlug": "islam-beliefs-and-teachings",
+      "lessonCount": 11,
+      "lessonSlugs": [
+        "1-tawhid-and-the-nature-of-allah",
+        "2-foundations-of-faith-sunni-islam",
+        "3-foundations-of-faith-shia-islam",
+        "4-the-nature-of-prophethood",
+        "5-examples-of-prophets",
+        "6-muhammad-as-the-seal-of-the-prophets",
+        "7-significance-of-angels",
+        "8-diversity-in-belief-about-angels-and-free-will",
+        "9-human-responsibility-and-freedom",
+        "10-heaven-and-hell-in-islam",
+        "11-islamic-attitudes-to-holy-books"
+      ],
+      "lessons": [
+        {
+          "slug": "1-tawhid-and-the-nature-of-allah",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-foundations-of-faith-sunni-islam",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-foundations-of-faith-shia-islam",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-the-nature-of-prophethood",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-examples-of-prophets",
+          "order": 5,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-muhammad-as-the-seal-of-the-prophets",
+          "order": 6,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "7-significance-of-angels",
+          "order": 7,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "8-diversity-in-belief-about-angels-and-free-will",
+          "order": 8,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "9-human-responsibility-and-freedom",
+          "order": 9,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "10-heaven-and-hell-in-islam",
+          "order": 10,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "11-islamic-attitudes-to-holy-books",
+          "order": 11,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 132,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/islam-practices--5086.zip",
+      "zipFile": "islam-practices--5086.zip",
+      "kind": "unit",
+      "unitTitle": "Islam: practices",
+      "unitSlug": "islam-practices-",
+      "lessonCount": 11,
+      "lessonSlugs": [
+        "1-shahadah-the-muslim-statement-of-faith",
+        "2-salah-in-the-mosque-and-home",
+        "3-zakah-and-its-uses",
+        "4-fasting-during-ramadan",
+        "5-the-night-of-power-and-id-ul-fitr",
+        "6-hajj-and-shia-shrines",
+        "7-celebrating-id-ul-adha",
+        "8-ten-obligatory-acts-shia-distinctions",
+        "9-jihad-greater-and-lesser",
+        "10-ten-obligatory-acts-in-action",
+        "11-ashura-in-britain-and-worldwide"
+      ],
+      "lessons": [
+        {
+          "slug": "1-shahadah-the-muslim-statement-of-faith",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-salah-in-the-mosque-and-home",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-zakah-and-its-uses",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-fasting-during-ramadan",
+          "order": 4,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-the-night-of-power-and-id-ul-fitr",
+          "order": 5,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-hajj-and-shia-shrines",
+          "order": 6,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "7-celebrating-id-ul-adha",
+          "order": 7,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "8-ten-obligatory-acts-shia-distinctions",
+          "order": 8,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "9-jihad-greater-and-lesser",
+          "order": 9,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "10-ten-obligatory-acts-in-action",
+          "order": 10,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "11-ashura-in-britain-and-worldwide",
+          "order": 11,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 132,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/islam-practices-5081.zip",
+      "zipFile": "islam-practices-5081.zip",
+      "kind": "unit",
+      "unitTitle": "Islam: practices",
+      "unitSlug": "islam-practices",
+      "lessonCount": 15,
+      "lessonSlugs": [
+        "1-the-five-pillars",
+        "2-shahadah-the-declaration-of-faith",
+        "3-how-and-why-muslims-perform-salah",
+        "4-salah-in-the-home-and-mosque",
+        "5-the-ten-obligatory-acts",
+        "6-zakah-and-its-significance",
+        "7-how-and-why-muslims-complete-sawm",
+        "8-the-night-of-power",
+        "9-id-ul-fitr",
+        "10-how-and-why-muslims-perform-hajj",
+        "11-id-ul-adha",
+        "12-ashura",
+        "13-different-understandings-of-jihad",
+        "14-conditions-for-declaring-lesser-jihad",
+        "15-additional-duties-of-shia-islam"
+      ],
+      "lessons": [
+        {
+          "slug": "1-the-five-pillars",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-shahadah-the-declaration-of-faith",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-how-and-why-muslims-perform-salah",
+          "order": 3,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-salah-in-the-home-and-mosque",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-the-ten-obligatory-acts",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-zakah-and-its-significance",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "7-how-and-why-muslims-complete-sawm",
+          "order": 7,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "8-the-night-of-power",
+          "order": 8,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "9-id-ul-fitr",
+          "order": 9,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "10-how-and-why-muslims-perform-hajj",
+          "order": 10,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "11-id-ul-adha",
+          "order": 11,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "12-ashura",
+          "order": 12,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "13-different-understandings-of-jihad",
+          "order": 13,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "14-conditions-for-declaring-lesser-jihad",
+          "order": 14,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "15-additional-duties-of-shia-islam",
+          "order": 15,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 180,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/issues-of-good-and-evil-5066.zip",
+      "zipFile": "issues-of-good-and-evil-5066.zip",
+      "kind": "unit",
+      "unitTitle": "Issues of good and evil",
+      "unitSlug": "issues-of-good-and-evil",
+      "lessonCount": 9,
+      "lessonSlugs": [
+        "1-christianity-and-crime",
+        "2-christianity-and-the-aims-of-punishment",
+        "3-christianity-and-types-of-punishment",
+        "4-christianity-and-the-death-penalty",
+        "5-christian-attitudes-to-forgiveness",
+        "6-christian-teachings-about-good-and-evil",
+        "7-christianity-and-suffering",
+        "8-muslim-attitudes-to-forgiveness",
+        "9-islam-and-the-death-penalty"
+      ],
+      "lessons": [
+        {
+          "slug": "1-christianity-and-crime",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-christianity-and-the-aims-of-punishment",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-christianity-and-types-of-punishment",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-christianity-and-the-death-penalty",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-christian-attitudes-to-forgiveness",
+          "order": 5,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-christian-teachings-about-good-and-evil",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "7-christianity-and-suffering",
+          "order": 7,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "8-muslim-attitudes-to-forgiveness",
+          "order": 8,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "9-islam-and-the-death-penalty",
+          "order": 9,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 108,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/jesus-how-do-abrahamic-faiths-view-jesus-differently-4325.zip",
+      "zipFile": "jesus-how-do-abrahamic-faiths-view-jesus-differently-4325.zip",
+      "kind": "unit",
+      "unitTitle": "Jesus HOW DO abrahamic faiths view jesus differently",
+      "unitSlug": "jesus-how-do-abrahamic-faiths-view-jesus-differently",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-anthropology-of-jesus",
+        "2-messianic-prophecy-in-judaism",
+        "3-jesus-of-the-gospels",
+        "4-jesus-the-incarnation",
+        "5-jesus-the-teacher",
+        "6-jesus-islamic-interpretations-"
+      ],
+      "lessons": [
+        {
+          "slug": "1-anthropology-of-jesus",
+          "order": 1,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-messianic-prophecy-in-judaism",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-jesus-of-the-gospels",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-jesus-the-incarnation",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-jesus-the-teacher",
+          "order": 5,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-jesus-islamic-interpretations-",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/knowing-god-does-religious-experience-prove-god-exists-4328.zip",
+      "zipFile": "knowing-god-does-religious-experience-prove-god-exists-4328.zip",
+      "kind": "unit",
+      "unitTitle": "Knowing GOD does religious experience prove GOD exists",
+      "unitSlug": "knowing-god-does-religious-experience-prove-god-exists",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-william-james-and-mystical-experience",
+        "2-persingers-god-helmet",
+        "3-ian-mccormack-and-near-death-experience",
+        "4-st-bernadette-of-lourdes",
+        "5-sufism-and-connecting-with-allah",
+        "6-atman-the-divine-within-all"
+      ],
+      "lessons": [
+        {
+          "slug": "1-william-james-and-mystical-experience",
+          "order": 1,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-persingers-god-helmet",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-ian-mccormack-and-near-death-experience",
+          "order": 3,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-st-bernadette-of-lourdes",
+          "order": 4,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-sufism-and-connecting-with-allah",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-atman-the-divine-within-all",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/living-the-muslim-life-5053.zip",
+      "zipFile": "living-the-muslim-life-5053.zip",
+      "kind": "unit",
+      "unitTitle": "Living the Muslim life",
+      "unitSlug": "living-the-muslim-life",
+      "lessonCount": 10,
+      "lessonSlugs": [
+        "1-shahadah-as-one-of-the-five-pillars",
+        "2-salah-as-one-of-the-five-pillars",
+        "3-contrasting-worship-in-islam-and-christianity",
+        "4-sawm-as-one-of-the-five-pillars",
+        "5-zakah-as-one-of-the-five-pillars",
+        "6-hajj-as-one-of-the-five-pillars",
+        "7-ten-obligatory-acts-of-shia-islam",
+        "8-origins-and-meaning-of-jihad",
+        "9-id-ul-adha-and-id-ul-fitr",
+        "10-id-ul-ghadeer-and-ashura"
+      ],
+      "lessons": [
+        {
+          "slug": "1-shahadah-as-one-of-the-five-pillars",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-salah-as-one-of-the-five-pillars",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-contrasting-worship-in-islam-and-christianity",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-sawm-as-one-of-the-five-pillars",
+          "order": 4,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-zakah-as-one-of-the-five-pillars",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-hajj-as-one-of-the-five-pillars",
+          "order": 6,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "7-ten-obligatory-acts-of-shia-islam",
+          "order": 7,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "8-origins-and-meaning-of-jihad",
+          "order": 8,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "9-id-ul-adha-and-id-ul-fitr",
+          "order": 9,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "10-id-ul-ghadeer-and-ashura",
+          "order": 10,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 120,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/muslim-beliefs-5052.zip",
+      "zipFile": "muslim-beliefs-5052.zip",
+      "kind": "unit",
+      "unitTitle": "Muslim beliefs",
+      "unitSlug": "muslim-beliefs",
+      "lessonCount": 10,
+      "lessonSlugs": [
+        "1-the-six-beliefs-of-sunni-islam",
+        "2-allahs-nature",
+        "3-prophethood",
+        "4-seal-of-the-prophets",
+        "5-holy-books",
+        "6-angels",
+        "7-predestination",
+        "8-judgement-and-the-afterlife",
+        "9-the-five-roots-of-shia-islam",
+        "10-the-imamah"
+      ],
+      "lessons": [
+        {
+          "slug": "1-the-six-beliefs-of-sunni-islam",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-allahs-nature",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-prophethood",
+          "order": 3,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-seal-of-the-prophets",
+          "order": 4,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-holy-books",
+          "order": 5,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-angels",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "7-predestination",
+          "order": 7,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "8-judgement-and-the-afterlife",
+          "order": 8,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "9-the-five-roots-of-shia-islam",
+          "order": 9,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "10-the-imamah",
+          "order": 10,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 120,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-4285.zip",
+      "zipFile": "muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-4285.zip",
+      "kind": "unit",
+      "unitTitle": "Muslims HOW does prayer and fasting help muslims find harmony",
+      "unitSlug": "muslims-how-does-prayer-and-fasting-help-muslims-find-harmony",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-allah-and-harmony",
+        "2-the-shahadah-harmony-through-faith",
+        "3-salat-finding-harmony-through-daily-prayer",
+        "4-mosque-finding-harmony-through-praying-together",
+        "5-sawm-finding-harmony-through-fasting",
+        "6-ramadan-and-harmony"
+      ],
+      "lessons": [
+        {
+          "slug": "1-allah-and-harmony",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-the-shahadah-harmony-through-faith",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-salat-finding-harmony-through-daily-prayer",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-mosque-finding-harmony-through-praying-together",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-sawm-finding-harmony-through-fasting",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-ramadan-and-harmony",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-4299.zip",
+      "zipFile": "muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-4299.zip",
+      "kind": "unit",
+      "unitTitle": "Muslims what ARE THE joys and challenges OF being muslim IN britain",
+      "unitSlug": "muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-muslims-in-britain-today",
+        "2-diversity-in-the-muslim-community-today",
+        "3-belonging-to-a-muslim-family",
+        "4-dress-and-modesty-for-muslims-today",
+        "5-charity-and-generosity",
+        "6-contributions-and-challenges"
+      ],
+      "lessons": [
+        {
+          "slug": "1-muslims-in-britain-today",
+          "order": 1,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-diversity-in-the-muslim-community-today",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-belonging-to-a-muslim-family",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-dress-and-modesty-for-muslims-today",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-charity-and-generosity",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-contributions-and-challenges",
+          "order": 6,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/peace-and-conflict-5054.zip",
+      "zipFile": "peace-and-conflict-5054.zip",
+      "kind": "unit",
+      "unitTitle": "Peace and conflict",
+      "unitSlug": "peace-and-conflict",
+      "lessonCount": 8,
+      "lessonSlugs": [
+        "1-muslim-attitudes-towards-peace",
+        "2-the-role-of-muslims-in-peacemaking",
+        "3-muslim-attitudes-to-conflict",
+        "4-divergent-muslim-attitudes-to-pacifism",
+        "5-islam-and-just-war-theory",
+        "6-holy-war-and-lesser-jihad",
+        "7-muslim-responses-to-weapons-of-mass-destruction",
+        "8-islam-and-issues-surrounding-conflict"
+      ],
+      "lessons": [
+        {
+          "slug": "1-muslim-attitudes-towards-peace",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-the-role-of-muslims-in-peacemaking",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-muslim-attitudes-to-conflict",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-divergent-muslim-attitudes-to-pacifism",
+          "order": 4,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-islam-and-just-war-theory",
+          "order": 5,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-holy-war-and-lesser-jihad",
+          "order": 6,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "7-muslim-responses-to-weapons-of-mass-destruction",
+          "order": 7,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "8-islam-and-issues-surrounding-conflict",
+          "order": 8,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 96,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-4306.zip",
+      "zipFile": "pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-4306.zip",
+      "kind": "unit",
+      "unitTitle": "Pilgrimage WHY might some people visit jerusalem karbala OR makkah",
+      "unitSlug": "pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-the-idea-of-pilgrimage",
+        "2-hajj-a-sacred-duty-for-muslims",
+        "3-hajj-the-impact-on-believers",
+        "4-karbala-a-shia-place-of-pilgrimage",
+        "5-jerusalem-the-site-of-the-jewish-temple",
+        "6-jerusalem-a-place-of-christian-pilgrimage"
+      ],
+      "lessons": [
+        {
+          "slug": "1-the-idea-of-pilgrimage",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-hajj-a-sacred-duty-for-muslims",
+          "order": 2,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-hajj-the-impact-on-believers",
+          "order": 3,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-karbala-a-shia-place-of-pilgrimage",
+          "order": 4,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-jerusalem-the-site-of-the-jewish-temple",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-jerusalem-a-place-of-christian-pilgrimage",
+          "order": 6,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/places-of-worship-what-makes-them-sacred-4275.zip",
+      "zipFile": "places-of-worship-what-makes-them-sacred-4275.zip",
+      "kind": "unit",
+      "unitTitle": "Places OF worship what makes them sacred",
+      "unitSlug": "places-of-worship-what-makes-them-sacred",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-belonging-to-a-church",
+        "2-how-churches-differ",
+        "3-belonging-to-a-mosque",
+        "4-how-mosques-differ",
+        "5-belonging-to-an-orthodox-synagogue",
+        "6-how-synagogues-differ"
+      ],
+      "lessons": [
+        {
+          "slug": "1-belonging-to-a-church",
+          "order": 1,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-how-churches-differ",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-belonging-to-a-mosque",
+          "order": 3,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-how-mosques-differ",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-belonging-to-an-orthodox-synagogue",
+          "order": 5,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-how-synagogues-differ",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/prayer-is-it-possible-to-speak-to-god-4277.zip",
+      "zipFile": "prayer-is-it-possible-to-speak-to-god-4277.zip",
+      "kind": "unit",
+      "unitTitle": "Prayer IS IT possible TO speak TO GOD",
+      "unitSlug": "prayer-is-it-possible-to-speak-to-god",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-introducing-prayer",
+        "2-the-lords-prayer",
+        "3-different-christian-prayers",
+        "4-different-muslim-prayers",
+        "5-humanist-reflection",
+        "6-comparing-prayer-and-reflection"
+      ],
+      "lessons": [
+        {
+          "slug": "1-introducing-prayer",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-the-lords-prayer",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-different-christian-prayers",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-different-muslim-prayers",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-humanist-reflection",
+          "order": 5,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-comparing-prayer-and-reflection",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/prophet-muhammad-how-does-he-inspire-muslims-today-4290.zip",
+      "zipFile": "prophet-muhammad-how-does-he-inspire-muslims-today-4290.zip",
+      "kind": "unit",
+      "unitTitle": "Prophet Muhammad: how does he inspire Muslims today?",
+      "unitSlug": "prophet-muhammad-how-does-he-inspire-muslims-today",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-the-childhood-of-prophet-muhammad",
+        "2-the-early-life-of-prophet-muhammad",
+        "3-prophet-muhammads-challenges",
+        "4-prophet-muhammad-the-leader",
+        "5-the-words-of-prophet-muhammad-today",
+        "6-prophet-muhammad-and-care-for-the-world"
+      ],
+      "lessons": [
+        {
+          "slug": "1-the-childhood-of-prophet-muhammad",
+          "order": 1,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-the-early-life-of-prophet-muhammad",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-prophet-muhammads-challenges",
+          "order": 3,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-prophet-muhammad-the-leader",
+          "order": 4,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-the-words-of-prophet-muhammad-today",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-prophet-muhammad-and-care-for-the-world",
+          "order": 6,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/prophethood-how-are-abrahamic-faiths-connected-through-prophets-4320.zip",
+      "zipFile": "prophethood-how-are-abrahamic-faiths-connected-through-prophets-4320.zip",
+      "kind": "unit",
+      "unitTitle": "Prophethood HOW ARE abrahamic faiths connected through prophets",
+      "unitSlug": "prophethood-how-are-abrahamic-faiths-connected-through-prophets",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-prophethood-in-abrahamic-religions",
+        "2-adam-and-creation",
+        "3-isaac-and-ismail",
+        "4-moses-and-the-burning-bush",
+        "5-david-and-bathsheba",
+        "6-muhammad-the-seal-of-the-prophets"
+      ],
+      "lessons": [
+        {
+          "slug": "1-prophethood-in-abrahamic-religions",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-adam-and-creation",
+          "order": 2,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-isaac-and-ismail",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-moses-and-the-burning-bush",
+          "order": 4,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-david-and-bathsheba",
+          "order": 5,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-muhammad-the-seal-of-the-prophets",
+          "order": 6,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/religion-peace-and-conflict-4355.zip",
+      "zipFile": "religion-peace-and-conflict-4355.zip",
+      "kind": "unit",
+      "unitTitle": "Religion peace and conflict",
+      "unitSlug": "religion-peace-and-conflict",
+      "lessonCount": 15,
+      "lessonSlugs": [
+        "1-the-meaning-and-significance-of-peace-justice-forgiveness-and-reconciliation",
+        "2-violence-including-violent-protest",
+        "3-contrasting-religious-views-about-violence",
+        "4-reasons-for-war",
+        "5-religion-as-a-cause-of-war-and-holy-war",
+        "6-the-just-war-theory",
+        "7-terrorism",
+        "8-pacifism",
+        "9-different-religious-views-about-pacifism",
+        "10-nuclear-weapons-and-nuclear-deterrence",
+        "11-weapons-of-mass-destruction",
+        "12-different-religious-views-about-weapons-of-mass-destruction",
+        "13-religion-and-peace-making",
+        "14-religious-responses-to-victims-of-war",
+        "15-the-work-of-christian-aid-for-victims-of-war"
+      ],
+      "lessons": [
+        {
+          "slug": "1-the-meaning-and-significance-of-peace-justice-forgiveness-and-reconciliation",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-violence-including-violent-protest",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-contrasting-religious-views-about-violence",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-reasons-for-war",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-religion-as-a-cause-of-war-and-holy-war",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-the-just-war-theory",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "7-terrorism",
+          "order": 7,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "8-pacifism",
+          "order": 8,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "9-different-religious-views-about-pacifism",
+          "order": 9,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "10-nuclear-weapons-and-nuclear-deterrence",
+          "order": 10,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "11-weapons-of-mass-destruction",
+          "order": 11,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "12-different-religious-views-about-weapons-of-mass-destruction",
+          "order": 12,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "13-religion-and-peace-making",
+          "order": 13,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "14-religious-responses-to-victims-of-war",
+          "order": 14,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "15-the-work-of-christian-aid-for-victims-of-war",
+          "order": 15,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 180,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/religious-law-what-is-the-social-context-and-relevance-today-4329.zip",
+      "zipFile": "religious-law-what-is-the-social-context-and-relevance-today-4329.zip",
+      "kind": "unit",
+      "unitTitle": "Religious LAW what IS THE social context and relevance today",
+      "unitSlug": "religious-law-what-is-the-social-context-and-relevance-today",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-ten-commandments",
+        "2-two-great-commandments",
+        "3-situation-ethics-of-jesus",
+        "4-muslims-and-shariah-law",
+        "5-interpreting-shariah-using-ijtihad",
+        "6-using-ijtihad-to-understand-differing-muslim-attitudes-to-music"
+      ],
+      "lessons": [
+        {
+          "slug": "1-ten-commandments",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-two-great-commandments",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-situation-ethics-of-jesus",
+          "order": 3,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-muslims-and-shariah-law",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-interpreting-shariah-using-ijtihad",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-using-ijtihad-to-understand-differing-muslim-attitudes-to-music",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/spirituality-how-do-music-and-silence-express-beliefs-4286.zip",
+      "zipFile": "spirituality-how-do-music-and-silence-express-beliefs-4286.zip",
+      "kind": "unit",
+      "unitTitle": "Spirituality HOW DO music and silence express beliefs",
+      "unitSlug": "spirituality-how-do-music-and-silence-express-beliefs",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-different-styles-of-christian-music",
+        "2-christian-words-and-music",
+        "3-inspiration-through-music-in-sikhi",
+        "4-recitation-in-islam",
+        "5-different-muslim-approaches-to-music",
+        "6-stillness-and-silence"
+      ],
+      "lessons": [
+        {
+          "slug": "1-different-styles-of-christian-music",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-christian-words-and-music",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-inspiration-through-music-in-sikhi",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-recitation-in-islam",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-different-muslim-approaches-to-music",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-stillness-and-silence",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/spirituality-how-is-art-used-in-religions-and-beliefs-4291.zip",
+      "zipFile": "spirituality-how-is-art-used-in-religions-and-beliefs-4291.zip",
+      "kind": "unit",
+      "unitTitle": "Spirituality HOW IS ART used IN religions and beliefs",
+      "unitSlug": "spirituality-how-is-art-used-in-religions-and-beliefs",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-symbols-instead-of-words",
+        "2-calligraphy-and-its-importance-to-muslims",
+        "3-poetry-and-expressing-feelings",
+        "4-how-christians-use-art-to-tell-stories",
+        "5-how-christians-use-art-to-show-faith",
+        "6-design-an-artwork-to-express-beliefs"
+      ],
+      "lessons": [
+        {
+          "slug": "1-symbols-instead-of-words",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-calligraphy-and-its-importance-to-muslims",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-poetry-and-expressing-feelings",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-how-christians-use-art-to-tell-stories",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-how-christians-use-art-to-show-faith",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-design-an-artwork-to-express-beliefs",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/stories-how-do-different-people-find-deeper-meanings-4269.zip",
+      "zipFile": "stories-how-do-different-people-find-deeper-meanings-4269.zip",
+      "kind": "unit",
+      "unitTitle": "Stories HOW DO different people find deeper meanings",
+      "unitSlug": "stories-how-do-different-people-find-deeper-meanings",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-stories-and-deeper-meanings",
+        "2-the-story-of-the-lost-son",
+        "3-the-parable-of-the-lost-son-hidden-meanings",
+        "4-muslim-stories-the-crying-camel",
+        "5-muslim-stories-the-ants",
+        "6-the-story-of-the-starfish-thrower"
+      ],
+      "lessons": [
+        {
+          "slug": "1-stories-and-deeper-meanings",
+          "order": 1,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-the-story-of-the-lost-son",
+          "order": 2,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-the-parable-of-the-lost-son-hidden-meanings",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-muslim-stories-the-crying-camel",
+          "order": 4,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-muslim-stories-the-ants",
+          "order": 5,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-the-story-of-the-starfish-thrower",
+          "order": 6,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/the-nature-and-importance-of-islamic-medicine-and-surgery-e84b4670.zip",
+      "zipFile": "the-nature-and-importance-of-islamic-medicine-and-surgery-e84b4670.zip",
+      "kind": "unit",
+      "unitTitle": "The nature and importance of Islamic medicine and surgery",
+      "unitSlug": "the-nature-and-importance-of-islamic-medicine-and-surgery",
+      "lessonCount": 1,
+      "lessonSlugs": [
+        "1-the-nature-and-importance-of-islamic-medicine-and-surgery"
+      ],
+      "lessons": [
+        {
+          "slug": "1-the-nature-and-importance-of-islamic-medicine-and-surgery",
+          "order": 1,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 12,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/the-six-articles-of-faith-ead270a3.zip",
+      "zipFile": "the-six-articles-of-faith-ead270a3.zip",
+      "kind": "unit",
+      "unitTitle": "The six articles of faith",
+      "unitSlug": "the-six-articles-of-faith",
+      "lessonCount": 1,
+      "lessonSlugs": [
+        "1-the-six-articles-of-faith"
+      ],
+      "lessons": [
+        {
+          "slug": "1-the-six-articles-of-faith",
+          "order": 1,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 12,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    },
+    {
+      "zipPath": "/Users/zain-m1max/Library/CloudStorage/Dropbox/Areas/Downloads/the-world-how-do-different-people-explain-how-it-started-4271.zip",
+      "zipFile": "the-world-how-do-different-people-explain-how-it-started-4271.zip",
+      "kind": "unit",
+      "unitTitle": "THE world HOW DO different people explain HOW IT started",
+      "unitSlug": "the-world-how-do-different-people-explain-how-it-started",
+      "lessonCount": 6,
+      "lessonSlugs": [
+        "1-the-idea-of-beginnings",
+        "2-creation-deeper-meanings",
+        "3-muslim-ideas-about-creation",
+        "4-humanists-and-how-the-world-started",
+        "5-different-ideas-about-origins-of-the-world",
+        "6-stewardship-and-care-of-the-world"
+      ],
+      "lessons": [
+        {
+          "slug": "1-the-idea-of-beginnings",
+          "order": 1,
+          "assetTypes": [
+            "docx",
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "2-creation-deeper-meanings",
+          "order": 2,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "3-muslim-ideas-about-creation",
+          "order": 3,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "4-humanists-and-how-the-world-started",
+          "order": 4,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "5-different-ideas-about-origins-of-the-world",
+          "order": 5,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        },
+        {
+          "slug": "6-stewardship-and-care-of-the-world",
+          "order": 6,
+          "assetTypes": [
+            "pdf",
+            "pptx"
+          ],
+          "hasStarterQuiz": true,
+          "hasExitQuiz": true
+        }
+      ],
+      "estimatedQuizItems": 72,
+      "license": "OGL-3.0",
+      "source": "Oak National Academy"
+    }
+  ]
+}

@@ -1,0 +1,3365 @@
+{
+  "subjects": [
+    {
+      "id": "subject-oak-aqidah",
+      "schoolId": "school-demo",
+      "name": "Aqidah",
+      "kind": "Understand"
+    },
+    {
+      "id": "subject-oak-worship",
+      "schoolId": "school-demo",
+      "name": "Worship and practice",
+      "kind": "Understand"
+    },
+    {
+      "id": "subject-oak-seerah",
+      "schoolId": "school-demo",
+      "name": "Seerah",
+      "kind": "Understand"
+    },
+    {
+      "id": "subject-oak-history",
+      "schoolId": "school-demo",
+      "name": "Islamic history",
+      "kind": "Understand"
+    },
+    {
+      "id": "subject-oak-akhlaq",
+      "schoolId": "school-demo",
+      "name": "Akhlaq and life in Britain",
+      "kind": "Understand"
+    },
+    {
+      "id": "subject-oak-comparative",
+      "schoolId": "school-demo",
+      "name": "Comparative RE",
+      "kind": "Understand"
+    }
+  ],
+  "topics": [
+    {
+      "id": "topic-oak-11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world",
+      "subjectId": "subject-oak-history",
+      "name": "11th century islamic worlds HOW similar were THE regions OF THE islamic world",
+      "order": 1
+    },
+    {
+      "id": "topic-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims",
+      "subjectId": "subject-oak-comparative",
+      "name": "Abraham what IS THE significance OF covenants FOR jews christians and muslims",
+      "order": 1
+    },
+    {
+      "id": "topic-oak-caring-how-do-stories-inspire-actions",
+      "subjectId": "subject-oak-comparative",
+      "name": "Caring HOW DO stories inspire actions",
+      "order": 2
+    },
+    {
+      "id": "topic-oak-changing-world-how-should-the-earths-resources-be-used",
+      "subjectId": "subject-oak-comparative",
+      "name": "Changing world HOW should THE earths resources BE used",
+      "order": 3
+    },
+    {
+      "id": "topic-oak-crime-and-punishment",
+      "subjectId": "subject-oak-akhlaq",
+      "name": "Crime and punishment",
+      "order": 1
+    },
+    {
+      "id": "topic-oak-early-islamic-civilisation-essay-writing",
+      "subjectId": "subject-oak-history",
+      "name": "Early Islamic civilisation: essay writing",
+      "order": 2
+    },
+    {
+      "id": "topic-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace",
+      "subjectId": "subject-oak-history",
+      "name": "Early islamic civilisation HOW DID baghdad become THE city OF peace",
+      "order": 3
+    },
+    {
+      "id": "topic-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world",
+      "subjectId": "subject-oak-history",
+      "name": "Early islamic civilisation what connected baghdad TO THE wider world",
+      "order": 4
+    },
+    {
+      "id": "topic-oak-ethics-how-do-we-decide-what-is-good",
+      "subjectId": "subject-oak-comparative",
+      "name": "Ethics HOW DO WE decide what IS good",
+      "order": 4
+    },
+    {
+      "id": "topic-oak-islam-beliefs",
+      "subjectId": "subject-oak-aqidah",
+      "name": "Islam: beliefs",
+      "order": 1
+    },
+    {
+      "id": "topic-oak-islam-beliefs-and-teachings",
+      "subjectId": "subject-oak-aqidah",
+      "name": "Islam: beliefs and teachings",
+      "order": 2
+    },
+    {
+      "id": "topic-oak-islam-practices-",
+      "subjectId": "subject-oak-worship",
+      "name": "Islam: practices",
+      "order": 1
+    },
+    {
+      "id": "topic-oak-islam-practices",
+      "subjectId": "subject-oak-worship",
+      "name": "Islam: practices",
+      "order": 2
+    },
+    {
+      "id": "topic-oak-issues-of-good-and-evil",
+      "subjectId": "subject-oak-akhlaq",
+      "name": "Issues of good and evil",
+      "order": 2
+    },
+    {
+      "id": "topic-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently",
+      "subjectId": "subject-oak-comparative",
+      "name": "Jesus HOW DO abrahamic faiths view jesus differently",
+      "order": 5
+    },
+    {
+      "id": "topic-oak-knowing-god-does-religious-experience-prove-god-exists",
+      "subjectId": "subject-oak-comparative",
+      "name": "Knowing GOD does religious experience prove GOD exists",
+      "order": 6
+    },
+    {
+      "id": "topic-oak-living-the-muslim-life",
+      "subjectId": "subject-oak-akhlaq",
+      "name": "Living the Muslim life",
+      "order": 3
+    },
+    {
+      "id": "topic-oak-muslim-beliefs",
+      "subjectId": "subject-oak-aqidah",
+      "name": "Muslim beliefs",
+      "order": 3
+    },
+    {
+      "id": "topic-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony",
+      "subjectId": "subject-oak-worship",
+      "name": "Muslims HOW does prayer and fasting help muslims find harmony",
+      "order": 3
+    },
+    {
+      "id": "topic-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain",
+      "subjectId": "subject-oak-akhlaq",
+      "name": "Muslims what ARE THE joys and challenges OF being muslim IN britain",
+      "order": 4
+    },
+    {
+      "id": "topic-oak-peace-and-conflict",
+      "subjectId": "subject-oak-comparative",
+      "name": "Peace and conflict",
+      "order": 7
+    },
+    {
+      "id": "topic-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah",
+      "subjectId": "subject-oak-worship",
+      "name": "Pilgrimage WHY might some people visit jerusalem karbala OR makkah",
+      "order": 4
+    },
+    {
+      "id": "topic-oak-places-of-worship-what-makes-them-sacred",
+      "subjectId": "subject-oak-comparative",
+      "name": "Places OF worship what makes them sacred",
+      "order": 8
+    },
+    {
+      "id": "topic-oak-prayer-is-it-possible-to-speak-to-god",
+      "subjectId": "subject-oak-comparative",
+      "name": "Prayer IS IT possible TO speak TO GOD",
+      "order": 9
+    },
+    {
+      "id": "topic-oak-prophet-muhammad-how-does-he-inspire-muslims-today",
+      "subjectId": "subject-oak-seerah",
+      "name": "Prophet Muhammad: how does he inspire Muslims today?",
+      "order": 1
+    },
+    {
+      "id": "topic-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets",
+      "subjectId": "subject-oak-comparative",
+      "name": "Prophethood HOW ARE abrahamic faiths connected through prophets",
+      "order": 10
+    },
+    {
+      "id": "topic-oak-religion-peace-and-conflict",
+      "subjectId": "subject-oak-comparative",
+      "name": "Religion peace and conflict",
+      "order": 11
+    },
+    {
+      "id": "topic-oak-religious-law-what-is-the-social-context-and-relevance-today",
+      "subjectId": "subject-oak-comparative",
+      "name": "Religious LAW what IS THE social context and relevance today",
+      "order": 12
+    },
+    {
+      "id": "topic-oak-spirituality-how-do-music-and-silence-express-beliefs",
+      "subjectId": "subject-oak-comparative",
+      "name": "Spirituality HOW DO music and silence express beliefs",
+      "order": 13
+    },
+    {
+      "id": "topic-oak-spirituality-how-is-art-used-in-religions-and-beliefs",
+      "subjectId": "subject-oak-comparative",
+      "name": "Spirituality HOW IS ART used IN religions and beliefs",
+      "order": 14
+    },
+    {
+      "id": "topic-oak-stories-how-do-different-people-find-deeper-meanings",
+      "subjectId": "subject-oak-comparative",
+      "name": "Stories HOW DO different people find deeper meanings",
+      "order": 15
+    },
+    {
+      "id": "topic-oak-the-nature-and-importance-of-islamic-medicine-and-surgery",
+      "subjectId": "subject-oak-history",
+      "name": "The nature and importance of Islamic medicine and surgery",
+      "order": 5
+    },
+    {
+      "id": "topic-oak-the-six-articles-of-faith",
+      "subjectId": "subject-oak-aqidah",
+      "name": "The six articles of faith",
+      "order": 4
+    },
+    {
+      "id": "topic-oak-the-world-how-do-different-people-explain-how-it-started",
+      "subjectId": "subject-oak-comparative",
+      "name": "THE world HOW DO different people explain HOW IT started",
+      "order": 16
+    }
+  ],
+  "subtopics": [
+    {
+      "id": "sub-oak-11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world-1-baghdad-in-the-11th-century",
+      "topicId": "topic-oak-11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world",
+      "name": "Baghdad in the 11th Century",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world-2-cordoba-in-the-11th-century",
+      "topicId": "topic-oak-11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world",
+      "name": "Cordoba in the 11th Century",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world-1-baghdad-in-the-11th-century"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world-3-sicily-and-other-islamic-worlds-in-the-11th-century",
+      "topicId": "topic-oak-11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world",
+      "name": "Sicily and Other Islamic Worlds in the 11th Century",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world-2-cordoba-in-the-11th-century"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-1-meaning-and-examples-of-covenants",
+      "topicId": "topic-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims",
+      "name": "Meaning and Examples of Covenants",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-2-the-world-of-abram",
+      "topicId": "topic-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims",
+      "name": "The World of Abram",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-1-meaning-and-examples-of-covenants"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-3-becoming-abraham",
+      "topicId": "topic-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims",
+      "name": "Becoming Abraham",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-2-the-world-of-abram"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-4-father-of-many-nations",
+      "topicId": "topic-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims",
+      "name": "Father of Many Nations",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-3-becoming-abraham"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-5-the-promised-lands",
+      "topicId": "topic-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims",
+      "name": "The Promised Lands",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-4-father-of-many-nations"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-6-the-new-covenant",
+      "topicId": "topic-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims",
+      "name": "The New Covenant",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-5-the-promised-lands"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-caring-how-do-stories-inspire-actions-1-thought-experiment-the-idea-of-care",
+      "topicId": "topic-oak-caring-how-do-stories-inspire-actions",
+      "name": "Thought Experiment the Idea of Care",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-caring-how-do-stories-inspire-actions-2-the-story-of-the-good-samaritan",
+      "topicId": "topic-oak-caring-how-do-stories-inspire-actions",
+      "name": "The Story of the Good Samaritan",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-caring-how-do-stories-inspire-actions-1-thought-experiment-the-idea-of-care"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-caring-how-do-stories-inspire-actions-3-the-good-samaritan-christian-caring-today",
+      "topicId": "topic-oak-caring-how-do-stories-inspire-actions",
+      "name": "The Good Samaritan Christian Caring Today",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-caring-how-do-stories-inspire-actions-2-the-story-of-the-good-samaritan"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-caring-how-do-stories-inspire-actions-4-the-story-of-muhammad-and-the-hungry-stranger",
+      "topicId": "topic-oak-caring-how-do-stories-inspire-actions",
+      "name": "The Story of Muhammad and the Hungry Stranger",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-caring-how-do-stories-inspire-actions-3-the-good-samaritan-christian-caring-today"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-caring-how-do-stories-inspire-actions-5-the-hungry-stranger-muslim-caring-today",
+      "topicId": "topic-oak-caring-how-do-stories-inspire-actions",
+      "name": "The Hungry Stranger Muslim Caring Today",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-caring-how-do-stories-inspire-actions-4-the-story-of-muhammad-and-the-hungry-stranger"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-caring-how-do-stories-inspire-actions-6-how-faith-can-inspire-others-to-care",
+      "topicId": "topic-oak-caring-how-do-stories-inspire-actions",
+      "name": "How Faith Can Inspire Others to Care",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-caring-how-do-stories-inspire-actions-5-the-hungry-stranger-muslim-caring-today"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-changing-world-how-should-the-earths-resources-be-used-1-stewardship-versus-dominion",
+      "topicId": "topic-oak-changing-world-how-should-the-earths-resources-be-used",
+      "name": "Stewardship Versus Dominion",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-changing-world-how-should-the-earths-resources-be-used-2-khalifah-muslim-perspectives-on-the-earth",
+      "topicId": "topic-oak-changing-world-how-should-the-earths-resources-be-used",
+      "name": "Khalifah Muslim Perspectives on the Earth",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-changing-world-how-should-the-earths-resources-be-used-1-stewardship-versus-dominion"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-changing-world-how-should-the-earths-resources-be-used-3-tikkun-olam-and-the-role-of-personal-responsibility",
+      "topicId": "topic-oak-changing-world-how-should-the-earths-resources-be-used",
+      "name": "Tikkun Olam and the Role of Personal Responsibility",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-changing-world-how-should-the-earths-resources-be-used-2-khalifah-muslim-perspectives-on-the-earth"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-changing-world-how-should-the-earths-resources-be-used-4-pope-francis-and-the-laudato-si-encyclical",
+      "topicId": "topic-oak-changing-world-how-should-the-earths-resources-be-used",
+      "name": "Pope Francis and the Laudato Si Encyclical",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-changing-world-how-should-the-earths-resources-be-used-3-tikkun-olam-and-the-role-of-personal-responsibility"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-changing-world-how-should-the-earths-resources-be-used-5-peter-singer-and-animal-rights",
+      "topicId": "topic-oak-changing-world-how-should-the-earths-resources-be-used",
+      "name": "Peter Singer and Animal Rights",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-changing-world-how-should-the-earths-resources-be-used-4-pope-francis-and-the-laudato-si-encyclical"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-changing-world-how-should-the-earths-resources-be-used-6-mary-midgley-and-why-animals-matter",
+      "topicId": "topic-oak-changing-world-how-should-the-earths-resources-be-used",
+      "name": "Mary Midgley and Why Animals Matter",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-changing-world-how-should-the-earths-resources-be-used-5-peter-singer-and-animal-rights"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-crime-and-punishment-1-muslim-attitudes-towards-justice",
+      "topicId": "topic-oak-crime-and-punishment",
+      "name": "Muslim Attitudes Towards Justice",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-crime-and-punishment-2-muslim-attitudes-towards-crime",
+      "topicId": "topic-oak-crime-and-punishment",
+      "name": "Muslim Attitudes Towards Crime",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-crime-and-punishment-1-muslim-attitudes-towards-justice"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-crime-and-punishment-3-the-muslim-chaplains-association-and-mosaic",
+      "topicId": "topic-oak-crime-and-punishment",
+      "name": "The Muslim Chaplains Association and Mosaic",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-crime-and-punishment-2-muslim-attitudes-towards-crime"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-crime-and-punishment-4-muslim-teachings-about-good-evil-and-suffering",
+      "topicId": "topic-oak-crime-and-punishment",
+      "name": "Muslim Teachings About Good Evil and Suffering",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-crime-and-punishment-3-the-muslim-chaplains-association-and-mosaic"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-crime-and-punishment-5-islam-and-the-aims-of-punishment",
+      "topicId": "topic-oak-crime-and-punishment",
+      "name": "Islam and the Aims of Punishment",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-crime-and-punishment-4-muslim-teachings-about-good-evil-and-suffering"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-crime-and-punishment-6-muslim-attitudes-towards-punishment",
+      "topicId": "topic-oak-crime-and-punishment",
+      "name": "Muslim Attitudes Towards Punishment",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-crime-and-punishment-5-islam-and-the-aims-of-punishment"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-crime-and-punishment-7-muslim-teachings-about-forgiveness",
+      "topicId": "topic-oak-crime-and-punishment",
+      "name": "Muslim Teachings About Forgiveness",
+      "order": 7,
+      "prerequisiteIds": [
+        "sub-oak-crime-and-punishment-6-muslim-attitudes-towards-punishment"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-crime-and-punishment-8-islam-and-the-treatment-of-criminals",
+      "topicId": "topic-oak-crime-and-punishment",
+      "name": "Islam and the Treatment of Criminals",
+      "order": 8,
+      "prerequisiteIds": [
+        "sub-oak-crime-and-punishment-7-muslim-teachings-about-forgiveness"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-crime-and-punishment-9-muslim-attitudes-towards-the-death-penalty",
+      "topicId": "topic-oak-crime-and-punishment",
+      "name": "Muslim Attitudes Towards the Death Penalty",
+      "order": 9,
+      "prerequisiteIds": [
+        "sub-oak-crime-and-punishment-8-islam-and-the-treatment-of-criminals"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-essay-writing-1-identifying-features-of-an-essay-for-writing-about-early-islamic-civilisation",
+      "topicId": "topic-oak-early-islamic-civilisation-essay-writing",
+      "name": "Identifying Features of an Essay for Writing About Early Islamic Civilisation",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-essay-writing-2-researching-early-islamic-civilisation",
+      "topicId": "topic-oak-early-islamic-civilisation-essay-writing",
+      "name": "Researching Early Islamic Civilisation",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-essay-writing-1-identifying-features-of-an-essay-for-writing-about-early-islamic-civilisation"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-essay-writing-3-plan-and-write-the-introduction-of-an-essay-about-early-islamic-civilisation",
+      "topicId": "topic-oak-early-islamic-civilisation-essay-writing",
+      "name": "Plan and Write the Introduction of an Essay About Early Islamic Civilisation",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-essay-writing-2-researching-early-islamic-civilisation"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-essay-writing-4-planning-and-writing-section-one-of-an-essay-about-early-islamic-civilisation",
+      "topicId": "topic-oak-early-islamic-civilisation-essay-writing",
+      "name": "Planning and Writing Section One of an Essay About Early Islamic Civilisation",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-essay-writing-3-plan-and-write-the-introduction-of-an-essay-about-early-islamic-civilisation"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-essay-writing-5-planning-and-writing-section-two-of-an-essay-about-early-islamic-civilisation",
+      "topicId": "topic-oak-early-islamic-civilisation-essay-writing",
+      "name": "Planning and Writing Section Two of an Essay About Early Islamic Civilisation",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-essay-writing-4-planning-and-writing-section-one-of-an-essay-about-early-islamic-civilisation"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-essay-writing-6-planning-and-writing-the-conclusion-of-an-essay-about-early-islamic-civilisation",
+      "topicId": "topic-oak-early-islamic-civilisation-essay-writing",
+      "name": "Planning and Writing the Conclusion of an Essay About Early Islamic Civilisation",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-essay-writing-5-planning-and-writing-section-two-of-an-essay-about-early-islamic-civilisation"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-essay-writing-7-presenting-our-knowledge-related-to-early-islamic-civilisation",
+      "topicId": "topic-oak-early-islamic-civilisation-essay-writing",
+      "name": "Presenting Our Knowledge Related to Early Islamic Civilisation",
+      "order": 7,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-essay-writing-6-planning-and-writing-the-conclusion-of-an-essay-about-early-islamic-civilisation"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-1-muhammad-the-quran-and-the-rise-of-islam",
+      "topicId": "topic-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace",
+      "name": "Muhammad the Quran and the Rise of Islam",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-2-the-early-success-of-islam",
+      "topicId": "topic-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace",
+      "name": "The Early Success of Islam",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-1-muhammad-the-quran-and-the-rise-of-islam"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-3-the-early-caliphates-and-the-spread-of-islam",
+      "topicId": "topic-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace",
+      "name": "The Early Caliphates and the Spread of Islam",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-2-the-early-success-of-islam"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-4-the-geography-of-the-umayyad-caliphate",
+      "topicId": "topic-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace",
+      "name": "The Geography of the Umayyad Caliphate",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-3-the-early-caliphates-and-the-spread-of-islam"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-5-baghdad-the-city-of-peace",
+      "topicId": "topic-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace",
+      "name": "Baghdad the City of Peace",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-4-the-geography-of-the-umayyad-caliphate"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-6-how-baghdad-became-the-city-of-peace",
+      "topicId": "topic-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace",
+      "name": "How Baghdad Became the City of Peace",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-5-baghdad-the-city-of-peace"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-1-europe-the-mediterranean-and-asia-in-the-early-9th-century-world",
+      "topicId": "topic-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world",
+      "name": "Europe the Mediterranean and Asia in the Early 9th Century World",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-2-baghdads-connections-to-the-east",
+      "topicId": "topic-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world",
+      "name": "Baghdads Connections to the East",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-1-europe-the-mediterranean-and-asia-in-the-early-9th-century-world"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-3-baghdads-connections-to-the-west",
+      "topicId": "topic-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world",
+      "name": "Baghdads Connections to the West",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-2-baghdads-connections-to-the-east"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-4-baghdad-and-the-spread-of-ideas",
+      "topicId": "topic-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world",
+      "name": "Baghdad and the Spread of Ideas",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-3-baghdads-connections-to-the-west"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-5-baghdad-and-cordoba",
+      "topicId": "topic-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world",
+      "name": "Baghdad and Cordoba",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-4-baghdad-and-the-spread-of-ideas"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-6-baghdads-connection-to-the-medieval-world",
+      "topicId": "topic-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world",
+      "name": "Baghdads Connection to the Medieval World",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-5-baghdad-and-cordoba"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-ethics-how-do-we-decide-what-is-good-1-ethics-and-values",
+      "topicId": "topic-oak-ethics-how-do-we-decide-what-is-good",
+      "name": "Ethics and Values",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-ethics-how-do-we-decide-what-is-good-2-christian-values",
+      "topicId": "topic-oak-ethics-how-do-we-decide-what-is-good",
+      "name": "Christian Values",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-ethics-how-do-we-decide-what-is-good-1-ethics-and-values"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-ethics-how-do-we-decide-what-is-good-3-muslim-values",
+      "topicId": "topic-oak-ethics-how-do-we-decide-what-is-good",
+      "name": "Muslim Values",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-ethics-how-do-we-decide-what-is-good-2-christian-values"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-ethics-how-do-we-decide-what-is-good-4-humanist-values",
+      "topicId": "topic-oak-ethics-how-do-we-decide-what-is-good",
+      "name": "Humanist Values",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-ethics-how-do-we-decide-what-is-good-3-muslim-values"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-ethics-how-do-we-decide-what-is-good-5-aristotle-and-the-golden-mean",
+      "topicId": "topic-oak-ethics-how-do-we-decide-what-is-good",
+      "name": "Aristotle and the Golden Mean",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-ethics-how-do-we-decide-what-is-good-4-humanist-values"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-ethics-how-do-we-decide-what-is-good-6-deciding-what-is-a-good-life",
+      "topicId": "topic-oak-ethics-how-do-we-decide-what-is-good",
+      "name": "Deciding What Is a Good Life",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-ethics-how-do-we-decide-what-is-good-5-aristotle-and-the-golden-mean"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-1-the-six-articles-of-faith",
+      "topicId": "topic-oak-islam-beliefs",
+      "name": "The Six Articles of Faith",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-2-the-five-roots-of-usul-ad-din",
+      "topicId": "topic-oak-islam-beliefs",
+      "name": "The Five Roots of Usul Ad Din",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-1-the-six-articles-of-faith"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-3-tawhid",
+      "topicId": "topic-oak-islam-beliefs",
+      "name": "Tawhid",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-2-the-five-roots-of-usul-ad-din"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-4-the-nature-of-allah",
+      "topicId": "topic-oak-islam-beliefs",
+      "name": "The Nature of Allah",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-3-tawhid"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-5-nature-and-role-of-angels",
+      "topicId": "topic-oak-islam-beliefs",
+      "name": "Nature and Role of Angels",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-4-the-nature-of-allah"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-6-the-last-day-resurrection-and-judgement",
+      "topicId": "topic-oak-islam-beliefs",
+      "name": "The Last Day Resurrection and Judgement",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-5-nature-and-role-of-angels"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-7-predestination-and-human-freedom",
+      "topicId": "topic-oak-islam-beliefs",
+      "name": "Predestination and Human Freedom",
+      "order": 7,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-6-the-last-day-resurrection-and-judgement"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-8-human-responsibility-and-accountability",
+      "topicId": "topic-oak-islam-beliefs",
+      "name": "Human Responsibility and Accountability",
+      "order": 8,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-7-predestination-and-human-freedom"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-9-life-after-death-in-islam",
+      "topicId": "topic-oak-islam-beliefs",
+      "name": "Life After Death in Islam",
+      "order": 9,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-8-human-responsibility-and-accountability"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-10-role-and-importance-of-adam",
+      "topicId": "topic-oak-islam-beliefs",
+      "name": "Role and Importance of Adam",
+      "order": 10,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-9-life-after-death-in-islam"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-11-role-and-importance-of-ibrahim",
+      "topicId": "topic-oak-islam-beliefs",
+      "name": "Role and Importance of Ibrahim",
+      "order": 11,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-10-role-and-importance-of-adam"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-12-role-and-importace-of-muhammad",
+      "topicId": "topic-oak-islam-beliefs",
+      "name": "Role and Importace of Muhammad",
+      "order": 12,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-11-role-and-importance-of-ibrahim"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-13-revelation-and-authority-of-the-quran",
+      "topicId": "topic-oak-islam-beliefs",
+      "name": "Revelation and Authority of the Quran",
+      "order": 13,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-12-role-and-importace-of-muhammad"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-14-authority-of-other-sacred-texts-in-islam",
+      "topicId": "topic-oak-islam-beliefs",
+      "name": "Authority of Other Sacred Texts in Islam",
+      "order": 14,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-13-revelation-and-authority-of-the-quran"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-15-the-imamate-in-shia-islam",
+      "topicId": "topic-oak-islam-beliefs",
+      "name": "The Imamate in Shia Islam",
+      "order": 15,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-14-authority-of-other-sacred-texts-in-islam"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-and-teachings-1-tawhid-and-the-nature-of-allah",
+      "topicId": "topic-oak-islam-beliefs-and-teachings",
+      "name": "Tawhid and the Nature of Allah",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-and-teachings-2-foundations-of-faith-sunni-islam",
+      "topicId": "topic-oak-islam-beliefs-and-teachings",
+      "name": "Foundations of Faith Sunni Islam",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-and-teachings-1-tawhid-and-the-nature-of-allah"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-and-teachings-3-foundations-of-faith-shia-islam",
+      "topicId": "topic-oak-islam-beliefs-and-teachings",
+      "name": "Foundations of Faith Shia Islam",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-and-teachings-2-foundations-of-faith-sunni-islam"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-and-teachings-4-the-nature-of-prophethood",
+      "topicId": "topic-oak-islam-beliefs-and-teachings",
+      "name": "The Nature of Prophethood",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-and-teachings-3-foundations-of-faith-shia-islam"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-and-teachings-5-examples-of-prophets",
+      "topicId": "topic-oak-islam-beliefs-and-teachings",
+      "name": "Examples of Prophets",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-and-teachings-4-the-nature-of-prophethood"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-and-teachings-6-muhammad-as-the-seal-of-the-prophets",
+      "topicId": "topic-oak-islam-beliefs-and-teachings",
+      "name": "Muhammad as the Seal of the Prophets",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-and-teachings-5-examples-of-prophets"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": "the Prophet Muhammad ﷺ"
+    },
+    {
+      "id": "sub-oak-islam-beliefs-and-teachings-7-significance-of-angels",
+      "topicId": "topic-oak-islam-beliefs-and-teachings",
+      "name": "Significance of Angels",
+      "order": 7,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-and-teachings-6-muhammad-as-the-seal-of-the-prophets"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-and-teachings-8-diversity-in-belief-about-angels-and-free-will",
+      "topicId": "topic-oak-islam-beliefs-and-teachings",
+      "name": "Diversity in Belief About Angels and Free Will",
+      "order": 8,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-and-teachings-7-significance-of-angels"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-and-teachings-9-human-responsibility-and-freedom",
+      "topicId": "topic-oak-islam-beliefs-and-teachings",
+      "name": "Human Responsibility and Freedom",
+      "order": 9,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-and-teachings-8-diversity-in-belief-about-angels-and-free-will"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-and-teachings-10-heaven-and-hell-in-islam",
+      "topicId": "topic-oak-islam-beliefs-and-teachings",
+      "name": "Heaven and Hell in Islam",
+      "order": 10,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-and-teachings-9-human-responsibility-and-freedom"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-beliefs-and-teachings-11-islamic-attitudes-to-holy-books",
+      "topicId": "topic-oak-islam-beliefs-and-teachings",
+      "name": "Islamic Attitudes to Holy Books",
+      "order": 11,
+      "prerequisiteIds": [
+        "sub-oak-islam-beliefs-and-teachings-10-heaven-and-hell-in-islam"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices--1-shahadah-the-muslim-statement-of-faith",
+      "topicId": "topic-oak-islam-practices-",
+      "name": "Shahadah the Muslim Statement of Faith",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices--2-salah-in-the-mosque-and-home",
+      "topicId": "topic-oak-islam-practices-",
+      "name": "Salah in the Mosque and Home",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices--1-shahadah-the-muslim-statement-of-faith"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices--3-zakah-and-its-uses",
+      "topicId": "topic-oak-islam-practices-",
+      "name": "Zakah and Its Uses",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices--2-salah-in-the-mosque-and-home"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices--4-fasting-during-ramadan",
+      "topicId": "topic-oak-islam-practices-",
+      "name": "Fasting During Ramadan",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices--3-zakah-and-its-uses"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices--5-the-night-of-power-and-id-ul-fitr",
+      "topicId": "topic-oak-islam-practices-",
+      "name": "The Night of Power and Id Ul Fitr",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices--4-fasting-during-ramadan"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices--6-hajj-and-shia-shrines",
+      "topicId": "topic-oak-islam-practices-",
+      "name": "Hajj and Shia Shrines",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices--5-the-night-of-power-and-id-ul-fitr"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices--7-celebrating-id-ul-adha",
+      "topicId": "topic-oak-islam-practices-",
+      "name": "Celebrating Id Ul Adha",
+      "order": 7,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices--6-hajj-and-shia-shrines"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices--8-ten-obligatory-acts-shia-distinctions",
+      "topicId": "topic-oak-islam-practices-",
+      "name": "Ten Obligatory Acts Shia Distinctions",
+      "order": 8,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices--7-celebrating-id-ul-adha"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices--9-jihad-greater-and-lesser",
+      "topicId": "topic-oak-islam-practices-",
+      "name": "Jihad Greater and Lesser",
+      "order": 9,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices--8-ten-obligatory-acts-shia-distinctions"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices--10-ten-obligatory-acts-in-action",
+      "topicId": "topic-oak-islam-practices-",
+      "name": "Ten Obligatory Acts in Action",
+      "order": 10,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices--9-jihad-greater-and-lesser"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices--11-ashura-in-britain-and-worldwide",
+      "topicId": "topic-oak-islam-practices-",
+      "name": "Ashura in Britain and Worldwide",
+      "order": 11,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices--10-ten-obligatory-acts-in-action"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices-1-the-five-pillars",
+      "topicId": "topic-oak-islam-practices",
+      "name": "The Five Pillars",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices-2-shahadah-the-declaration-of-faith",
+      "topicId": "topic-oak-islam-practices",
+      "name": "Shahadah the Declaration of Faith",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices-1-the-five-pillars"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices-3-how-and-why-muslims-perform-salah",
+      "topicId": "topic-oak-islam-practices",
+      "name": "How and Why Muslims Perform Salah",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices-2-shahadah-the-declaration-of-faith"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices-4-salah-in-the-home-and-mosque",
+      "topicId": "topic-oak-islam-practices",
+      "name": "Salah in the Home and Mosque",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices-3-how-and-why-muslims-perform-salah"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices-5-the-ten-obligatory-acts",
+      "topicId": "topic-oak-islam-practices",
+      "name": "The Ten Obligatory Acts",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices-4-salah-in-the-home-and-mosque"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices-6-zakah-and-its-significance",
+      "topicId": "topic-oak-islam-practices",
+      "name": "Zakah and Its Significance",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices-5-the-ten-obligatory-acts"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices-7-how-and-why-muslims-complete-sawm",
+      "topicId": "topic-oak-islam-practices",
+      "name": "How and Why Muslims Complete Sawm",
+      "order": 7,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices-6-zakah-and-its-significance"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices-8-the-night-of-power",
+      "topicId": "topic-oak-islam-practices",
+      "name": "The Night of Power",
+      "order": 8,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices-7-how-and-why-muslims-complete-sawm"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices-9-id-ul-fitr",
+      "topicId": "topic-oak-islam-practices",
+      "name": "Id Ul Fitr",
+      "order": 9,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices-8-the-night-of-power"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices-10-how-and-why-muslims-perform-hajj",
+      "topicId": "topic-oak-islam-practices",
+      "name": "How and Why Muslims Perform Hajj",
+      "order": 10,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices-9-id-ul-fitr"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices-11-id-ul-adha",
+      "topicId": "topic-oak-islam-practices",
+      "name": "Id Ul Adha",
+      "order": 11,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices-10-how-and-why-muslims-perform-hajj"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices-12-ashura",
+      "topicId": "topic-oak-islam-practices",
+      "name": "Ashura",
+      "order": 12,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices-11-id-ul-adha"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices-13-different-understandings-of-jihad",
+      "topicId": "topic-oak-islam-practices",
+      "name": "Different Understandings of Jihad",
+      "order": 13,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices-12-ashura"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices-14-conditions-for-declaring-lesser-jihad",
+      "topicId": "topic-oak-islam-practices",
+      "name": "Conditions for Declaring Lesser Jihad",
+      "order": 14,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices-13-different-understandings-of-jihad"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-islam-practices-15-additional-duties-of-shia-islam",
+      "topicId": "topic-oak-islam-practices",
+      "name": "Additional Duties of Shia Islam",
+      "order": 15,
+      "prerequisiteIds": [
+        "sub-oak-islam-practices-14-conditions-for-declaring-lesser-jihad"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-issues-of-good-and-evil-1-christianity-and-crime",
+      "topicId": "topic-oak-issues-of-good-and-evil",
+      "name": "Christianity and Crime",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-issues-of-good-and-evil-2-christianity-and-the-aims-of-punishment",
+      "topicId": "topic-oak-issues-of-good-and-evil",
+      "name": "Christianity and the Aims of Punishment",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-issues-of-good-and-evil-1-christianity-and-crime"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-issues-of-good-and-evil-3-christianity-and-types-of-punishment",
+      "topicId": "topic-oak-issues-of-good-and-evil",
+      "name": "Christianity and Types of Punishment",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-issues-of-good-and-evil-2-christianity-and-the-aims-of-punishment"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-issues-of-good-and-evil-4-christianity-and-the-death-penalty",
+      "topicId": "topic-oak-issues-of-good-and-evil",
+      "name": "Christianity and the Death Penalty",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-issues-of-good-and-evil-3-christianity-and-types-of-punishment"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-issues-of-good-and-evil-5-christian-attitudes-to-forgiveness",
+      "topicId": "topic-oak-issues-of-good-and-evil",
+      "name": "Christian Attitudes to Forgiveness",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-issues-of-good-and-evil-4-christianity-and-the-death-penalty"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-issues-of-good-and-evil-6-christian-teachings-about-good-and-evil",
+      "topicId": "topic-oak-issues-of-good-and-evil",
+      "name": "Christian Teachings About Good and Evil",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-issues-of-good-and-evil-5-christian-attitudes-to-forgiveness"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-issues-of-good-and-evil-7-christianity-and-suffering",
+      "topicId": "topic-oak-issues-of-good-and-evil",
+      "name": "Christianity and Suffering",
+      "order": 7,
+      "prerequisiteIds": [
+        "sub-oak-issues-of-good-and-evil-6-christian-teachings-about-good-and-evil"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-issues-of-good-and-evil-8-muslim-attitudes-to-forgiveness",
+      "topicId": "topic-oak-issues-of-good-and-evil",
+      "name": "Muslim Attitudes to Forgiveness",
+      "order": 8,
+      "prerequisiteIds": [
+        "sub-oak-issues-of-good-and-evil-7-christianity-and-suffering"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-issues-of-good-and-evil-9-islam-and-the-death-penalty",
+      "topicId": "topic-oak-issues-of-good-and-evil",
+      "name": "Islam and the Death Penalty",
+      "order": 9,
+      "prerequisiteIds": [
+        "sub-oak-issues-of-good-and-evil-8-muslim-attitudes-to-forgiveness"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-1-anthropology-of-jesus",
+      "topicId": "topic-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently",
+      "name": "Anthropology of Jesus",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-2-messianic-prophecy-in-judaism",
+      "topicId": "topic-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently",
+      "name": "Messianic Prophecy in Judaism",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-1-anthropology-of-jesus"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-3-jesus-of-the-gospels",
+      "topicId": "topic-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently",
+      "name": "Jesus of the Gospels",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-2-messianic-prophecy-in-judaism"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-4-jesus-the-incarnation",
+      "topicId": "topic-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently",
+      "name": "Jesus the Incarnation",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-3-jesus-of-the-gospels"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-5-jesus-the-teacher",
+      "topicId": "topic-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently",
+      "name": "Jesus the Teacher",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-4-jesus-the-incarnation"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-6-jesus-islamic-interpretations-",
+      "topicId": "topic-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently",
+      "name": "Jesus Islamic Interpretations ",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-5-jesus-the-teacher"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-knowing-god-does-religious-experience-prove-god-exists-1-william-james-and-mystical-experience",
+      "topicId": "topic-oak-knowing-god-does-religious-experience-prove-god-exists",
+      "name": "William James and Mystical Experience",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-knowing-god-does-religious-experience-prove-god-exists-2-persingers-god-helmet",
+      "topicId": "topic-oak-knowing-god-does-religious-experience-prove-god-exists",
+      "name": "Persingers God Helmet",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-knowing-god-does-religious-experience-prove-god-exists-1-william-james-and-mystical-experience"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-knowing-god-does-religious-experience-prove-god-exists-3-ian-mccormack-and-near-death-experience",
+      "topicId": "topic-oak-knowing-god-does-religious-experience-prove-god-exists",
+      "name": "Ian Mccormack and Near Death Experience",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-knowing-god-does-religious-experience-prove-god-exists-2-persingers-god-helmet"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-knowing-god-does-religious-experience-prove-god-exists-4-st-bernadette-of-lourdes",
+      "topicId": "topic-oak-knowing-god-does-religious-experience-prove-god-exists",
+      "name": "St Bernadette of Lourdes",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-knowing-god-does-religious-experience-prove-god-exists-3-ian-mccormack-and-near-death-experience"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-knowing-god-does-religious-experience-prove-god-exists-5-sufism-and-connecting-with-allah",
+      "topicId": "topic-oak-knowing-god-does-religious-experience-prove-god-exists",
+      "name": "Sufism and Connecting with Allah",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-knowing-god-does-religious-experience-prove-god-exists-4-st-bernadette-of-lourdes"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-knowing-god-does-religious-experience-prove-god-exists-6-atman-the-divine-within-all",
+      "topicId": "topic-oak-knowing-god-does-religious-experience-prove-god-exists",
+      "name": "Atman the Divine Within All",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-knowing-god-does-religious-experience-prove-god-exists-5-sufism-and-connecting-with-allah"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-living-the-muslim-life-1-shahadah-as-one-of-the-five-pillars",
+      "topicId": "topic-oak-living-the-muslim-life",
+      "name": "Shahadah as One of the Five Pillars",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-living-the-muslim-life-2-salah-as-one-of-the-five-pillars",
+      "topicId": "topic-oak-living-the-muslim-life",
+      "name": "Salah as One of the Five Pillars",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-living-the-muslim-life-1-shahadah-as-one-of-the-five-pillars"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-living-the-muslim-life-3-contrasting-worship-in-islam-and-christianity",
+      "topicId": "topic-oak-living-the-muslim-life",
+      "name": "Contrasting Worship in Islam and Christianity",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-living-the-muslim-life-2-salah-as-one-of-the-five-pillars"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-living-the-muslim-life-4-sawm-as-one-of-the-five-pillars",
+      "topicId": "topic-oak-living-the-muslim-life",
+      "name": "Sawm as One of the Five Pillars",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-living-the-muslim-life-3-contrasting-worship-in-islam-and-christianity"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-living-the-muslim-life-5-zakah-as-one-of-the-five-pillars",
+      "topicId": "topic-oak-living-the-muslim-life",
+      "name": "Zakah as One of the Five Pillars",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-living-the-muslim-life-4-sawm-as-one-of-the-five-pillars"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-living-the-muslim-life-6-hajj-as-one-of-the-five-pillars",
+      "topicId": "topic-oak-living-the-muslim-life",
+      "name": "Hajj as One of the Five Pillars",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-living-the-muslim-life-5-zakah-as-one-of-the-five-pillars"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-living-the-muslim-life-7-ten-obligatory-acts-of-shia-islam",
+      "topicId": "topic-oak-living-the-muslim-life",
+      "name": "Ten Obligatory Acts of Shia Islam",
+      "order": 7,
+      "prerequisiteIds": [
+        "sub-oak-living-the-muslim-life-6-hajj-as-one-of-the-five-pillars"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-living-the-muslim-life-8-origins-and-meaning-of-jihad",
+      "topicId": "topic-oak-living-the-muslim-life",
+      "name": "Origins and Meaning of Jihad",
+      "order": 8,
+      "prerequisiteIds": [
+        "sub-oak-living-the-muslim-life-7-ten-obligatory-acts-of-shia-islam"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-living-the-muslim-life-9-id-ul-adha-and-id-ul-fitr",
+      "topicId": "topic-oak-living-the-muslim-life",
+      "name": "Id Ul Adha and Id Ul Fitr",
+      "order": 9,
+      "prerequisiteIds": [
+        "sub-oak-living-the-muslim-life-8-origins-and-meaning-of-jihad"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-living-the-muslim-life-10-id-ul-ghadeer-and-ashura",
+      "topicId": "topic-oak-living-the-muslim-life",
+      "name": "Id Ul Ghadeer and Ashura",
+      "order": 10,
+      "prerequisiteIds": [
+        "sub-oak-living-the-muslim-life-9-id-ul-adha-and-id-ul-fitr"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslim-beliefs-1-the-six-beliefs-of-sunni-islam",
+      "topicId": "topic-oak-muslim-beliefs",
+      "name": "The Six Beliefs of Sunni Islam",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslim-beliefs-2-allahs-nature",
+      "topicId": "topic-oak-muslim-beliefs",
+      "name": "Allah's Nature",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-muslim-beliefs-1-the-six-beliefs-of-sunni-islam"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslim-beliefs-3-prophethood",
+      "topicId": "topic-oak-muslim-beliefs",
+      "name": "Prophethood",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-muslim-beliefs-2-allahs-nature"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": "the Prophet Muhammad ﷺ"
+    },
+    {
+      "id": "sub-oak-muslim-beliefs-4-seal-of-the-prophets",
+      "topicId": "topic-oak-muslim-beliefs",
+      "name": "Seal of the Prophets",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-muslim-beliefs-3-prophethood"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": "the Prophet Muhammad ﷺ"
+    },
+    {
+      "id": "sub-oak-muslim-beliefs-5-holy-books",
+      "topicId": "topic-oak-muslim-beliefs",
+      "name": "Holy Books",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-muslim-beliefs-4-seal-of-the-prophets"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslim-beliefs-6-angels",
+      "topicId": "topic-oak-muslim-beliefs",
+      "name": "Angels",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-muslim-beliefs-5-holy-books"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslim-beliefs-7-predestination",
+      "topicId": "topic-oak-muslim-beliefs",
+      "name": "Predestination",
+      "order": 7,
+      "prerequisiteIds": [
+        "sub-oak-muslim-beliefs-6-angels"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslim-beliefs-8-judgement-and-the-afterlife",
+      "topicId": "topic-oak-muslim-beliefs",
+      "name": "Judgement and the Afterlife",
+      "order": 8,
+      "prerequisiteIds": [
+        "sub-oak-muslim-beliefs-7-predestination"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslim-beliefs-9-the-five-roots-of-shia-islam",
+      "topicId": "topic-oak-muslim-beliefs",
+      "name": "The Five Roots of Shia Islam",
+      "order": 9,
+      "prerequisiteIds": [
+        "sub-oak-muslim-beliefs-8-judgement-and-the-afterlife"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslim-beliefs-10-the-imamah",
+      "topicId": "topic-oak-muslim-beliefs",
+      "name": "The Imamah",
+      "order": 10,
+      "prerequisiteIds": [
+        "sub-oak-muslim-beliefs-9-the-five-roots-of-shia-islam"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-1-allah-and-harmony",
+      "topicId": "topic-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony",
+      "name": "Allah and Harmony",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-2-the-shahadah-harmony-through-faith",
+      "topicId": "topic-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony",
+      "name": "The Shahadah Harmony Through Faith",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-1-allah-and-harmony"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-3-salat-finding-harmony-through-daily-prayer",
+      "topicId": "topic-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony",
+      "name": "Salat Finding Harmony Through Daily Prayer",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-2-the-shahadah-harmony-through-faith"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-4-mosque-finding-harmony-through-praying-together",
+      "topicId": "topic-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony",
+      "name": "Mosque Finding Harmony Through Praying Together",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-3-salat-finding-harmony-through-daily-prayer"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-5-sawm-finding-harmony-through-fasting",
+      "topicId": "topic-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony",
+      "name": "Sawm Finding Harmony Through Fasting",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-4-mosque-finding-harmony-through-praying-together"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-6-ramadan-and-harmony",
+      "topicId": "topic-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony",
+      "name": "Ramadan and Harmony",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-5-sawm-finding-harmony-through-fasting"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-1-muslims-in-britain-today",
+      "topicId": "topic-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain",
+      "name": "Muslims in Britain Today",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-2-diversity-in-the-muslim-community-today",
+      "topicId": "topic-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain",
+      "name": "Diversity in the Muslim Community Today",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-1-muslims-in-britain-today"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-3-belonging-to-a-muslim-family",
+      "topicId": "topic-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain",
+      "name": "Belonging to a Muslim Family",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-2-diversity-in-the-muslim-community-today"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-4-dress-and-modesty-for-muslims-today",
+      "topicId": "topic-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain",
+      "name": "Dress and Modesty for Muslims Today",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-3-belonging-to-a-muslim-family"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-5-charity-and-generosity",
+      "topicId": "topic-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain",
+      "name": "Charity and Generosity",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-4-dress-and-modesty-for-muslims-today"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-6-contributions-and-challenges",
+      "topicId": "topic-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain",
+      "name": "Contributions and Challenges",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-5-charity-and-generosity"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-peace-and-conflict-1-muslim-attitudes-towards-peace",
+      "topicId": "topic-oak-peace-and-conflict",
+      "name": "Muslim Attitudes Towards Peace",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-peace-and-conflict-2-the-role-of-muslims-in-peacemaking",
+      "topicId": "topic-oak-peace-and-conflict",
+      "name": "The Role of Muslims in Peacemaking",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-peace-and-conflict-1-muslim-attitudes-towards-peace"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-peace-and-conflict-3-muslim-attitudes-to-conflict",
+      "topicId": "topic-oak-peace-and-conflict",
+      "name": "Muslim Attitudes to Conflict",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-peace-and-conflict-2-the-role-of-muslims-in-peacemaking"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-peace-and-conflict-4-divergent-muslim-attitudes-to-pacifism",
+      "topicId": "topic-oak-peace-and-conflict",
+      "name": "Divergent Muslim Attitudes to Pacifism",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-peace-and-conflict-3-muslim-attitudes-to-conflict"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-peace-and-conflict-5-islam-and-just-war-theory",
+      "topicId": "topic-oak-peace-and-conflict",
+      "name": "Islam and Just War Theory",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-peace-and-conflict-4-divergent-muslim-attitudes-to-pacifism"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-peace-and-conflict-6-holy-war-and-lesser-jihad",
+      "topicId": "topic-oak-peace-and-conflict",
+      "name": "Holy War and Lesser Jihad",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-peace-and-conflict-5-islam-and-just-war-theory"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-peace-and-conflict-7-muslim-responses-to-weapons-of-mass-destruction",
+      "topicId": "topic-oak-peace-and-conflict",
+      "name": "Muslim Responses to Weapons of Mass Destruction",
+      "order": 7,
+      "prerequisiteIds": [
+        "sub-oak-peace-and-conflict-6-holy-war-and-lesser-jihad"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-peace-and-conflict-8-islam-and-issues-surrounding-conflict",
+      "topicId": "topic-oak-peace-and-conflict",
+      "name": "Islam and Issues Surrounding Conflict",
+      "order": 8,
+      "prerequisiteIds": [
+        "sub-oak-peace-and-conflict-7-muslim-responses-to-weapons-of-mass-destruction"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-1-the-idea-of-pilgrimage",
+      "topicId": "topic-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah",
+      "name": "The Idea of Pilgrimage",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-2-hajj-a-sacred-duty-for-muslims",
+      "topicId": "topic-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah",
+      "name": "Hajj a Sacred Duty for Muslims",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-1-the-idea-of-pilgrimage"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-3-hajj-the-impact-on-believers",
+      "topicId": "topic-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah",
+      "name": "Hajj the Impact on Believers",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-2-hajj-a-sacred-duty-for-muslims"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-4-karbala-a-shia-place-of-pilgrimage",
+      "topicId": "topic-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah",
+      "name": "Karbala a Shia Place of Pilgrimage",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-3-hajj-the-impact-on-believers"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-5-jerusalem-the-site-of-the-jewish-temple",
+      "topicId": "topic-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah",
+      "name": "Jerusalem the Site of the Jewish Temple",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-4-karbala-a-shia-place-of-pilgrimage"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-6-jerusalem-a-place-of-christian-pilgrimage",
+      "topicId": "topic-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah",
+      "name": "Jerusalem a Place of Christian Pilgrimage",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-5-jerusalem-the-site-of-the-jewish-temple"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": true,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-places-of-worship-what-makes-them-sacred-1-belonging-to-a-church",
+      "topicId": "topic-oak-places-of-worship-what-makes-them-sacred",
+      "name": "Belonging to a Church",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-places-of-worship-what-makes-them-sacred-2-how-churches-differ",
+      "topicId": "topic-oak-places-of-worship-what-makes-them-sacred",
+      "name": "How Churches Differ",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-places-of-worship-what-makes-them-sacred-1-belonging-to-a-church"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-places-of-worship-what-makes-them-sacred-3-belonging-to-a-mosque",
+      "topicId": "topic-oak-places-of-worship-what-makes-them-sacred",
+      "name": "Belonging to a Mosque",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-places-of-worship-what-makes-them-sacred-2-how-churches-differ"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-places-of-worship-what-makes-them-sacred-4-how-mosques-differ",
+      "topicId": "topic-oak-places-of-worship-what-makes-them-sacred",
+      "name": "How Mosques Differ",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-places-of-worship-what-makes-them-sacred-3-belonging-to-a-mosque"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-places-of-worship-what-makes-them-sacred-5-belonging-to-an-orthodox-synagogue",
+      "topicId": "topic-oak-places-of-worship-what-makes-them-sacred",
+      "name": "Belonging to an Orthodox Synagogue",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-places-of-worship-what-makes-them-sacred-4-how-mosques-differ"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-places-of-worship-what-makes-them-sacred-6-how-synagogues-differ",
+      "topicId": "topic-oak-places-of-worship-what-makes-them-sacred",
+      "name": "How Synagogues Differ",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-places-of-worship-what-makes-them-sacred-5-belonging-to-an-orthodox-synagogue"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-prayer-is-it-possible-to-speak-to-god-1-introducing-prayer",
+      "topicId": "topic-oak-prayer-is-it-possible-to-speak-to-god",
+      "name": "Introducing Prayer",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-prayer-is-it-possible-to-speak-to-god-2-the-lords-prayer",
+      "topicId": "topic-oak-prayer-is-it-possible-to-speak-to-god",
+      "name": "The Lords Prayer",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-prayer-is-it-possible-to-speak-to-god-1-introducing-prayer"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-prayer-is-it-possible-to-speak-to-god-3-different-christian-prayers",
+      "topicId": "topic-oak-prayer-is-it-possible-to-speak-to-god",
+      "name": "Different Christian Prayers",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-prayer-is-it-possible-to-speak-to-god-2-the-lords-prayer"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-prayer-is-it-possible-to-speak-to-god-4-different-muslim-prayers",
+      "topicId": "topic-oak-prayer-is-it-possible-to-speak-to-god",
+      "name": "Different Muslim Prayers",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-prayer-is-it-possible-to-speak-to-god-3-different-christian-prayers"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-prayer-is-it-possible-to-speak-to-god-5-humanist-reflection",
+      "topicId": "topic-oak-prayer-is-it-possible-to-speak-to-god",
+      "name": "Humanist Reflection",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-prayer-is-it-possible-to-speak-to-god-4-different-muslim-prayers"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-prayer-is-it-possible-to-speak-to-god-6-comparing-prayer-and-reflection",
+      "topicId": "topic-oak-prayer-is-it-possible-to-speak-to-god",
+      "name": "Comparing Prayer and Reflection",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-prayer-is-it-possible-to-speak-to-god-5-humanist-reflection"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-1-the-childhood-of-prophet-muhammad",
+      "topicId": "topic-oak-prophet-muhammad-how-does-he-inspire-muslims-today",
+      "name": "The Childhood of Prophet Muhammad",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": "the Prophet Muhammad ﷺ"
+    },
+    {
+      "id": "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-2-the-early-life-of-prophet-muhammad",
+      "topicId": "topic-oak-prophet-muhammad-how-does-he-inspire-muslims-today",
+      "name": "The Early Life of Prophet Muhammad",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-1-the-childhood-of-prophet-muhammad"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": "the Prophet Muhammad ﷺ"
+    },
+    {
+      "id": "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-3-prophet-muhammads-challenges",
+      "topicId": "topic-oak-prophet-muhammad-how-does-he-inspire-muslims-today",
+      "name": "Prophet Muhammads Challenges",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-2-the-early-life-of-prophet-muhammad"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": "the Prophet Muhammad ﷺ"
+    },
+    {
+      "id": "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-4-prophet-muhammad-the-leader",
+      "topicId": "topic-oak-prophet-muhammad-how-does-he-inspire-muslims-today",
+      "name": "Prophet Muhammad the Leader",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-3-prophet-muhammads-challenges"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": "the Prophet Muhammad ﷺ"
+    },
+    {
+      "id": "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-5-the-words-of-prophet-muhammad-today",
+      "topicId": "topic-oak-prophet-muhammad-how-does-he-inspire-muslims-today",
+      "name": "The Words of Prophet Muhammad Today",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-4-prophet-muhammad-the-leader"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": "the Prophet Muhammad ﷺ"
+    },
+    {
+      "id": "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-6-prophet-muhammad-and-care-for-the-world",
+      "topicId": "topic-oak-prophet-muhammad-how-does-he-inspire-muslims-today",
+      "name": "Prophet Muhammad and Care for the World",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-5-the-words-of-prophet-muhammad-today"
+      ],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": "the Prophet Muhammad ﷺ"
+    },
+    {
+      "id": "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-1-prophethood-in-abrahamic-religions",
+      "topicId": "topic-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets",
+      "name": "Prophethood in Abrahamic Religions",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-2-adam-and-creation",
+      "topicId": "topic-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets",
+      "name": "Adam and Creation",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-1-prophethood-in-abrahamic-religions"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-3-isaac-and-ismail",
+      "topicId": "topic-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets",
+      "name": "Isaac and Ismail",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-2-adam-and-creation"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-4-moses-and-the-burning-bush",
+      "topicId": "topic-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets",
+      "name": "Moses and the Burning Bush",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-3-isaac-and-ismail"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-5-david-and-bathsheba",
+      "topicId": "topic-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets",
+      "name": "David and Bathsheba",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-4-moses-and-the-burning-bush"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-6-muhammad-the-seal-of-the-prophets",
+      "topicId": "topic-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets",
+      "name": "Muhammad the Seal of the Prophets",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-5-david-and-bathsheba"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": "the Prophet Muhammad ﷺ"
+    },
+    {
+      "id": "sub-oak-religion-peace-and-conflict-1-the-meaning-and-significance-of-peace-justice-forgiveness-and-reconciliation",
+      "topicId": "topic-oak-religion-peace-and-conflict",
+      "name": "The Meaning and Significance of Peace Justice Forgiveness and Reconciliation",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religion-peace-and-conflict-2-violence-including-violent-protest",
+      "topicId": "topic-oak-religion-peace-and-conflict",
+      "name": "Violence Including Violent Protest",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-religion-peace-and-conflict-1-the-meaning-and-significance-of-peace-justice-forgiveness-and-reconciliation"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religion-peace-and-conflict-3-contrasting-religious-views-about-violence",
+      "topicId": "topic-oak-religion-peace-and-conflict",
+      "name": "Contrasting Religious Views About Violence",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-religion-peace-and-conflict-2-violence-including-violent-protest"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religion-peace-and-conflict-4-reasons-for-war",
+      "topicId": "topic-oak-religion-peace-and-conflict",
+      "name": "Reasons for War",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-religion-peace-and-conflict-3-contrasting-religious-views-about-violence"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religion-peace-and-conflict-5-religion-as-a-cause-of-war-and-holy-war",
+      "topicId": "topic-oak-religion-peace-and-conflict",
+      "name": "Religion as a Cause of War and Holy War",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-religion-peace-and-conflict-4-reasons-for-war"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religion-peace-and-conflict-6-the-just-war-theory",
+      "topicId": "topic-oak-religion-peace-and-conflict",
+      "name": "The Just War Theory",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-religion-peace-and-conflict-5-religion-as-a-cause-of-war-and-holy-war"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religion-peace-and-conflict-7-terrorism",
+      "topicId": "topic-oak-religion-peace-and-conflict",
+      "name": "Terrorism",
+      "order": 7,
+      "prerequisiteIds": [
+        "sub-oak-religion-peace-and-conflict-6-the-just-war-theory"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religion-peace-and-conflict-8-pacifism",
+      "topicId": "topic-oak-religion-peace-and-conflict",
+      "name": "Pacifism",
+      "order": 8,
+      "prerequisiteIds": [
+        "sub-oak-religion-peace-and-conflict-7-terrorism"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religion-peace-and-conflict-9-different-religious-views-about-pacifism",
+      "topicId": "topic-oak-religion-peace-and-conflict",
+      "name": "Different Religious Views About Pacifism",
+      "order": 9,
+      "prerequisiteIds": [
+        "sub-oak-religion-peace-and-conflict-8-pacifism"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religion-peace-and-conflict-10-nuclear-weapons-and-nuclear-deterrence",
+      "topicId": "topic-oak-religion-peace-and-conflict",
+      "name": "Nuclear Weapons and Nuclear Deterrence",
+      "order": 10,
+      "prerequisiteIds": [
+        "sub-oak-religion-peace-and-conflict-9-different-religious-views-about-pacifism"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religion-peace-and-conflict-11-weapons-of-mass-destruction",
+      "topicId": "topic-oak-religion-peace-and-conflict",
+      "name": "Weapons of Mass Destruction",
+      "order": 11,
+      "prerequisiteIds": [
+        "sub-oak-religion-peace-and-conflict-10-nuclear-weapons-and-nuclear-deterrence"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religion-peace-and-conflict-12-different-religious-views-about-weapons-of-mass-destruction",
+      "topicId": "topic-oak-religion-peace-and-conflict",
+      "name": "Different Religious Views About Weapons of Mass Destruction",
+      "order": 12,
+      "prerequisiteIds": [
+        "sub-oak-religion-peace-and-conflict-11-weapons-of-mass-destruction"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religion-peace-and-conflict-13-religion-and-peace-making",
+      "topicId": "topic-oak-religion-peace-and-conflict",
+      "name": "Religion and Peace Making",
+      "order": 13,
+      "prerequisiteIds": [
+        "sub-oak-religion-peace-and-conflict-12-different-religious-views-about-weapons-of-mass-destruction"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religion-peace-and-conflict-14-religious-responses-to-victims-of-war",
+      "topicId": "topic-oak-religion-peace-and-conflict",
+      "name": "Religious Responses to Victims of War",
+      "order": 14,
+      "prerequisiteIds": [
+        "sub-oak-religion-peace-and-conflict-13-religion-and-peace-making"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religion-peace-and-conflict-15-the-work-of-christian-aid-for-victims-of-war",
+      "topicId": "topic-oak-religion-peace-and-conflict",
+      "name": "The Work of Christian Aid for Victims of War",
+      "order": 15,
+      "prerequisiteIds": [
+        "sub-oak-religion-peace-and-conflict-14-religious-responses-to-victims-of-war"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-1-ten-commandments",
+      "topicId": "topic-oak-religious-law-what-is-the-social-context-and-relevance-today",
+      "name": "Ten Commandments",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-2-two-great-commandments",
+      "topicId": "topic-oak-religious-law-what-is-the-social-context-and-relevance-today",
+      "name": "Two Great Commandments",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-1-ten-commandments"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-3-situation-ethics-of-jesus",
+      "topicId": "topic-oak-religious-law-what-is-the-social-context-and-relevance-today",
+      "name": "Situation Ethics of Jesus",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-2-two-great-commandments"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-4-muslims-and-shariah-law",
+      "topicId": "topic-oak-religious-law-what-is-the-social-context-and-relevance-today",
+      "name": "Muslims and Shariah Law",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-3-situation-ethics-of-jesus"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-5-interpreting-shariah-using-ijtihad",
+      "topicId": "topic-oak-religious-law-what-is-the-social-context-and-relevance-today",
+      "name": "Interpreting Shariah Using Ijtihad",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-4-muslims-and-shariah-law"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-6-using-ijtihad-to-understand-differing-muslim-attitudes-to-music",
+      "topicId": "topic-oak-religious-law-what-is-the-social-context-and-relevance-today",
+      "name": "Using Ijtihad to Understand Differing Muslim Attitudes to Music",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-5-interpreting-shariah-using-ijtihad"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-1-different-styles-of-christian-music",
+      "topicId": "topic-oak-spirituality-how-do-music-and-silence-express-beliefs",
+      "name": "Different Styles of Christian Music",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-2-christian-words-and-music",
+      "topicId": "topic-oak-spirituality-how-do-music-and-silence-express-beliefs",
+      "name": "Christian Words and Music",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-1-different-styles-of-christian-music"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-3-inspiration-through-music-in-sikhi",
+      "topicId": "topic-oak-spirituality-how-do-music-and-silence-express-beliefs",
+      "name": "Inspiration Through Music in Sikhi",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-2-christian-words-and-music"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-4-recitation-in-islam",
+      "topicId": "topic-oak-spirituality-how-do-music-and-silence-express-beliefs",
+      "name": "Recitation in Islam",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-3-inspiration-through-music-in-sikhi"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-5-different-muslim-approaches-to-music",
+      "topicId": "topic-oak-spirituality-how-do-music-and-silence-express-beliefs",
+      "name": "Different Muslim Approaches to Music",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-4-recitation-in-islam"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-6-stillness-and-silence",
+      "topicId": "topic-oak-spirituality-how-do-music-and-silence-express-beliefs",
+      "name": "Stillness and Silence",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-5-different-muslim-approaches-to-music"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-1-symbols-instead-of-words",
+      "topicId": "topic-oak-spirituality-how-is-art-used-in-religions-and-beliefs",
+      "name": "Symbols Instead of Words",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-2-calligraphy-and-its-importance-to-muslims",
+      "topicId": "topic-oak-spirituality-how-is-art-used-in-religions-and-beliefs",
+      "name": "Calligraphy and Its Importance to Muslims",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-1-symbols-instead-of-words"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-3-poetry-and-expressing-feelings",
+      "topicId": "topic-oak-spirituality-how-is-art-used-in-religions-and-beliefs",
+      "name": "Poetry and Expressing Feelings",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-2-calligraphy-and-its-importance-to-muslims"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-4-how-christians-use-art-to-tell-stories",
+      "topicId": "topic-oak-spirituality-how-is-art-used-in-religions-and-beliefs",
+      "name": "How Christians Use Art to Tell Stories",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-3-poetry-and-expressing-feelings"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-5-how-christians-use-art-to-show-faith",
+      "topicId": "topic-oak-spirituality-how-is-art-used-in-religions-and-beliefs",
+      "name": "How Christians Use Art to Show Faith",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-4-how-christians-use-art-to-tell-stories"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-6-design-an-artwork-to-express-beliefs",
+      "topicId": "topic-oak-spirituality-how-is-art-used-in-religions-and-beliefs",
+      "name": "Design an Artwork to Express Beliefs",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-5-how-christians-use-art-to-show-faith"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-stories-how-do-different-people-find-deeper-meanings-1-stories-and-deeper-meanings",
+      "topicId": "topic-oak-stories-how-do-different-people-find-deeper-meanings",
+      "name": "Stories and Deeper Meanings",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-stories-how-do-different-people-find-deeper-meanings-2-the-story-of-the-lost-son",
+      "topicId": "topic-oak-stories-how-do-different-people-find-deeper-meanings",
+      "name": "The Story of the Lost Son",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-stories-how-do-different-people-find-deeper-meanings-1-stories-and-deeper-meanings"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-stories-how-do-different-people-find-deeper-meanings-3-the-parable-of-the-lost-son-hidden-meanings",
+      "topicId": "topic-oak-stories-how-do-different-people-find-deeper-meanings",
+      "name": "The Parable of the Lost Son Hidden Meanings",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-stories-how-do-different-people-find-deeper-meanings-2-the-story-of-the-lost-son"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-stories-how-do-different-people-find-deeper-meanings-4-muslim-stories-the-crying-camel",
+      "topicId": "topic-oak-stories-how-do-different-people-find-deeper-meanings",
+      "name": "Muslim Stories the Crying Camel",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-stories-how-do-different-people-find-deeper-meanings-3-the-parable-of-the-lost-son-hidden-meanings"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-stories-how-do-different-people-find-deeper-meanings-5-muslim-stories-the-ants",
+      "topicId": "topic-oak-stories-how-do-different-people-find-deeper-meanings",
+      "name": "Muslim Stories the Ants",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-stories-how-do-different-people-find-deeper-meanings-4-muslim-stories-the-crying-camel"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-stories-how-do-different-people-find-deeper-meanings-6-the-story-of-the-starfish-thrower",
+      "topicId": "topic-oak-stories-how-do-different-people-find-deeper-meanings",
+      "name": "The Story of the Starfish Thrower",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-stories-how-do-different-people-find-deeper-meanings-5-muslim-stories-the-ants"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-the-nature-and-importance-of-islamic-medicine-and-surgery-1-the-nature-and-importance-of-islamic-medicine-and-surgery",
+      "topicId": "topic-oak-the-nature-and-importance-of-islamic-medicine-and-surgery",
+      "name": "The Nature and Importance of Islamic Medicine and Surgery",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-the-six-articles-of-faith-1-the-six-articles-of-faith",
+      "topicId": "topic-oak-the-six-articles-of-faith",
+      "name": "The Six Articles of Faith",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 3,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-the-world-how-do-different-people-explain-how-it-started-1-the-idea-of-beginnings",
+      "topicId": "topic-oak-the-world-how-do-different-people-explain-how-it-started",
+      "name": "The Idea of Beginnings",
+      "order": 1,
+      "prerequisiteIds": [],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-the-world-how-do-different-people-explain-how-it-started-2-creation-deeper-meanings",
+      "topicId": "topic-oak-the-world-how-do-different-people-explain-how-it-started",
+      "name": "Creation Deeper Meanings",
+      "order": 2,
+      "prerequisiteIds": [
+        "sub-oak-the-world-how-do-different-people-explain-how-it-started-1-the-idea-of-beginnings"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-the-world-how-do-different-people-explain-how-it-started-3-muslim-ideas-about-creation",
+      "topicId": "topic-oak-the-world-how-do-different-people-explain-how-it-started",
+      "name": "Muslim Ideas About Creation",
+      "order": 3,
+      "prerequisiteIds": [
+        "sub-oak-the-world-how-do-different-people-explain-how-it-started-2-creation-deeper-meanings"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-the-world-how-do-different-people-explain-how-it-started-4-humanists-and-how-the-world-started",
+      "topicId": "topic-oak-the-world-how-do-different-people-explain-how-it-started",
+      "name": "Humanists and How the World Started",
+      "order": 4,
+      "prerequisiteIds": [
+        "sub-oak-the-world-how-do-different-people-explain-how-it-started-3-muslim-ideas-about-creation"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-the-world-how-do-different-people-explain-how-it-started-5-different-ideas-about-origins-of-the-world",
+      "topicId": "topic-oak-the-world-how-do-different-people-explain-how-it-started",
+      "name": "Different Ideas About Origins of the World",
+      "order": 5,
+      "prerequisiteIds": [
+        "sub-oak-the-world-how-do-different-people-explain-how-it-started-4-humanists-and-how-the-world-started"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    },
+    {
+      "id": "sub-oak-the-world-how-do-different-people-explain-how-it-started-6-stewardship-and-care-of-the-world",
+      "topicId": "topic-oak-the-world-how-do-different-people-explain-how-it-started",
+      "name": "Stewardship and Care of the World",
+      "order": 6,
+      "prerequisiteIds": [
+        "sub-oak-the-world-how-do-different-people-explain-how-it-started-5-different-ideas-about-origins-of-the-world"
+      ],
+      "importance": 2,
+      "tradition": "",
+      "teacherLed": false,
+      "honorific": ""
+    }
+  ]
+}

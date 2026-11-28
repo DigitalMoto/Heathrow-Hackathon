@@ -12,6 +12,7 @@ import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { buildNextUp } from "@/lib/learning/next-up"
 import { formatDay, initials, ratingWord } from "@/lib/teacher/format"
 import { staffName, studentProgress, subjectTree } from "@/lib/teacher/read"
 import { useTeacher } from "@/lib/teacher/store"
@@ -94,12 +95,21 @@ export default function StudentPage() {
             Show student words
           </label>
           <div className="flex flex-col gap-2 text-sm">
-            {focus.filter((item) => item.status === "Open").map((item) => (
-              <p key={item.id}>
-                {studentWords
-                  ? `${staffName(teacher.data, item.madeBy)} picked ${teacher.data.subtopics.find((entry) => entry.id === item.subtopicId)?.name} for you: ${item.note || "Your teacher would like you to practise this."}`
-                  : `Focus point, ${item.kind.toLowerCase()}: ${teacher.data.subtopics.find((entry) => entry.id === item.subtopicId)?.name}. ${item.note}`}
-              </p>
+            {buildNextUp(teacher.data, student.id, {
+              staff: !studentWords,
+            }).map((card) => (
+              <div key={card.key} className="border-b pb-2">
+                <p className="font-medium">
+                  {card.title ?? card.subtopicName ?? card.kind}
+                  {!studentWords ? (
+                    <span className="text-muted-foreground font-normal">
+                      {" "}
+                      · {Math.round(card.priority)}
+                    </span>
+                  ) : null}
+                </p>
+                <p className="text-muted-foreground">{card.why}</p>
+              </div>
             ))}
           </div>
         </TabsContent>

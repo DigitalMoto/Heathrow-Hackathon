@@ -1,10 +1,22 @@
+import { starsForBand, statusBand } from "@/lib/learning/bands"
+import {
+  applyOakCurriculum,
+  openOakSubtopicIds,
+} from "@/lib/seed/apply-oak-curriculum"
+import {
+  buildOakDemoLessons,
+  buildOakDemoQuestions,
+} from "@/lib/seed/oak-demo-content"
+import { ensureStudentStats, weekStart } from "@/lib/learning/xp"
 import type {
   Data,
   Progress,
   Question,
   Student,
   Subtopic,
+  XpEntry,
 } from "@/lib/teacher/types"
+import { uid } from "@/lib/teacher/uid"
 
 const schoolId = "school-demo"
 
@@ -115,7 +127,8 @@ export function createSeed(): Data {
     "sub-ikhlas",
   ])
 
-  const scheme = ["class-3a", "class-qaida", "class-4b"].flatMap((classId) =>
+  const classIds = ["class-3a", "class-qaida", "class-4b"]
+  const scheme = classIds.flatMap((classId) =>
     subtopics.map((item) => ({
       classId,
       subtopicId: item.id,
@@ -124,6 +137,34 @@ export function createSeed(): Data {
         classId === "class-3a" && open.has(item.id) ? "2026-11-03" : undefined,
     })),
   )
+
+  const reciteSubjects = [
+    { id: "subject-tajweed", schoolId, name: "Tajweed", arabicName: "تجويد", kind: "Recite" as const },
+    { id: "subject-qaida", schoolId, name: "Qaida", arabicName: "قاعدة", kind: "Recite" as const },
+    { id: "subject-fiqh", schoolId, name: "Fiqh", arabicName: "فقه", kind: "Understand" as const },
+    { id: "subject-hifz", schoolId, name: "Hifz", arabicName: "حفظ", kind: "Recite" as const },
+  ]
+  const reciteTopics = [
+    { id: "topic-noon", subjectId: "subject-tajweed", name: "Noon sakinah and tanween", order: 1 },
+    { id: "topic-throat", subjectId: "subject-tajweed", name: "Throat letters", order: 2 },
+    { id: "topic-madd", subjectId: "subject-tajweed", name: "Madd", order: 3 },
+    { id: "topic-letters", subjectId: "subject-qaida", name: "Letters", order: 1 },
+    { id: "topic-purity", subjectId: "subject-fiqh", name: "Purification", order: 1 },
+    { id: "topic-short", subjectId: "subject-hifz", name: "Short surahs", order: 1 },
+  ]
+
+  const merged = applyOakCurriculum({
+    subjects: reciteSubjects,
+    topics: reciteTopics,
+    subtopics,
+    scheme,
+    classIds,
+  })
+
+  const openOakIds = new Set(openOakSubtopicIds())
+  const openOakSubtopics = merged.subtopics.filter((item) => openOakIds.has(item.id))
+  const oakLessons = buildOakDemoLessons(schoolId, openOakSubtopics)
+  const oakQuestions = buildOakDemoQuestions(schoolId, openOakSubtopics)
 
   const progress: Progress[] = []
   for (const student of students.filter((item) => item.classId === "class-3a")) {
@@ -275,7 +316,7 @@ export function createSeed(): Data {
     },
   ]
 
-  return {
+  return ensureStudentStats({
     schools: [
       {
         id: schoolId,
@@ -350,26 +391,30 @@ export function createSeed(): Data {
       },
     ],
     students,
-    subjects: [
-      { id: "subject-tajweed", schoolId, name: "Tajweed", arabicName: "تجويد", kind: "Recite" },
-      { id: "subject-qaida", schoolId, name: "Qaida", arabicName: "قاعدة", kind: "Recite" },
-      { id: "subject-fiqh", schoolId, name: "Fiqh", arabicName: "فقه", kind: "Understand" },
-      { id: "subject-hifz", schoolId, name: "Hifz", arabicName: "حفظ", kind: "Recite" },
-    ],
-    topics: [
-      { id: "topic-noon", subjectId: "subject-tajweed", name: "Noon sakinah and tanween", order: 1 },
-      { id: "topic-throat", subjectId: "subject-tajweed", name: "Throat letters", order: 2 },
-      { id: "topic-madd", subjectId: "subject-tajweed", name: "Madd", order: 3 },
-      { id: "topic-letters", subjectId: "subject-qaida", name: "Letters", order: 1 },
-      { id: "topic-purity", subjectId: "subject-fiqh", name: "Purification", order: 1 },
-      { id: "topic-short", subjectId: "subject-hifz", name: "Short surahs", order: 1 },
-    ],
-    subtopics,
-    scheme,
+    subjects: merged.subjects,
+    topics: merged.topics,
+    subtopics: merged.subtopics,
+    scheme: merged.scheme,
     exceptions: [
       { studentId: "stu-rayank", subtopicId: "sub-idgham", mode: "lock" },
+      {
+        studentId: "stu-rayank",
+        subtopicId: "sub-oak-muslim-beliefs-7-predestination",
+        mode: "lock",
+      },
+      {
+        studentId: "stu-hanam",
+        subtopicId:
+          "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-1-the-childhood-of-prophet-muhammad",
+        mode: "open",
+      },
+      {
+        studentId: "stu-ibrahimt",
+        subtopicId: "sub-oak-muslim-beliefs-9-the-five-roots-of-shia-islam",
+        mode: "lock",
+      },
     ],
-    questions,
+    questions: [...questions, ...oakQuestions],
     lessons: [
       {
         id: "lesson-idgham",
@@ -401,6 +446,7 @@ export function createSeed(): Data {
         used: false,
         updatedAt: "2026-11-28",
       },
+      ...oakLessons,
     ],
     assessments: [
       {
@@ -469,6 +515,17 @@ export function createSeed(): Data {
         opensAt: "2026-12-03T17:00:00Z",
         dueAt: "2026-12-03T18:30:00Z",
         note: "",
+        status: "Open",
+      },
+      {
+        id: "work-wudu",
+        schoolId,
+        assessmentId: "assess-wudu",
+        classId: "class-3a",
+        studentIds: students.filter((item) => item.classId === "class-3a").map((item) => item.id),
+        opensAt: "2026-11-20T17:00:00Z",
+        dueAt: "2026-12-15T17:00:00Z",
+        note: "Show your wudu in class this week.",
         status: "Open",
       },
     ],
@@ -631,7 +688,34 @@ export function createSeed(): Data {
     placements: [],
     comments: [],
     showOtherTraditions: false,
-  }
+    xpEntries: seedXpEntries(students),
+    studentStats: [],
+  })
+}
+
+function seedXpEntries(students: Student[]): XpEntry[] {
+  const week = weekStart(new Date("2026-11-27T12:00:00Z"))
+  const class3a = students.filter((item) => item.classId === "class-3a")
+  return students.flatMap((student) => {
+    const index =
+      student.classId === "class-3a" ? class3a.indexOf(student) : 0
+    const points = student.classId === "class-3a" ? 50 + index * 10 : 30
+    return [
+      {
+        id: uid("xp"),
+        schoolId: student.schoolId,
+        studentId: student.id,
+        classId: student.classId,
+        kind: "homework" as const,
+        points,
+        refId: `seed-week-${student.id}`,
+        earnedAt: "2026-11-25T16:00:00Z",
+        countsOnBoard: true,
+        dayKey: "2026-11-25",
+        weekStart: week,
+      },
+    ]
+  })
 }
 
 function sub(
@@ -667,18 +751,22 @@ function row(
   struggling: boolean,
   lastResultAt: string,
 ): Progress {
+  const confidence = Math.min(1, evidenceCount / 3)
+  const band = statusBand(mastery, evidenceCount, confidence)
   return {
     id: `${studentId}-${subtopicId}`,
     studentId,
     subtopicId,
     mastery,
     evidenceCount,
-    confidence: Math.min(1, evidenceCount / 3),
+    confidence,
     struggling,
     reviewDue: mastery >= 70,
     nextReview: mastery >= 70 ? "2026-12-10" : undefined,
     reviewBox: mastery >= 70 ? 1 : undefined,
     lastResultAt,
+    bestBand: band,
+    stars: starsForBand(band),
     evidence: [
       {
         id: `${studentId}-${subtopicId}-e1`,

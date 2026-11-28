@@ -1,0 +1,23 @@
+{
+  "description": "Examples only — not applied in seed automatically. Shows per-child open/lock overrides.",
+  "exceptions": [
+    {
+      "studentId": "stu-rayank",
+      "subtopicId": "sub-oak-muslim-beliefs-7-predestination",
+      "mode": "lock",
+      "note": "Example: family asked to pause qadr topics until teacher conversation."
+    },
+    {
+      "studentId": "stu-hanam",
+      "subtopicId": "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-1-the-childhood-of-prophet-muhammad",
+      "mode": "open",
+      "note": "Example: younger student promoted to open Seerah unit early."
+    },
+    {
+      "studentId": "stu-ibrahimt",
+      "subtopicId": "sub-oak-muslim-beliefs-9-the-five-roots-of-shia-islam",
+      "mode": "lock",
+      "note": "Example: lock optional Shia comparison until head approves."
+    }
+  ]
+}

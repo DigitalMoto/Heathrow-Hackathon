@@ -311,13 +311,17 @@ function SchemeTab({ classId }: { classId: string }) {
                 }}>Open all</Button>
               </div>
               {topic.subtopics
+                .filter((item) => item.madrasahFit !== "exclude")
                 .filter((item) => !openOnly || teacher.data.scheme.some((row) => row.classId === classId && row.subtopicId === item.id && row.open))
                 .map((item) => {
                   const row = teacher.data.scheme.find((entry) => entry.classId === classId && entry.subtopicId === item.id)
                   const exceptions = teacher.data.exceptions.filter((entry) => entry.subtopicId === item.id && studentsInClass(teacher, classId, entry.studentId))
                   return (
                     <div key={item.id} className="flex flex-wrap items-center gap-3">
-                      <span className="text-sm">{item.name}</span>
+                      <span className="text-sm">
+                        {item.name}
+                        {item.madrasahFit === "optional" ? " (optional RE)" : ""}
+                      </span>
                       {item.arabicName ? <span lang="ar" dir="rtl" className="font-arabic">{item.arabicName}</span> : null}
                       <Switch
                         checked={!!row?.open}
