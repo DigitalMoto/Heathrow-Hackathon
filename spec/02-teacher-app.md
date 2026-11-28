@@ -1,6 +1,6 @@
 # Teacher app
 
-The teacher app is the `/teacher` area of the one Vite React app (D-11). Heads and teachers use it on a laptop or a tablet. This file covers every lane B feature (B-01 to B-21) and the staff side of A-12, A-13, A-16 and A-17. The model's logic lives in [04-learning-model.md](04-learning-model.md), boards and XP in [05-gamification.md](05-gamification.md), collections in [07-data-model.md](07-data-model.md), and every action named here maps to an endpoint in [08-api-and-events.md](08-api-and-events.md). Every person and class in the examples is fictional; the demo school code is shown as `DEMO`.
+The teacher app is the `/teacher` area of the one Next.js app (D-11). Heads and teachers use it on a laptop or a tablet. This file covers every lane B feature (B-01 to B-21) and the staff side of A-12, A-13, A-16 and A-17. The model's logic lives in [04-learning-model.md](04-learning-model.md), boards and XP in [05-gamification.md](05-gamification.md), tables in [07-data-model.md](07-data-model.md), and every action named here maps to an endpoint in [08-api-and-events.md](08-api-and-events.md). Every person and class in the examples is fictional; the demo school code is shown as `DEMO`.
 
 ## Screen map
 
@@ -191,7 +191,7 @@ Priority: P0 for multiple choice, true or false and short answer; P1 for matchin
 Purpose: the school's questions, each tagged to one to three subtopics, which assessments and practice sets draw on.
 
 Screen:
-- List: filters Subject, Topic, Subtopic, Type, Difficulty, Status and Tradition, a search box (MongoDB text index, D-21), and columns Question, Type, Tags, Difficulty, Status, Used in and Updated. Button "New question".
+- List: filters Subject, Topic, Subtopic, Type, Difficulty, Status and Tradition, a search box (Postgres full text, D-21), and columns Question, Type, Tags, Difficulty, Status, Used in and Updated. Button "New question".
 - Editor: Type; Question text with "Add Arabic term" and "Add Quran reference"; the fields for the type; Tags (one to three subtopics, required); Difficulty (Easy, Medium, Hard); Marks; Tradition tag; Status (B-08). A preview shows the question in a 360 px frame as a student sees it. Buttons "Save" and, for a used question, "Make a copy".
 
 | Type | Fields | Marked by |

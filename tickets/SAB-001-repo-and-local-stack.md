@@ -8,25 +8,25 @@ Feature: A-01. Spec: [08-api-and-events.md](../spec/08-api-and-events.md#health-
 
 ## Goal
 
-Docker Compose with the MongoDB replica set, the Pub/Sub emulator and its topic set-up, FusionAuth and its database, and Mailpit. The .NET 10 solution with the modes webapi, worker, scheduler and seed. The Vite app shell, a Makefile and .env.example.
+Docker Compose with Supabase local (Postgres, Auth and Storage), the Pub/Sub emulator and its topic set-up, and Mailpit. The Next.js app, the worker, scheduler and seed scripts, a Makefile and .env.example.
 
 ## Build
 
-- Backend: the collections, endpoints and events for A-01, by their names in [07-data-model.md](../spec/07-data-model.md) and [08-api-and-events.md](../spec/08-api-and-events.md).
+- Server: the tables, Route Handlers and events for A-01, by their names in [07-data-model.md](../spec/07-data-model.md) and [08-api-and-events.md](../spec/08-api-and-events.md).
 - Frontend: only what the linked spec section names.
 - Tests: unit tests for the logic, and a scope test that a request from another school sees nothing.
 
 ## Acceptance criteria
 
-- [ ] Docker Compose with the MongoDB replica set, the Pub/Sub emulator and its topic set-up, FusionAuth and its database, and Mailpit
+- [ ] Docker Compose with Supabase local (Postgres, Auth and Storage), the Pub/Sub emulator and its topic set-up, and Mailpit
 - [ ] It behaves as the linked spec section says, including its empty, loading and error states.
 - [ ] Every query filters by schoolId, and a teacher reaches only their own classes.
-- [ ] If a DTO changed, the client is generated again and the app builds.
+- [ ] If a DTO changed, lib/api/types.ts is updated in the same change and the app builds.
 - [ ] New UI words follow the glossary in [01-product.md](../spec/01-product.md) and pass the house checker.
 
 ## Files
 
-- backend/ (the feature folder for this area, its events and its tests)
+- lib/, app/api/v1/ and tests/ (the Route Handlers, events and tests for this area)
 
 ## Notes for your AI agent
 

@@ -138,7 +138,7 @@ code { font-family: Menlo, Consolas, monospace; font-size: 8.2pt; }
     <li><b>The teacher marks the rest</b>Short answers, teacher checks and recitations, with feedback on the work.</li>
     <li><b>The worker records evidence</b>Each mark becomes evidence events, one per subtopic, and the worker replays mastery.</li>
     <li><b>Progress moves</b>Bands, stars, review dates and focus points change. XP and achievements follow.</li>
-    <li><b>The student sees the change</b>Next up, the curriculum and the boards update live over SignalR.</li>
+    <li><b>The student sees the change</b>Next up, the curriculum and the boards update live over the API's event stream.</li>
     <li><b>The teacher sees the class</b>The heatmap shows the new state, and the teacher sets the next piece of work.</li>
   </ol>
   <div class="note">Progress in Qaida reading, Tajweed and Hifz moves only on a teacher's listening result, in class or from a recording of up to 60 seconds. A quiz cannot judge recitation. All other subjects move on marked work.</div>
@@ -266,32 +266,32 @@ E        = E + weight</pre>
 
 <section class="page tight">
   <h2>Architecture</h2>
-  <p class="lead">The BlueWave stack, simplified for a local-only build: MongoDB replaces Postgres JSONB, Elasticsearch and the generic CRUD handler, and everything runs on our laptops.</p>
+  <p class="lead">One Next.js app for the UI and the API, Supabase for the database, and everything runs on our laptops.</p>
 
   <div class="grid3" style="margin-bottom:2.6mm">
-    <div class="box" style="grid-column: span 3"><b>Browser: one Vite React app</b>/teacher for desktop and tablet; /student as a phone-first PWA over HTTPS on the local network (mkcert).</div>
-    <div class="box" style="grid-column: span 2"><b>API (webapi mode)</b>FastEndpoints, role and class scope, the SignalR hub, an internal endpoint for the worker.</div>
-    <div class="box gold"><b>FusionAuth</b>Logins and the JWT with schoolId and role.</div>
-    <div class="box"><b>MongoDB 8</b>One replica set. schoolId on every tenant document. GridFS for recordings.</div>
+    <div class="box" style="grid-column: span 3"><b>Browser: one Next.js app</b>/teacher for desktop and tablet; /student as a phone-first PWA over HTTPS on the local network (mkcert).</div>
+    <div class="box" style="grid-column: span 2"><b>API (Route Handlers)</b>Role and class scope, the live event stream, an internal endpoint for the worker.</div>
+    <div class="box gold"><b>Supabase Auth</b>Logins and the JWT with schoolId and role.</div>
+    <div class="box"><b>Supabase</b>Postgres. schoolId on every tenant row. Storage for recordings.</div>
     <div class="box"><b>Pub/Sub emulator</b>Carries the events from the API to the worker.</div>
     <div class="box gold"><b>Mailpit</b>Catches staff invites and PIN reset emails.</div>
-    <div class="box"><b>Worker mode</b>Auto-marking, evidence and mastery, XP, stars, achievements, boards, notifications.</div>
-    <div class="box"><b>Scheduler mode</b>The nightly tick, the weekly board close, deletion of recordings after 60 days.</div>
-    <div class="box"><b>Seed mode</b>The fictional demo madrasah with 3 weeks of past evidence.</div>
+    <div class="box"><b>Worker</b>Evidence and mastery, XP, stars, achievements, boards, notifications.</div>
+    <div class="box"><b>Scheduler</b>The nightly tick, the weekly board close, deletion of recordings after 60 days.</div>
+    <div class="box"><b>Seed</b>The fictional demo madrasah with 3 weeks of past evidence.</div>
   </div>
-  <p>The browser talks only to the API. The API writes MongoDB and publishes events. The worker consumes them, writes the results, and calls the API's internal endpoint, which pushes live updates to the browsers. One backend image runs all four modes.</p>
+  <p>The browser talks only to Next.js. The API writes Supabase and publishes events. The worker consumes them, writes the results, and calls the API's internal endpoint, which pushes live updates to the browsers. The worker, scheduler and seed are Node scripts in the same repo.</p>
 
   <h3>Stack</h3>
   <table>
     <tr><th style="width:22%">Part</th><th>Choice</th></tr>
-    <tr><td>Backend</td><td>.NET 10 LTS (support for .NET 8 ended on 10 November 2026), FastEndpoints 9.0.0 with FastEndpoints.OpenApi (fallback 8.3.0)</td></tr>
-    <tr><td>Data</td><td>MongoDB 8.0 single-node replica set, C# driver 3.14.1, a text index for search, GridFS for recordings</td></tr>
-    <tr><td>Events</td><td>Google Pub/Sub emulator, one AddEvent registration per event, idempotent consumers</td></tr>
-    <tr><td>Auth</td><td>FusionAuth 1.61.1 with a kickstart; roles SchoolAdmin, Teacher, Student; student PIN login; plan B is our own JWT issuer</td></tr>
-    <tr><td>Notifications</td><td>The BlueWave pattern without Novu: in-app notifications in MongoDB, pushed over SignalR; email to Mailpit; Web Push last</td></tr>
-    <tr><td>Frontend</td><td>React 19, Vite 8, Tailwind CSS 4, react-router 8, TanStack Query 5, vite-plugin-pwa</td></tr>
+    <tr><td>App</td><td>Next.js for the UI and the Route Handlers. React 19, Tailwind CSS 4, TanStack Query 5</td></tr>
+    <tr><td>Data</td><td>Supabase Postgres, full-text search, Storage for recordings</td></tr>
+    <tr><td>Events</td><td>Google Pub/Sub emulator, one registerEvent call per consumer, idempotent consumers</td></tr>
+    <tr><td>Auth</td><td>Supabase Auth; roles SchoolAdmin, Teacher, Student in app_metadata; student PIN login through a synthetic email</td></tr>
+    <tr><td>Notifications</td><td>The event pattern without Novu: in-app notifications in Supabase, pushed over Server-Sent Events; email to Mailpit; Web Push last</td></tr>
+    <tr><td>PWA</td><td>@serwist/next on the production build</td></tr>
     <tr><td>Animation and charts</td><td>Motion, canvas-confetti and Recharts; the heatmap is a CSS grid</td></tr>
-    <tr><td>Contract</td><td>OpenAPI from FastEndpoints and a client generated with openapi-typescript and openapi-fetch</td></tr>
+    <tr><td>Contract</td><td>Shared TypeScript types in the same app. No generated client</td></tr>
     <tr><td>Arabic</td><td>Tanzil Uthmani text (CC BY 3.0) by surah and ayah; Amiri Quran and Noto Naskh Arabic, self-hosted</td></tr>
   </table>
 
@@ -301,7 +301,7 @@ E        = E + weight</pre>
   <h3>Rules for every line of code</h3>
   <ul>
     <li>Every query filters by schoolId. A teacher reaches only their own classes; the head reaches all. Architecture tests fail the build on a leak.</li>
-    <li>DTOs on the wire, enums stored as strings, System.Text.Json only.</li>
+    <li>DTOs on the wire, enums stored as strings, shared TypeScript types.</li>
     <li>Pub/Sub delivers at least once, so every consumer is idempotent.</li>
     <li>Agents never write a Quran verse, a hadith or a ruling from memory.</li>
   </ul>
@@ -321,8 +321,8 @@ E        = E + weight</pre>
   <h3>Milestones</h3>
   <table>
     <tr><th style="width:18%">When</th><th>What</th></tr>
-    <tr><td>Day 0</td><td>Read the spec. Install Docker, the .NET 10 SDK, Node 22.22 or later and mkcert.</td></tr>
-    <tr><td>Day 1, midday</td><td>Checkpoint: logins work and the generated client builds. Decide on auth plan B.</td></tr>
+    <tr><td>Day 0</td><td>Read the spec. Install Docker, the Supabase CLI, Node 22.22 or later and mkcert.</td></tr>
+    <tr><td>Day 1, midday</td><td>Checkpoint: logins work and the shared types compile.</td></tr>
     <tr><td>Day 1, end</td><td>The loop: a teacher sets homework, a student does it on a phone, and the curriculum and the board change.</td></tr>
     <tr><td>Day 2, end</td><td>Feature complete for the demo: marking, heatmap, curriculum, recitation, focus points, reviews, achievements, class screen.</td></tr>
     <tr><td>Day 3</td><td>P2, then P3. The demo story in the seed data, two rehearsals, and a code freeze before judging.</td></tr>
@@ -346,7 +346,7 @@ E        = E + weight</pre>
 
   <h3>Open questions</h3>
   <ul>
-    <li>OQ-1: What is the hackathon's rule on code written before the event? It decides whether we may copy BlueWave code and set up before day 1.</li>
+    <li>OQ-1: What is the hackathon's rule on code written before the event? It decides whether we may set up before day 1.</li>
     <li>OQ-2: Which phone runs the demo? An iPhone needs the mkcert root certificate installed as a profile, and installs a PWA only from Safari.</li>
   </ul>
   <p class="small">Detail: README.md, spec/01 to spec/09 and tickets/BOARD.md in the team folder. Quran text credit: the Tanzil project, CC BY 3.0.</p>

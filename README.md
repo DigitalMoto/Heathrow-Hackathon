@@ -16,7 +16,7 @@ This folder is the team pack for the 3-day hackathon: a PDF briefing, the spec, 
 | spec/04-learning-model.md | The adaptive model: evidence, mastery, bands, Next up, focus points, reviews, overrides, parameters. |
 | spec/05-gamification.md | XP, levels, stars, the 34 achievements, boards, the class goal, streaks, animations. |
 | spec/06-architecture.md | The stack, Docker Compose, repo layout, backend conventions, auth, scope, frontend, local development. |
-| spec/07-data-model.md | Every MongoDB collection with its fields and indexes, and what seed mode creates. |
+| spec/07-data-model.md | Every Supabase table with its fields and indexes, and what seed mode creates. |
 | spec/08-api-and-events.md | Every endpoint, event, scheduler job and live message. |
 | spec/09-plan.md | Lanes, timeline, milestones, the demo script, cut lines, capacity. |
 | tickets/BOARD.md | All tickets in priority order, by lane and by day, with hours. |
@@ -36,7 +36,7 @@ Start a fresh session for each ticket. Paste the ticket and the spec sections it
 
 ## Open questions for the owner
 
-- OQ-1: What is the hackathon's rule on code written before the event? It decides whether the team may copy BlueWave code and do set-up before day 1.
+- OQ-1: What is the hackathon's rule on code written before the event? It decides whether the team may do set-up before day 1.
 - OQ-2: Which phone runs the demo, iPhone or Android? An iPhone needs the mkcert root certificate installed as a profile, and iOS installs a PWA only from Safari.
 - spec/01-product.md lists the open questions that the spec writers added.
 

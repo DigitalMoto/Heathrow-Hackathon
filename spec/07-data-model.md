@@ -1,17 +1,17 @@
 # Data model
 
-Every MongoDB collection, with its fields, indexes and the process that writes it, plus the two JSON config files and the seed. The conventions the code follows are in [06-architecture.md](06-architecture.md). The routes that read and write these records are in [08-api-and-events.md](08-api-and-events.md). Where the learning model or the XP rules explain a field, the link goes to [04-learning-model.md](04-learning-model.md) or [05-gamification.md](05-gamification.md).
+Every Supabase table, with its fields, indexes and the process that writes it, plus the two JSON config files and the seed. Postgres columns are snake_case; the names below are the camelCase names the repository exposes. The conventions the code follows are in [06-architecture.md](06-architecture.md). The routes that read and write these records are in [08-api-and-events.md](08-api-and-events.md). Where the learning model or the XP rules explain a field, the link goes to [04-learning-model.md](04-learning-model.md) or [05-gamification.md](05-gamification.md).
 
 ## Conventions
 
-- Ids are strings: lowercase hyphenated GUIDs. `_id` is the record's id. For `staff` and `students` it is the FusionAuth user id (D-23).
-- Every tenant document carries `schoolId` (D-22). `schools` carries `schoolId` equal to its `_id`, so generic code treats it like the rest. `quranAyahs` has none.
-- Every document also has `createdAt`, `updatedAt` and `version`. The tables below leave these four out. `version` goes up by one on every `Change` and gives the optimistic lock.
-- Instants are UTC `date` values. A calendar date with no time is a `day`: a `YYYY-MM-DD` string in the school's time zone. A week starts on Monday, and `weekStart` is that Monday as a `day`.
-- Enums are strings in camelCase (`handedIn`, `newLesson`). The one exception is `Role`, which equals the FusionAuth role name: `SchoolAdmin`, `Teacher`, `Student`.
-- Every index starts with `schoolId`, except where the table says otherwise.
-- References are id strings. A child that never lives alone is embedded (class sessions, submission items). Everything else is its own collection.
-- Writers: `api` is the webapi mode, `worker`, `scheduler` and `seed` are the other modes. A document with two writers changes through `Change`, so a clash retries.
+- Ids are strings: lowercase hyphenated UUIDs. `id` is the row's primary key. For `staff` and `students` it is the Supabase Auth user id (D-23).
+- Every tenant row carries `schoolId` (D-22). `schools` carries `schoolId` equal to its `id`, so generic code treats it like the rest. `quranAyahs` has none.
+- Every row also has `createdAt`, `updatedAt` and `version`. The tables below leave these four out. `version` goes up by one on every `change` and gives the optimistic lock.
+- Instants are UTC timestamps. A calendar date with no time is a `day`: a `YYYY-MM-DD` string in the school's time zone. A week starts on Monday, and `weekStart` is that Monday as a `day`.
+- Enums are strings in camelCase (`handedIn`, `newLesson`), stored as `text`. The one exception is `Role`, which equals the Auth role name: `SchoolAdmin`, `Teacher`, `Student`.
+- Every index starts with `schoolId`, except where the table says otherwise. A sparse index is a partial index (`where` the column is not null).
+- References are id strings. A child that never lives alone is `jsonb` (class sessions, submission items). Everything else is its own table.
+- Writers: `api` is the Next.js Route Handlers. `worker`, `scheduler` and `seed` are the Node scripts. A row with two writers changes through `change`, so a clash retries.
 
 Types used below: `string`, `int`, `double`, `bool`, `date`, `day`, `enum`, `object`, and `[]` for lists.
 
@@ -57,7 +57,6 @@ Heads and teachers. Written by `api`, `seed`.
 | `status` | enum | `invited`, `active`, `deactivated`. |
 | `invitedAt`, `acceptedAt` | date | |
 | `pushSubscriptions` | object[] | Web Push endpoints (A-19). |
-| `passwordHash` | string | Plan B only (`AUTH_MODE=local`). |
 
 Indexes: unique `{schoolId, email}`.
 
@@ -67,7 +66,7 @@ No email, photo or date of birth (D-25). Written by `api`, `seed`.
 
 | Name | Type | Notes |
 |---|---|---|
-| `username` | string | Lowercase, unique in the school. FusionAuth login id is `{schoolCode}.{username}`. |
+| `username` | string | Lowercase, unique in the school. The Auth email is `{schoolCode}.{username}@students.sabaq.local` and is never sent. |
 | `displayName` | string | A first name and an initial, or a nickname a teacher approved. |
 | `isNicknameApproved` | bool | |
 | `ageBand` | enum | `A`, `B`, `C`, `D` for 5 to 7, 8 to 10, 11 to 13, 14 to 16. |
@@ -76,7 +75,6 @@ No email, photo or date of birth (D-25). Written by `api`, `seed`.
 | `hifzPlan` | object | `{unit: lines or pages, newLessonSize, recentRevisionWindow, oldRevisionCycle}`, all ints (D-29). |
 | `placements` | object[] | `{subjectId, level: beginner, someKnowledge or confident, setById, setAt}` (A-17). |
 | `isPushAllowed` | bool | Default false. A teacher switches it on. |
-| `pinHash` | string | Plan B only. |
 
 Indexes: unique `{schoolId, username}`.
 
@@ -98,7 +96,7 @@ Indexes: multikey `{schoolId, teacherIds}` and `{schoolId, studentIds}`.
 
 ### attendance
 
-One document per class session and date (B-18). Written by `api`, `seed`.
+One row per class session and date (B-18). Written by `api`, `seed`.
 
 | Name | Type | Notes |
 |---|---|---|
@@ -208,7 +206,7 @@ Indexes: `{schoolId, classId, dueAt}`; multikey `{schoolId, targetStudentIds}`.
 
 ### submissions
 
-One student's answers to one assignment, or to a practice set. The document is created when the student starts. "Not started" is the absence of a document. Written by `api` (start, save, hand in, mark, return), `worker` (`outcome`, `evidenceVersion`) and `seed`.
+One student's answers to one assignment, or to a practice set. The row is created when the student starts. "Not started" is the absence of a row. Written by `api` (start, save, hand in, mark, return), `worker` (`outcome`, `evidenceVersion`) and `seed`.
 
 | Name | Type | Notes |
 |---|---|---|
@@ -255,9 +253,9 @@ Indexes: `{schoolId, studentId, occurredAt}`; `{schoolId, classId, occurredAt}`;
 
 ### recordings
 
-A GridFS bucket named `recordings`, typed with string ids: collections `recordings.files` and `recordings.chunks`. Written by `api` (upload, discard, mark) and `scheduler` (deletion).
+A row in `recordings`, plus the audio object in the Supabase Storage bucket `recordings` (the object's name is the row's `id`). Written by `api` (upload, discard, mark) and `scheduler` (deletion).
 
-| Metadata field | Type | Notes |
+| Name | Type | Notes |
 |---|---|---|
 | `schoolId`, `classId`, `studentId` | string | `classId` is the class of the assignment. |
 | `submissionId`, `questionId` | string | |
@@ -266,11 +264,11 @@ A GridFS bucket named `recordings`, typed with string ids: collections `recordin
 | `expiresAt` | date | Upload date plus 60 days (D-08). |
 | `markedAt` | date? | Set when a recitation mark names the recording. |
 
-Indexes on `recordings.files`: `{metadata.schoolId, metadata.classId, uploadDate}` and `{metadata.expiresAt}`.
+Indexes: `{schoolId, classId, createdAt}` and `{expiresAt}`.
 
 ## The model
 
-These collections hold what the replay produces. Field names are the research's. Evidence is the source of truth. Progress is always rebuilt from it ([04-learning-model.md](04-learning-model.md)).
+These tables hold what the replay produces. Field names are the research's. Evidence is the source of truth. Progress is always rebuilt from it ([04-learning-model.md](04-learning-model.md)).
 
 ### evidence
 
@@ -314,7 +312,7 @@ Pacing (D-09). Written by `api`, `seed`.
 
 | Collection | Fields | Unique index |
 |---|---|---|
-| `classSchemes` | `classId`, `subtopicId`, `openedAt`, `openedById`. One document per opened subtopic. Closing deletes it. | `{schoolId, classId, subtopicId}` |
+| `classSchemes` | `classId`, `subtopicId`, `openedAt`, `openedById`. One row per opened subtopic. Closing deletes it. | `{schoolId, classId, subtopicId}` |
 | `studentExceptions` | `classId`, `studentId`, `subtopicId`, `state` (`opened`, `locked`, `exempt`), `reason?`, `setById`, `setAt`. `exempt` takes the subtopic out of that student's roll-ups and Next up (A-16). | `{schoolId, studentId, subtopicId}` |
 
 ### focusPoints
@@ -354,7 +352,7 @@ Indexes: unique `{schoolId, studentId, kind, refId}`; `{schoolId, classId, weekS
 
 ### studentStats
 
-One document per student. Written by `worker`, `scheduler` (streaks) and `api` (settings, plan items, `lastActiveOn`).
+One row per student. Written by `worker`, `scheduler` (streaks) and `api` (settings, plan items, `lastActiveOn`).
 
 | Name | Type | Notes |
 |---|---|---|
@@ -378,7 +376,7 @@ Written by `worker` (the gamification step) and `seed`. Fields: `studentId`, `ac
 
 ### boardSettings
 
-One document per class. Written by `api`, `seed`. The fields are 05's `BoardSettings`.
+One row per class. Written by `api`, `seed`. The fields are 05's `BoardSettings`.
 
 | Name | Type | Notes |
 |---|---|---|
@@ -421,11 +419,11 @@ Written by `worker`, `scheduler` (opens next week) and `seed`.
 
 Indexes: unique `{schoolId, classId, weekStart}`.
 
-## System collections
+## System tables
 
 ### notifications
 
-Written by `worker` (`NotificationDelivery`) and `api` (mark read). Fields: `userId`, `kind`, `title`, `body`, `link`, `dedupeKey`, `actorUserId?`, `readAt?`, `expireAt` (90 days after creation). Indexes: unique `{schoolId, userId, dedupeKey}`; `{schoolId, userId, createdAt: -1}`; TTL on `expireAt`.
+Written by `worker` (`NotificationDelivery`) and `api` (mark read). Fields: `userId`, `kind`, `title`, `body`, `link`, `dedupeKey`, `actorUserId?`, `readAt?`, `expireAt` (90 days after creation). Indexes: unique `{schoolId, userId, dedupeKey}`; `{schoolId, userId, createdAt}` descending. The nightly tick deletes rows past `expireAt`. Postgres has no TTL index.
 
 ### auditLog
 
@@ -439,25 +437,25 @@ Global and read-only. No `schoolId`. Written by `seed` only, read through `IRefe
 
 | Name | Type | Notes |
 |---|---|---|
-| `_id` | string | `"{surah}:{ayah}"`. |
+| `id` | string | `"{surah}:{ayah}"`. Not a UUID. |
 | `surah`, `ayah` | int | |
 | `surahName` | string | The transliterated name from Tanzil's metadata. |
 | `text` | string | The Tanzil Uthmani text, exactly as in the file (D-36). |
 
 Indexes: unique `{surah, ayah}`.
 
-Loading, by `QuranLoader` at the start of `seed`, when the collection is empty:
+Loading, by `QuranLoader` at the start of `seed`, when the table is empty:
 
 1. `make fetch-quran` downloads two unmodified Tanzil files into `seed/quran/`: the Uthmani text, one `surah|ayah|text` line per ayah, and the metadata with surah names and ayah counts. The files are gitignored, so each developer fetches them and no copy is edited or shipped.
 2. The loader skips blank lines and `#` lines, splits each line on the first two `|`, and stores `text` byte for byte: no trim beyond the line ending, no normalisation.
 3. It checks 6,236 ayahs in 114 surahs and each surah's ayah count against the metadata. A mismatch stops the seed with the counts it found.
-4. It inserts everything in one unordered `InsertMany`.
+4. It inserts everything in one batch.
 
 The app footer carries the Tanzil credit and a link to tanzil.net. The file's own copyright notice stays in `seed/quran/`. The seed loads no translation.
 
 ## Config files
 
-Three JSON files in `backend/Services/Config/`, copied to the build output and read once at start-up into immutable typed records. A number changes with a restart, not a migration. A missing or unknown key fails the load. Each file's keys and defaults live with the rules they tune, so a rule has one home. Every number is a starting value to tune on demo data.
+Three JSON files in `lib/config/`, read once at start-up into immutable typed records. A number changes with a restart, not a migration. A missing or unknown key fails the load. Each file's keys and defaults live with the rules they tune, so a rule has one home. Every number is a starting value to tune on demo data.
 
 | File | Top-level keys | Full file with defaults |
 |---|---|---|
@@ -467,38 +465,38 @@ Three JSON files in `backend/Services/Config/`, copied to the build output and r
 
 Each achievement has `id` (kebab-case), `name`, `meaning` (the English meaning of an Arabic term, or null), `category` (`consistency`, `mastery`, `effort`, `quran`, `helping`), `counter`, `tiers`, `text` and `shape`. `tiers` is an object: `bronze` always, plus `silver` and `gold` for a ladder, each holding the count to reach. `text` is the child-facing rule with `{n}` replaced by the tier's number. `shape` is one of the badge shapes that keep every badge inside the faith-fit rule (D-33).
 
-The file has 14 definitions: ten ladders with three tiers and four singles with one. D-30's 34 counts each tier, so a student can hold up to 34 `achievementAwards`, keyed `{achievementId, tier}`. The worker has one function per `counter` name, and an unknown name fails the load. Counters are recomputed from the source collections (`xpEntries`, `recitationMarks`, `subtopicProgress`, `studentStats`), never kept as running totals, so a redelivered message cannot count twice.
+The file has 14 definitions: ten ladders with three tiers and four singles with one. D-30's 34 counts each tier, so a student can hold up to 34 `achievementAwards`, keyed `{achievementId, tier}`. The worker has one function per `counter` name, and an unknown name fails the load. Counters are recomputed from the source tables (`xpEntries`, `recitationMarks`, `subtopicProgress`, `studentStats`), never kept as running totals, so a redelivered message cannot count twice.
 
 ## Seed mode
 
-`dotnet App.dll seed --profile minimal|demo [--reset] [--today YYYY-MM-DD]` (A-06, X-01). It uses the same repositories, `IAuthProvider` and rule classes as the other modes. It publishes no events. Ids come from `DeterministicId.For(kind, slug)`, a hash of the two formatted as a GUID, so `--reset` rebuilds the same ids. Dates are relative to `--today` (default: now), so "this week" is always the demo week.
+`npm run seed -- --profile minimal|demo [--reset] [--today YYYY-MM-DD]` (A-06, X-01). It uses the same repositories, `AuthProvider` and rule modules as the other processes. It publishes no events. Ids come from `deterministicId(kind, slug)`, a hash of the two formatted as a UUID, so `--reset` rebuilds the same ids. Dates are relative to `--today` (default: now), so "this week" is always the demo week.
 
 `minimal` is for day 1 (A-02): the fictional school, one head, one teacher, one class and three students with known PINs. It is enough to test logins and the contract.
 
 `demo` creates, in this order:
 
-1. The Quran text, if the collection is empty.
+1. The Quran text, if the table is empty.
 2. A fictional school, "Demo Evening Madrasah (fictional)", code `demo`, `Europe/London`, school board on, `isDemo` true, with one 12-week term that started 5 weeks ago and has 2 break weeks.
-3. One head and three teachers with `.test` addresses and fictional names, each created in FusionAuth through `IAuthProvider`.
+3. One head and three teachers with `.test` addresses and fictional names, each created in Supabase Auth through `AuthProvider`.
 4. Three classes on the timetable from the domain research: two weekday evenings 17:00 to 18:30 and Saturday 10:00 to 12:30. "Year 5 Tajweed and Studies" has 15 students and mode `kind`; it is the demo class. "Hifz and Duas" has 12 students and mode `kind`. "Qaida and Basics" has 10 students, all in band A, and mode `goalOnly`.
 5. 37 fictional students with a first name, an initial and a username. Their PINs come from a seeded generator, and the seed prints the username and PIN sheet.
 6. The curriculum tree from the domain research, section 2: 9 subjects, 53 topics and their subtopics. Qaida to Quran, Tajweed and Hifz are `recite`. The other six are `understand`. Tradition tags follow the research's flags. Prerequisites build the chain from the worked example (throat letters before noon sakinah and madd). Arabic names stay empty.
 7. Content from `seed/content/*.json`, which a ticket writes and a teacher reviews: about 90 quiz questions on `understand` subtopics only, covering every type except `recitation` and `teacherCheck`; a few `recitation` and `teacherCheck` questions on `recite` subtopics; 12 lessons. Questions ask basic, undisputed facts: counts, names, the order of steps all traditions share. They hold no hadith, no Arabic dua, no ruling and no Quran text. A few fill-the-gap questions use `quranGap` on a short surah named by reference, such as 112:1 to 4. Every item is `approved` and `isDemoContent`.
 8. Eight assessments (five homework, two exams, one diagnostic) and the assignments for the 3 weeks of history, plus two open items for the demo class. The Tajweed homework and the individual task are left for the demo to set live.
-9. Three weeks of past evidence. For each student the seed simulates submissions and recitation marks from a skill profile (`strong`, `steady`, `irregular`, `struggling`) and runs the real `LearningEngine`, XP rules and streak rules. It writes `evidence`, the three progress collections, `focusPoints`, `xpEntries`, `studentStats`, `achievementAwards`, closed `boardWeeks` for 3 weeks, a part-filled current week, and a `classGoals` document at about 60%.
+9. Three weeks of past evidence. For each student the seed simulates submissions and recitation marks from a skill profile (`strong`, `steady`, `irregular`, `struggling`) and runs the real `LearningEngine`, XP rules and streak rules. It writes `evidence`, the three progress tables, `focusPoints`, `xpEntries`, `studentStats`, `achievementAwards`, closed `boardWeeks` for 3 weeks, a part-filled current week, and a `classGoals` row at about 60%.
 10. The demo story: in the demo class, 6 of 15 students are Struggling on one Tajweed subtopic after two low recitation marks each, so the heatmap shows a "Reteach?" marker. The demo student has a due-soon homework card, a review card and a focus point in Next up, and sits third on the weekly board, 40 XP behind second, so the rank glide shows. The recording in the story is recorded live on the phone.
 11. A second school, "Second Demo Madrasah (fictional)", code `demo2`, with one head, one teacher, one class and two students. Only the isolation test uses it.
 
-FusionAuth users made by the seed carry `data.isDemo = true`, so `--reset` finds and deletes them before it drops the database.
+Auth users made by the seed carry `app_metadata.isDemo = true`, so `--reset` finds and deletes them before it truncates the tables.
 
 ## Decisions this file adds
 
-- DM-01 `schools` carries `schoolId` equal to `_id`, and the unique `{code}` index is the only index without `schoolId`.
-- DM-02 A submission is created at start, not at set time, and pins a snapshot of each question and its key. "Not started" is a missing document.
+- DM-01 `schools` carries `schoolId` equal to `id`, and the unique `{code}` index is the only index without `schoolId`.
+- DM-02 A submission is created at start, not at set time, and pins a snapshot of each question and its key. "Not started" is a missing row.
 - DM-03 A Recite subtopic takes evidence only from recitation marks, placements and overrides (D-28). A quiz item tagged to one earns XP and writes no evidence.
 - DM-04 Recitation marks carry `subtopicIds`, `confirmsMemorised`, `markVersion` and can be edited. A recording-based mark and the submission item share one evidence source, the mark.
 - DM-05 `xpEntries` adds `dayKey` and `weekStart` to 05's fields. `studentStats` adds `lastRolledWeek`, `graceTermId`, `planItems` and `pushSubscriptions`.
-- DM-06 `studentExceptions.state` includes `exempt`, so A-16 needs no extra collection.
+- DM-06 `studentExceptions.state` includes `exempt`, so A-16 needs no extra table.
 - DM-07 Subtopic `importance` is an integer from 1 to 5, default 3. The research gives no scale.
 - DM-08 `hifzPlan` and `placements` live on the student. `planItems` hold references and a date, never free text.
 - DM-09 `terms.specialDates` holds the school's own moon-dependent dates (D-37). `boardSettings.breakWeeks` and `pausedWeeks` add per-class pauses to the term's break weeks.

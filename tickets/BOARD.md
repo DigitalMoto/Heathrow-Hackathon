@@ -9,7 +9,7 @@ All 67 tickets in one priority order: 27 P0, 29 P1, 7 P2 and 4 P3. Work top to b
 | [SAB-001](SAB-001-repo-and-local-stack.md) | Repo and local stack | A | P0 | L | Day 1 morning | none | To do |
 | [SAB-002](SAB-002-claude-md-and-the-project-skill.md) | CLAUDE.md and the project skill | A | P0 | S | Day 1 morning | SAB-001 | To do |
 | [SAB-003](SAB-003-auth-and-roles.md) | Auth and roles | A | P0 | L | Day 1 morning | SAB-001 | To do |
-| [SAB-004](SAB-004-api-contract-and-generated-client.md) | API contract and generated client | A | P0 | M | Day 1 morning | SAB-001 | To do |
+| [SAB-004](SAB-004-api-contract-and-generated-client.md) | API contract and shared types | A | P0 | M | Day 1 morning | SAB-001 | To do |
 | [SAB-005](SAB-005-tenant-and-class-scope.md) | Tenant and class scope | A | P0 | M | Day 1 morning | SAB-003 | To do |
 | [SAB-006](SAB-006-teacher-shell.md) | Teacher shell | B | P0 | M | Day 1 morning | SAB-004 | To do |
 | [SAB-007](SAB-007-student-shell-pwa-and-login.md) | Student shell, PWA and login | C | P0 | M | Day 1 morning | SAB-004 | To do |
@@ -81,7 +81,7 @@ All 67 tickets in one priority order: 27 P0, 29 P1, 7 P2 and 4 P3. Work top to b
 - [SAB-001](SAB-001-repo-and-local-stack.md) Repo and local stack (P0, L)
 - [SAB-002](SAB-002-claude-md-and-the-project-skill.md) CLAUDE.md and the project skill (P0, S)
 - [SAB-003](SAB-003-auth-and-roles.md) Auth and roles (P0, L)
-- [SAB-004](SAB-004-api-contract-and-generated-client.md) API contract and generated client (P0, M)
+- [SAB-004](SAB-004-api-contract-and-generated-client.md) API contract and shared types (P0, M)
 - [SAB-005](SAB-005-tenant-and-class-scope.md) Tenant and class scope (P0, M)
 - [SAB-008](SAB-008-events-and-worker.md) Events and worker (P0, M)
 - [SAB-009](SAB-009-seed-mode-the-demo-madrasah.md) Seed mode: the demo madrasah (P0, L)
@@ -157,7 +157,7 @@ All 67 tickets in one priority order: 27 P0, 29 P1, 7 P2 and 4 P3. Work top to b
 
 ## By day
 
-- Day 1 morning: SAB-001 Repo and local stack; SAB-002 CLAUDE.md and the project skill; SAB-003 Auth and roles; SAB-004 API contract and generated client; SAB-005 Tenant and class scope; SAB-006 Teacher shell; SAB-007 Student shell, PWA and login
+- Day 1 morning: SAB-001 Repo and local stack; SAB-002 CLAUDE.md and the project skill; SAB-003 Auth and roles; SAB-004 API contract and shared types; SAB-005 Tenant and class scope; SAB-006 Teacher shell; SAB-007 Student shell, PWA and login
 - Day 1 afternoon: SAB-008 Events and worker; SAB-009 Seed mode: the demo madrasah; SAB-010 Classes and students; SAB-011 Class scheme: open subtopics for a class; SAB-012 Question bank: core types; SAB-013 Assessment builder; SAB-014 Set work; SAB-015 Do work: player and result screen; SAB-016 Auto-marking at hand-in; SAB-017 Evidence and mastery
 - Day 1 evening: SAB-018 Next up; SAB-019 XP, levels and stars engine; SAB-020 Race to Good weekly board
 - Day 2 morning: SAB-021 Home: Next up cards; SAB-022 My curriculum; SAB-023 My work list; SAB-024 Marking queue; SAB-025 Class heatmap; SAB-026 A student's curriculum for teachers
@@ -167,7 +167,7 @@ All 67 tickets in one priority order: 27 P0, 29 P1, 7 P2 and 4 P3. Work top to b
 
 ## Critical path
 
-The loop depends on these tickets, in this order: SAB-001 (Repo and local stack), SAB-003 (Auth and roles), SAB-004 (API contract and generated client), SAB-012 (Question bank: core types), SAB-013 (Assessment builder), SAB-014 (Set work), SAB-015 (Do work: player and result screen), SAB-016 (Auto-marking at hand-in), SAB-017 (Evidence and mastery), SAB-018 (Next up), SAB-019 (XP, levels and stars engine), SAB-020 (Race to Good weekly board). If one of them slips, the people in the other lanes help with it before they start new work.
+The loop depends on these tickets, in this order: SAB-001 (Repo and local stack), SAB-003 (Auth and roles), SAB-004 (API contract and shared types), SAB-012 (Question bank: core types), SAB-013 (Assessment builder), SAB-014 (Set work), SAB-015 (Do work: player and result screen), SAB-016 (Auto-marking at hand-in), SAB-017 (Evidence and mastery), SAB-018 (Next up), SAB-019 (XP, levels and stars engine), SAB-020 (Race to Good weekly board). If one of them slips, the people in the other lanes help with it before they start new work.
 
 ## Hours by lane and priority
 

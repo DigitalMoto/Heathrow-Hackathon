@@ -1,6 +1,6 @@
 # API and events
 
-The routes, the events, the scheduler jobs, the SignalR hub and the internal endpoint. Every feature in the brief that needs the server appears here with its id. The records are in [07-data-model.md](07-data-model.md). The conventions (class names, DTOs, validators, `AddEvent`) are in [06-architecture.md](06-architecture.md). The rules behind the model and the XP are in [04-learning-model.md](04-learning-model.md) and [05-gamification.md](05-gamification.md).
+The routes, the events, the scheduler jobs, the live stream and the internal endpoint. Every feature in the brief that needs the server appears here with its id. The records are in [07-data-model.md](07-data-model.md). The conventions (route names, DTOs, validators, `registerEvent`) are in [06-architecture.md](06-architecture.md). The rules behind the model and the XP are in [04-learning-model.md](04-learning-model.md) and [05-gamification.md](05-gamification.md).
 
 Features with no route of their own: A-01 (only the health check), A-03 and A-04 (tests and the contract itself), A-05 (the events below), A-06 and X-01 (the seed and `make reset-demo`), A-15 (certificates), C-01 and C-19 (frontend only; a picture password sends its four digits as the PIN).
 
@@ -11,15 +11,15 @@ Every route starts with `/api/v1`, then `/{area}/{action}`, in lowercase kebab-c
 - GET for reads, with the filters in the query string. POST for every write, with a JSON body. A delete is a POST named `archive` or `remove`.
 - Ids go in the query string or the body, never in the path. The caller's own id comes from the token and is never sent.
 - The action is `list`, `get`, `create`, `update`, `archive`, or a domain verb such as `hand-in`, `return` or `open`.
-- One class per route, named `VerbNoun` (`ListAssignments`, `HandInSubmission`). The class name is the OpenAPI operation id, so the generated client keeps stable names.
+- One route file per action, named `VerbNoun` (`ListAssignments`, `HandInSubmission`). The UI and the handler share the types in `lib/api/types.ts`.
 
-We chose this over resource-style paths with PUT, PATCH and DELETE for three reasons. The team already writes BlueWave's `/{entity}/{action}` routes, and so do its agents. One write verb gives the generated client one write shape. And nothing depends on a proxy or a browser extension passing a DELETE body. It costs some REST purity.
+We chose this over resource-style paths with PUT, PATCH and DELETE for two reasons. One write verb gives every caller one write shape. And nothing depends on a proxy or a browser extension passing a DELETE body. It costs some REST purity.
 
 Roles in the tables: Head is `SchoolAdmin`, Teacher is `Teacher`, Staff is both, Student is `Student`, Any is any signed-in user, Anon is no token. A route open to Staff narrows to the caller's classes through the scope step, and an id outside it answers 404.
 
 ## Validation, errors and status codes
 
-A refused request returns the FastEndpoints error body: `{statusCode, message, errors: {field: [text]}}`. The `message` is for the user, in UK English, and says what to do next. The client shows `errors` beside fields and `message` when there is no field.
+A refused request returns `{statusCode, message, errors: {field: [text]}}`. The `message` is for the user, in UK English, and says what to do next. The client shows `errors` beside fields and `message` when there is no field.
 
 | Code | Means |
 |---|---|
@@ -44,7 +44,7 @@ A refused request returns the FastEndpoints error body: `{statusCode, message, e
 
 | Route | Roles | Request and response | Feature |
 |---|---|---|---|
-| GET `/health` | Anon | `{status, mongo, pubsub}`. 503 when a store is down. | A-01 |
+| GET `/health` | Anon | `{status, supabase, pubsub}`. 503 when a store is down. | A-01 |
 | POST `/auth/staff-login` | Anon | `{email, password}` returns `{token, expiresAt, user}`. 401 "Check your email and password." | A-02 |
 | POST `/auth/student-login` | Anon | `{schoolCode, username, pin}` returns the same. 401 "Check your school code, username and PIN." 423 "Too many tries. Ask your teacher to reset your PIN." | A-02 |
 | GET `/auth/me` | Any | `{userId, role, displayName, ageBand?, school: {name, code, isSchoolBoardOn, timeZone, isDemo}, settings?}`. | A-02 |
@@ -212,7 +212,7 @@ Homework, practice and diagnostic work that is fully auto-marked is returned at 
 
 ## Events
 
-Nine events (A-05). The brief names eight. `EvidenceChanged` is the ninth, for teacher overrides, voids, exemptions and placements, which change evidence without a mark. This section is the contract: payload, producer, consumers and what makes a redelivery safe. The steps inside the consumers are in [04-learning-model.md](04-learning-model.md#the-worker-and-the-nightly-tick) and [05-gamification.md](05-gamification.md). Each record starts with `schoolId`, ends with `at` (UTC) and uses camelCase on the wire. One `AddEvent` line registers each consumer ([06-architecture.md](06-architecture.md#events-and-idempotent-consumers)).
+Nine events (A-05). The brief names eight. `EvidenceChanged` is the ninth, for teacher overrides, voids, exemptions and placements, which change evidence without a mark. This section is the contract: payload, producer, consumers and what makes a redelivery safe. The steps inside the consumers are in [04-learning-model.md](04-learning-model.md#the-worker-and-the-nightly-tick) and [05-gamification.md](05-gamification.md). Each record starts with `schoolId`, ends with `at` (UTC) and uses camelCase on the wire. One `registerEvent` call registers each consumer ([06-architecture.md](06-architecture.md#events-and-idempotent-consumers)).
 
 ```mermaid
 flowchart TD
@@ -234,7 +234,7 @@ flowchart TD
   AC --> E7(["AchievementAwarded"])
   BU --> E8(["BoardChanged"])
   E8 --> BR["BoardLiveRelay"]
-  BR -->|"POST /internal/live"| HUB["SignalR hub"]
+  BR -->|"POST /internal/live"| HUB["SSE live stream"]
   N(["NotificationRaised"]) --> ND["NotificationDelivery"]
   ND -->|"POST /internal/live"| HUB
 ```
@@ -283,8 +283,8 @@ A redelivered message rewrites the same rows and publishes again. That is safe b
 - Payload: `schoolId, studentId, classId, entries[{kind, points, countsOnBoard, refId}], levelBefore, levelAfter, weekStart, at`.
 - Producers: `XpAwarder`, and the api's `MarkAttendance` and `AwardHelperXp`, which write through `XpLedger`.
 - Consumers: `AchievementChecker` and `BoardUpdater`.
-- `AchievementChecker` evaluates every counter for the student from the source collections and inserts new `achievementAwards`.
-- `BoardUpdater` rebuilds the class's current `boardWeeks` rows and its `classGoals` document from `xpEntries`. The first time `tilesLit` reaches 36 it sets `reachedAt`, raises the `classGoalReached` notice and publishes `BoardChanged` with `goalReached: true`.
+- `AchievementChecker` evaluates every counter for the student from the source tables and inserts new `achievementAwards`.
+- `BoardUpdater` rebuilds the class's current `boardWeeks` rows and its `classGoals` row from `xpEntries`. The first time `tilesLit` reaches 36 it sets `reachedAt`, raises the `classGoalReached` notice and publishes `BoardChanged` with `goalReached: true`.
 - Idempotency: awards are unique on `{schoolId, studentId, achievementId, tier}`, and the board rebuild reads the ledger.
 
 ### AchievementAwarded
@@ -302,7 +302,7 @@ A redelivered message rewrites the same rows and publishes again. That is safe b
 
 - Payload: `schoolId, kind, audience {userIds[]? or classId and role}, title, body, link?, dedupeKey, actorUserId?, email {to, template, params}?, at`. `role` is `teachers` or `students`.
 - Producers: every `Tell...` method. The text comes from `NotificationComposer`.
-- Consumer: `NotificationDelivery` resolves the audience, drops the actor, inserts the rows, pushes over the hub and sends the email only for a new row.
+- Consumer: `NotificationDelivery` resolves the audience, drops the actor, inserts the rows, pushes over the live stream and sends the email only for a new row.
 - Idempotency: `notifications` is unique on `{schoolId, userId, dedupeKey}`.
 
 ## Scheduler jobs
@@ -313,9 +313,9 @@ The `scheduler` mode wakes every minute and runs whichever job is due in each sc
 
 It runs at 03:00 school time.
 
-1. `DecayProgress`: recompute `confidence` and `status` for every progress document with evidence, rebuild the roll-ups where a status changed, and publish `ProgressChanged` with cause `nightlyTick`.
+1. `DecayProgress`: recompute `confidence` and `status` for every progress row with evidence, rebuild the roll-ups where a status changed, and publish `ProgressChanged` with cause `nightlyTick`.
 2. `AgeFocusPoints`: expire points after 42 days without evidence, end dismissals that have run out, create `blocking` points and re-check class points.
-3. `DeleteExpiredRecordings`: delete GridFS files past `expiresAt`, clear the answer's recording id and audit it.
+3. `DeleteExpiredRecordings`: delete Storage objects past `expiresAt`, clear the answer's recording id and audit it.
 4. `RepublishMissedMarks`: publish `SubmissionMarked` or `RecitationMarked` again for any source whose `evidenceVersion` is below its `markVersion`.
 5. Close any finished week that is not closed yet (the weekly close below), so a laptop that slept through Monday loses nothing.
 
@@ -323,19 +323,19 @@ It runs at 03:00 school time.
 
 It runs on Monday at 00:05 school time, for the week that ended, keyed by `{classId, weekStart}`.
 
-1. Freeze each class's `boardWeeks` document (`closedAt`).
+1. Freeze each class's `boardWeeks` row (`closedAt`).
 2. Award the class goal bonus: 20 XP (kind `classGoal`, not counted on boards) to each student in `giverIds`, once per goal.
 3. Roll each student's streak once per `{studentId, weekStart}`. A week is active with at least `min(2, sessions a week)` active days. Break weeks are skipped. An excused absence freezes the week. A missed week spends a grace pass, and with none left the streak halves, rounded down. `bestWeeks` stays. A new term resets `gracePassesLeft` to 2.
-4. Open the next week: a new `boardWeeks` document and a `classGoals` document with the target fixed.
+4. Open the next week: a new `boardWeeks` row and a `classGoals` row with the target fixed.
 5. Publish `BoardChanged` with reason `weekClosed` for each class.
 
 Each job writes an `auditLog` entry first, with `refId` `{schoolId}:{date}` for the tick and `{classId}:{weekStart}` for the close. A duplicate-key error means another copy already ran it.
 
-## SignalR hub
+## Live stream
 
-Path `/hubs/live`. The token travels as `access_token` in the query string. Any signed-in role may connect.
+`GET /api/v1/live` is a Server-Sent Events stream. The token travels in the `Authorization` header. Any signed-in role may connect.
 
-- Groups, joined on connect from the claims and the rosters: `user:{userId}`, `school:{schoolId}`, and `school:{schoolId}:class:{classId}` for each class in the caller's scope. The head gets every class, a teacher their classes, a student their classes. The hub has no methods a client can call, so a client cannot choose a group.
+- Groups, joined on connect from the claims and the rosters: `user:{userId}`, `school:{schoolId}`, and `school:{schoolId}:class:{classId}` for each class in the caller's scope. The head gets every class, a teacher their classes, a student their classes. The client cannot name a group.
 - Server to client:
 
 | Message | Group | Payload |
@@ -349,11 +349,11 @@ Path `/hubs/live`. The token travels as `access_token` in the query string. Any 
 
 ## Internal endpoint
 
-`POST /internal/live`, outside `/api/v1`, for the worker and the scheduler (A-14). It forwards one message to the hub through `IHubContext`.
+`POST /internal/live`, outside `/api/v1`, for the worker and the scheduler (A-14). It writes one message onto the Server-Sent Events connections in the Next.js process.
 
 - Header `X-Internal-Key` must equal `INTERNAL_API_KEY`, compared in fixed time. A wrong key is a 401.
 - Body `{group, method, payload}`. `group` must match `user:{id}`, `school:{id}` or `school:{id}:class:{id}`. `method` must be `NotificationPushed` or `BoardChanged`. Anything else is a 400. Success is a 204.
-- The class is `PostInternalLive`, with `[AllowAnonymous]` and the key check, and it is on the architecture test's allowlist. It is left out of the OpenAPI document, and the Vite proxy does not forward `/internal`.
+- The route is `PostInternalLive`, with `roles = "anonymous"` and the key check, and it is on the architecture test's allowlist. It is not a public route.
 - The caller logs a failure and carries on. Clients refetch on reconnect, so a lost push is repaired.
 
 ## Recordings: upload and playback
@@ -367,12 +367,12 @@ Path `/hubs/live`. The token travels as `access_token` in the query string. Any 
 3. `durationSeconds` is at most 60: 400 "Recordings can be up to 60 seconds."
 4. The MIME type is `audio/webm`, `audio/ogg`, `audio/mp4` or `audio/mpeg` (415).
 
-It then writes the file to GridFS with the metadata in [07-data-model.md](07-data-model.md#recordings), deletes any earlier recording for the same item, and returns `{recordingId}`. The client saves that id as the item's answer through `save-answers`. A hand-in with a recitation item sets `waitingForTeacher`.
+It then writes the file to the Storage bucket `recordings` and the row in [07-data-model.md](07-data-model.md#recordings), deletes any earlier recording for the same item, and returns `{recordingId}`. The client saves that id as the item's answer through `save-answers`. A hand-in with a recitation item sets `waitingForTeacher`.
 
 ### Playback (A-18, B-12)
 
 1. A teacher of the class calls `get-play-link`. The api checks `TryGetTaughtClass`, writes `recordingPlayed` and returns `{url, mimeType, durationSeconds, expiresAt}`. The URL holds a token valid for 5 minutes.
-2. The `<audio>` element loads `GET /recordings/audio?token=`. The endpoint checks the signature and the expiry (401 otherwise), opens a seekable GridFS stream and answers 200, or 206 for a range request, with `Accept-Ranges: bytes`, the stored `Content-Type` and `Cache-Control: private, no-store`.
+2. The `<audio>` element loads `GET /recordings/audio?token=`. The endpoint checks the signature and the expiry (401 otherwise), opens a seekable stream from Storage and answers 200, or 206 for a range request, with `Accept-Ranges: bytes`, the stored `Content-Type` and `Cache-Control: private, no-store`.
 3. After 60 days the nightly tick deletes the file. The answer shows "Recording deleted" and the teacher's mark stays.
 
 ## Decisions this file adds

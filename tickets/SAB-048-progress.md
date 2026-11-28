@@ -12,7 +12,7 @@ Progress by subject and topic, trend lines and personal bests.
 
 ## Build
 
-- Backend: the collections, endpoints, events and worker steps for C-08, by their names in [07-data-model.md](../spec/07-data-model.md) and [08-api-and-events.md](../spec/08-api-and-events.md).
+- Server: the tables, Route Handlers, events and worker steps for C-08, by their names in [07-data-model.md](../spec/07-data-model.md) and [08-api-and-events.md](../spec/08-api-and-events.md).
 - Frontend: the student screens in the linked section of [03-student-app.md](../spec/03-student-app.md), mobile first from 360 px wide.
 - Tests: one check of the main path on a phone-sized window, and unit tests for any rule (XP, caps, stars, board order).
 
@@ -21,13 +21,13 @@ Progress by subject and topic, trend lines and personal bests.
 - [ ] Progress by subject and topic, trend lines and personal bests
 - [ ] It behaves as the linked spec section says, including its empty, loading and error states.
 - [ ] Every query filters by schoolId, and a teacher reaches only their own classes.
-- [ ] If a DTO changed, the client is generated again and the app builds.
+- [ ] If a DTO changed, lib/api/types.ts is updated in the same change and the app builds.
 - [ ] New UI words follow the glossary in [01-product.md](../spec/01-product.md) and pass the house checker.
 
 ## Files
 
-- frontend/src/student/ (the screens of this feature)
-- backend/ (the feature folder or worker consumer for this area)
+- app/student/ (the screens of this feature)
+- app/api/v1/ (the Route Handlers for this area) and lib/ (the worker consumer)
 
 ## Notes for your AI agent
 

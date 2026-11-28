@@ -27,7 +27,7 @@ Sabaq closes all three with one mechanism: every lesson, question and recitation
 
 ## 3. Users and roles
 
-| Role | FusionAuth role | Who | Signs in with | Sees |
+| Role | Auth role | Who | Signs in with | Sees |
 |---|---|---|---|---|
 | Head | `SchoolAdmin` | Runs one madrasah: settings, terms, staff, classes and the curriculum tree. Often teaches too. | Email and password | Every class (D-22) |
 | Teacher | `Teacher` | Teaches one or more classes. A class can have several teachers, for example one for Quran and one for Islamic Studies. | Email and password | Own classes only (D-34) |
@@ -136,10 +136,10 @@ Lane A is the platform and learning model, lane B the teacher app, lane C the st
 
 | Id | Feature | Lane | Priority |
 |---|---|---|---|
-| A-01 | Repo and local stack: Docker Compose, .NET 10 solution with modes, Vite app shell, Makefile, .env.example | A | P0 |
-| A-02 | Auth and roles: FusionAuth kickstart, staff and student login, JWT with schoolId and role, lockout, plan B | A | P0 |
+| A-01 | Repo and local stack: Docker Compose, Supabase local, one Next.js app, Makefile, .env.example | A | P0 |
+| A-02 | Auth and roles: Supabase Auth, staff and student login, JWT with schoolId and role, lockout | A | P0 |
 | A-03 | Tenant and class scope, with architecture tests | A | P0 |
-| A-04 | API contract: OpenAPI, generated TypeScript client, stub endpoints | A | P0 |
+| A-04 | API contract: shared TypeScript types, stub Route Handlers | A | P0 |
 | A-05 | Events and worker: Pub/Sub sender and receiver, idempotent consumers | A | P0 |
 | A-06 | Seed mode: the demo madrasah with 3 weeks of past evidence | A | P0 |
 | A-07 | Auto-marking of objective questions at hand-in | A | P0 |
@@ -148,7 +148,7 @@ Lane A is the platform and learning model, lane B the teacher app, lane C the st
 | A-10 | Practice sets for Next up cards | A | P1 |
 | A-11 | Review boxes and the nightly tick | A | P1 |
 | A-12 | Focus points, including the class focus point ("Reteach?") | A | P1 |
-| A-13 | Notifications: in-app store, SignalR push, Mailpit email | A | P1 |
+| A-13 | Notifications: in-app store in Supabase, live push, Mailpit email | A | P1 |
 | A-14 | Live hub for boards and notifications | A | P1 |
 | A-15 | HTTPS on the local network (mkcert) and PWA install | A | P1 |
 | A-16 | Teacher overrides with an audit log | A | P2 |
@@ -221,7 +221,7 @@ These words are used exactly, in prose, UI copy and code names.
 
 | Term | Meaning |
 |---|---|
-| School | One madrasah, the tenant. Every tenant document carries `schoolId`. |
+| School | One madrasah, the tenant. Every tenant row carries `schoolId`. |
 | Head, teacher, student, staff | Users with the `SchoolAdmin`, `Teacher` and `Student` roles. Staff means heads and teachers. |
 | Term, break week | A block of weeks the school sets; a week with no classes inside a term. |
 | Class | A group of students with one or more teachers, a level, an optional audience label (boys, girls, mixed) and weekly class sessions. |
@@ -281,14 +281,14 @@ Source "Owner" means the owner's answer on 27 November 2026. "Research" means a 
 | D-08 | Recitation recording is in, with limits: up to 60 seconds, visible only to the class's teachers, deleted after 60 days, marked with a short Tajweed rubric of four criteria. | Owner |
 | D-09 | The teacher opens subtopics for the whole class, and can open or lock one subtopic for one student. | Owner |
 | D-10 | Fiqh and salah duas use a neutral core with tradition tags. Demo content covers only the steps all traditions share and says "pray as your teacher shows you" for the rest. | Owner |
-| D-11 | One Vite React app in frontend/, with a /student area and a /teacher area that load lazily, and one PWA manifest. | Owner |
-| D-12 | Notifications use BlueWave's pattern without Novu: an event, then the worker, then the channels. In-app notifications live in MongoDB and are pushed over SignalR; email goes to Mailpit; Web Push is the last ticket and optional. | Owner |
+| D-11 | One Next.js app, with a /student area and a /teacher area, and one PWA manifest. Route Handlers in the same app are the API. | Owner, 28 November 2026 |
+| D-12 | Notifications use the event pattern without Novu: an event, then the worker, then the channels. In-app notifications live in Supabase and are pushed over Server-Sent Events; email goes to Mailpit; Web Push is the last ticket and optional. | Owner, 28 November 2026 |
 | D-13 | The PDF is a team briefing of about eight pages (what we build and why, the core loop, the architecture and the plan), with diagrams and no screen mockups. | Owner |
 | D-14 | The owner ordered no extras now (CLAUDE.md or skill files, screen mockups, demo data files, a starter repo). Tickets may give these jobs to the team during the hackathon. | Owner |
-| D-20 | .NET 10 LTS (Microsoft ended support for .NET 8 on 10 November 2026), FastEndpoints 9.0.0 with FastEndpoints.OpenApi (fallback 8.3.0), MongoDB 8.0 as a single-node replica set with driver 3.14.x, the Google Pub/Sub emulator, and one backend image with the modes webapi, worker, scheduler and seed. Local only with Docker Compose; no cloud. | Research: stack.md |
-| D-21 | MongoDB replaces Postgres JSONB, Elasticsearch and BlueWave's generic CRUD handler. Search uses a MongoDB text index. | Research: stack.md |
+| D-20 | Next.js for the UI and the API. Supabase local for Postgres and Storage. The Google Pub/Sub emulator, with the worker, scheduler and seed as Node scripts in the same repo. Local only; no cloud. | Owner, 28 November 2026. Research: stack.md |
+| D-21 | Supabase Postgres replaces MongoDB. Search uses Postgres full text. Recordings use Supabase Storage. Embedded children that never live alone are jsonb. | Owner, 28 November 2026. Research: stack.md |
 | D-22 | Every query filters by schoolId, as BlueWave filters by BusinessId. Global reference data (the Quran text) has no schoolId. One scope step limits a teacher to their own classes; the head sees every class. | Research: stack.md |
-| D-23 | FusionAuth in Docker with a kickstart file, as in BlueWave. Roles: SchoolAdmin, Teacher, Student. If student PIN login with a schoolId claim does not work by midday on day 1, the team switches to its own JWT issuer (plan B). | Research: stack.md |
+| D-23 | Supabase Auth, started with the local stack. Roles: SchoolAdmin, Teacher, Student, stored in app_metadata with schoolId. Students sign in with school code, username and PIN. There is no second issuer. | Owner, 28 November 2026. Research: stack.md |
 | D-24 | Student login: school code, username and a 4-digit PIN that the teacher sets. No email and no self sign-up. Lockout after five wrong tries; the teacher resets it. A picture password for ages 5 to 7 is a stretch item. | Research: domain.md, stack.md |
 | D-25 | Student data is minimal: no email, photo or date of birth. Store an age band: A 5 to 7, B 8 to 10, C 11 to 13, D 14 to 16. The display name is a first name and an initial, or a nickname the teacher approves. | Research: domain.md |
 | D-26 | Product roles: head (SchoolAdmin), teacher, student. Parents get no login. A printable termly report for parents is a stretch item. | Research: domain.md |
@@ -304,8 +304,8 @@ Source "Owner" means the owner's answer on 27 November 2026. "Research" means a 
 | D-36 | Quran text comes from the Tanzil Uthmani text (CC BY 3.0, no changes allowed), loaded by surah and ayah, with a Tanzil credit in the app footer. Fonts: Amiri Quran for ayat and Noto Naskh Arabic for other Arabic, both self-hosted. Gaps and shuffles happen at render time; the stored text never changes. | Research: domain.md |
 | D-37 | The madrasah sets its terms and the moon-dependent dates (Ramadan, Eid). The app never hard-codes them. | Research: domain.md |
 | D-38 | The demo runs the student app on a real phone on the local network with a trusted local certificate (mkcert), and the teacher app on a laptop. During the build, infrastructure runs in Docker and the apps run on the host with hot reload. | Research: stack.md |
-| D-39 | Frontend libraries: React 19, Vite 8, Tailwind CSS 4, react-router 8, TanStack Query 5, Motion, canvas-confetti, Recharts, vite-plugin-pwa, @microsoft/signalr, and a client generated with openapi-typescript and openapi-fetch. The heatmap is a CSS grid built by hand. Exact versions are in stack.md section 3. | Research: stack.md |
-| D-40 | The stack copies BlueWave's patterns. Whether the team may copy BlueWave code (for example the FusionAuth kickstart) depends on the hackathon's rule on code written before the event (OQ-1). | Research: stack.md |
+| D-39 | Frontend and API libraries: Next.js, React 19, Tailwind CSS 4, TanStack Query 5, Motion, canvas-confetti, Recharts, @serwist/next, and shared TypeScript types in the same app. The heatmap is a CSS grid built by hand. Exact versions are in stack.md section 3. | Owner, 28 November 2026. Research: stack.md |
+| D-40 | Tenancy and the event worker follow the earlier patterns. Auth, the database and the runtime are Next.js and Supabase. Whether the team may do set-up before day 1 depends on OQ-1. | Owner, 28 November 2026. Research: stack.md |
 | D-50 | A student belongs to one class at a time. Boards, the class goal, the class scheme and curriculum visibility all hang off that class; a class with several teachers covers subject teaching. The head moves a student between classes. | Spec (02, B-02) |
 | D-51 | Frontend routes live under /student and /teacher as the screen maps in 02 and 03 give them. Students sign in at /student/login and staff at /login, as 06 sets. The installed PWA starts at /student. | Spec (02, 03) |
 | D-52 | Only the head edits the curriculum tree. Teachers browse it. | Spec (02, B-04) |
@@ -317,7 +317,7 @@ Source "Owner" means the owner's answer on 27 November 2026. "Research" means a 
 | D-58 | A practice set holds three to five approved, auto-marked questions. A Recite subtopic offers its approved recitation question as a recording task, which a teacher marks. A card with neither shows no button. This follows 04 (LM-15). | Spec (03, A-10) |
 | D-59 | Students in bands C and D see a mastery number (0 to 100) on subtopic detail and Progress. Bands A and B see stars and band words only. Not started never shows a number. | Spec (03, C-06) |
 | D-60 | A lockout sends the class's teachers an in-app notification and a Mailpit email asking for a PIN reset. A reset emails a notice without the PIN to the staff member who reset it and to the head (08). The new PIN shows once on screen, with a printable sign-in card. | Spec (02, B-02) |
-| D-61 | The school code (4 to 8 capital letters or digits) and student usernames (3 to 20 lowercase letters or digits) are fixed once in use, because the API builds the FusionAuth login id `{schoolCode}.{username}` from them. | Spec (02, B-02, B-03) |
+| D-61 | The school code (4 to 8 capital letters or digits) and student usernames (3 to 20 lowercase letters or digits) are fixed once in use, because the API builds the Auth email `{schoolCode}.{username}@students.sabaq.local` from them. | Spec (02, B-02, B-03) |
 | D-62 | An exam can be marked "Done on paper". It then holds subtopics with maximum marks in place of questions, and B-19 enters the results. | Spec (02, B-09, B-19) |
 | D-63 | "Quick set" builds a homework of up to five approved questions on one subtopic, easiest first, for the teacher to edit before setting it. | Spec (02, B-10) |
 | D-64 | A student whom a teacher hid or tagged away sees the board without their row, and a card with their own weekly XP, with no message about hiding. | Spec (03, C-10) |
@@ -348,7 +348,7 @@ Source "Owner" means the owner's answer on 27 November 2026. "Research" means a 
 
 | Id | Question | Reason |
 |---|---|---|
-| OQ-1 | What is the hackathon's rule on code written before the event? | It decides whether the team may copy BlueWave code and do any set-up before day 1 (D-40). |
+| OQ-1 | What is the hackathon's rule on code written before the event? | It decides whether the team may do any set-up before day 1 (D-40). |
 | OQ-2 | Which phone runs the demo, iPhone or Android? | An iPhone needs the mkcert root certificate installed as a profile, and iOS installs a PWA only from Safari (A-15). |
 | OQ-3 | Should the student app have a "Tell my teacher" button that sends a fixed alert, with no free text, to the class's teachers and the head? | Research recommends a visible button for safeguarding (domain.md section 7), and D-34 rules out private chat. Nothing is built until the owner answers. |
 | OQ-4 | Should the head be able to play recordings of a class the head does not teach, for safeguarding review? | D-08 limits recordings to the class's teachers, so D-53 blocks the head today. |

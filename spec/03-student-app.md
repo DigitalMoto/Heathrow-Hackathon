@@ -1,6 +1,6 @@
 # Student app
 
-The student app is the `/student` area of the one Vite React app (D-11), a mobile-first PWA for children aged 5 to 16 (D-02) that also works on a tablet and a laptop. This file covers every lane C feature (C-01 to C-19) and what students see of A-09 (Next up), A-10 (practice sets) and A-15 (install). The model's logic lives in [04-learning-model.md](04-learning-model.md), XP, stars, boards and animations in [05-gamification.md](05-gamification.md), collections in [07-data-model.md](07-data-model.md), and every action named here maps to an endpoint in [08-api-and-events.md](08-api-and-events.md). Every person and class in the examples is fictional; the demo school code is shown as `DEMO`.
+The student app is the `/student` area of the one Next.js app (D-11), a mobile-first PWA for children aged 5 to 16 (D-02) that also works on a tablet and a laptop. This file covers every lane C feature (C-01 to C-19) and what students see of A-09 (Next up), A-10 (practice sets) and A-15 (install). The model's logic lives in [04-learning-model.md](04-learning-model.md), XP, stars, boards and animations in [05-gamification.md](05-gamification.md), tables in [07-data-model.md](07-data-model.md), and every action named here maps to an endpoint in [08-api-and-events.md](08-api-and-events.md). Every person and class in the examples is fictional; the demo school code is shown as `DEMO`.
 
 ## Screen map
 
@@ -49,7 +49,7 @@ Shared states, used by every screen unless a section says otherwise:
 ## PWA rules
 
 - Manifest (one for the app, D-11): name "Sabaq", short name "Sabaq", `start_url` "/student" (D-51), `scope` "/student/", `display` "standalone", icons at 192 and 512 px plus a maskable icon, and an `apple-touch-icon` link for iOS ([06-architecture.md](06-architecture.md)). Icons are geometric shapes, with no people or animals (D-33).
-- Service worker (vite-plugin-pwa with `generateSW` and `autoUpdate`, as 06 sets): it precaches the app shell only, meaning the HTML, the JavaScript and CSS of the shell and the student area, the self-hosted fonts and the icons. Teacher chunks load from the network. API calls are network only: no API response and no student data is cached or written to the device for offline use.
+- Service worker (`@serwist/next` on the production build, as 06 sets): it precaches the app shell only, meaning the HTML, the JavaScript and CSS of the shell and the student area, the self-hosted fonts and the icons. Teacher screens load from the network. API calls are network only: no API response and no student data is cached or written to the device for offline use.
 - The device stores the access token, the school code, the sound setting and the install card's dismissal, and nothing else. In young learner mode it also stores the username.
 - Offline: when the device has no connection, a full-screen message says "You are offline. Sabaq needs the internet to show your work." with "Try again". In the player, an answer that fails to save stays on screen with "Not saved yet. Check your internet." and is retried every 5 s; it is never written to device storage.
 - Update: a new version installs by itself. Every answer is already saved on the server, so a reload in the player resumes at the same question.
@@ -103,7 +103,7 @@ Stories:
 - Given five wrong PINs, when Amina tries again with the right PIN, then the lockout message shows, the API refuses the sign-in, and the class's teachers get a notification and an email (D-60).
 - Given a staff member signed in, when the browser opens `/student`, then the app goes to `/teacher`.
 
-Rules: no self sign-up and no email (D-24). The API builds the login id from the school code and username and checks the lockout counter (A-02). A session lasts 12 hours.
+Rules: no self sign-up and no email (D-24). The API builds the Auth email from the school code and username and checks the lockout counter (A-02). A session lasts 12 hours.
 
 Logic and data: the student sign-in flow in [06-architecture.md](06-architecture.md) and [08-api-and-events.md](08-api-and-events.md).
 

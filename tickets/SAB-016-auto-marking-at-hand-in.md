@@ -12,7 +12,7 @@ Mark objective questions when a student hands in, and raise SubmissionMarked whe
 
 ## Build
 
-- Backend: the collections, endpoints and events for A-07, by their names in [07-data-model.md](../spec/07-data-model.md) and [08-api-and-events.md](../spec/08-api-and-events.md).
+- Server: the tables, Route Handlers and events for A-07, by their names in [07-data-model.md](../spec/07-data-model.md) and [08-api-and-events.md](../spec/08-api-and-events.md).
 - Frontend: only what the linked spec section names.
 - Tests: unit tests for the logic, and a scope test that a request from another school sees nothing.
 
@@ -21,12 +21,12 @@ Mark objective questions when a student hands in, and raise SubmissionMarked whe
 - [ ] Mark objective questions when a student hands in, and raise SubmissionMarked when nothing is left for the teacher to mark
 - [ ] It behaves as the linked spec section says, including its empty, loading and error states.
 - [ ] Every query filters by schoolId, and a teacher reaches only their own classes.
-- [ ] If a DTO changed, the client is generated again and the app builds.
+- [ ] If a DTO changed, lib/api/types.ts is updated in the same change and the app builds.
 - [ ] New UI words follow the glossary in [01-product.md](../spec/01-product.md) and pass the house checker.
 
 ## Files
 
-- backend/ (the feature folder for this area, its events and its tests)
+- lib/, app/api/v1/ and tests/ (the Route Handlers, events and tests for this area)
 
 ## Notes for your AI agent
 

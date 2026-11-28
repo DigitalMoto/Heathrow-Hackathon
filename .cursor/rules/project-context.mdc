@@ -1,0 +1,83 @@
+---
+description: Sabaq project purpose, tech stack, and architecture overview
+alwaysApply: true
+---
+
+# Sabaq — project context
+
+## Purpose
+
+Sabaq is a learning platform for UK evening and weekend madrasahs. Teachers set and mark work. A calculation model (no AI) turns results into mastery, Next up, stars, and class boards.
+
+Three roles, one school each: `SchoolAdmin` (head), `Teacher`, `Student` (age 5–16). Staff sign in with email and password. Students sign in with school code, username, and a 4-digit PIN. Parents have no login.
+
+The app gives the madrasah:
+
+- Teachers: set work, mark, heatmap, curriculum for their classes
+- Students: phone PWA, Next up, own curriculum, class boards
+- Head: school setup, staff, terms, curriculum tree, every class
+
+## Technologies
+
+Installed now:
+
+| Area | Stack |
+|---|---|
+| Framework | Next.js 16.4.6 (App Router) |
+| UI | React 19.3.1, Tailwind CSS v4, shadcn/ui (base-lyra, Base UI) |
+| Icons | Lucide |
+| Theming | next-themes (`d` toggles dark mode) |
+| Database client | `@supabase/supabase-js` 2.119.2, `server-only` |
+| Tooling | TypeScript, ESLint, Prettier |
+
+Not installed. Do not assume them: `@supabase/ssr`, `proxy.ts`, React Hook Form, Zod, TanStack Query, Biome, cookie sessions.
+
+Supabase keys stay server-side. Never `NEXT_PUBLIC_`.
+
+- `SUPABASE_URL`
+- `SUPABASE_PUBLISHABLE_KEY` — sign-in (`lib/supabase/server.ts`)
+- `SUPABASE_SECRET_KEY` — admin and tables (`lib/supabase/admin.ts`)
+
+## Top-level overview
+
+In the repo now:
+
+```
+app/page.tsx, layout.tsx, globals.css   starter page only
+components/ui/button.tsx                 shadcn button
+components/theme-provider.tsx
+lib/supabase/env.ts, server.ts, admin.ts
+lib/utils.ts
+spec/          product, screens, learning model, gamification, architecture, data, API, plan
+tickets/       SAB-*.md and BOARD.md
+research/      domain, learning design, stack
+product-overview/
+```
+
+Specified in `spec/06-architecture.md`, not built yet: `app/student`, `app/teacher`, `app/api/v1`, `lib/{db,events,learning,gamification,auth}`, `scripts/{worker,scheduler,seed}.ts`. Browser talks only to Next.js. Live updates are SSE (`GET /api/v1/live`), not Supabase Realtime.
+
+### Data flow
+
+Intended (see `spec/06-architecture.md` and `spec/08-api-and-events.md`). Not wired yet.
+
+1. Teacher sets tagged work. Student hands it in. Route Handlers validate, auto-mark objective questions, and publish an event.
+2. The worker writes evidence, mastery, XP, achievements, and board totals, then `POST /internal/live`.
+3. Next.js fans that out on SSE. Next up is recomputed on the next student read.
+
+### Request protection
+
+No auth proxy and no session cookies yet. Both Supabase clients disable persist and auto-refresh. The secret client must never be imported into a Client Component (`server-only`).
+
+## Documentation policy
+
+- `spec/` is the source of truth. Read the linked spec before changing a feature.
+- After a meaningful product or architecture change, update the relevant file under `spec/`.
+- `tickets/` is the work list. `research/` is background, not the build contract.
+- There is no `docs/` folder.
+
+## Rules
+
+- Do not use the browser or take screenshots unless the user asks first.
+- Do not create unit tests.
+- Do not leave comments in code. `spec/` is how to understand the codebase.
+- Replies stay short. After a change, name the areas or features affected.

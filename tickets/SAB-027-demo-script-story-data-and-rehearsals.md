@@ -21,12 +21,12 @@ The 5-minute demo script in spec/09-plan.md, the story in the seed data, a reset
 - [ ] The 5-minute demo script in spec/09-plan.md, the story in the seed data, a reset command, and two rehearsals before the code freeze
 - [ ] It behaves as the linked spec section says, including its empty, loading and error states.
 - [ ] Every query filters by schoolId, and a teacher reaches only their own classes.
-- [ ] If a DTO changed, the client is generated again and the app builds.
+- [ ] If a DTO changed, lib/api/types.ts is updated in the same change and the app builds.
 - [ ] New UI words follow the glossary in [01-product.md](../spec/01-product.md) and pass the house checker.
 
 ## Files
 
-- the seed data in backend/ (seed mode)
+- scripts/seed.ts and seed/ (seed mode)
 - spec/09-plan.md (the demo script)
 
 ## Notes for your AI agent

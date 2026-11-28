@@ -21,13 +21,13 @@ Three people, three lanes and 67 tickets in one priority order. The board is [ti
 
 ### Day 0, before the event
 
-Everyone reads [01-product.md](01-product.md) and the spec files of their lane, and installs Docker, the .NET 10 SDK, Node 22.22 or later and mkcert. Nobody writes code before day 1 if the hackathon rules forbid it (OQ-1).
+Everyone reads [01-product.md](01-product.md) and the spec files of their lane, and installs Docker, the Supabase CLI, Node 22.22 or later and mkcert. Nobody writes code before day 1 if the hackathon rules forbid it (OQ-1).
 
 ### Day 1 morning
 
 Person A lands the skeleton by about midday: the local stack (SAB-001), CLAUDE.md (SAB-002), auth (SAB-003), the contract with stub endpoints (SAB-004) and tenant scope (SAB-005). Persons B and C build their shells against the stub contract (SAB-006, SAB-007).
 
-Checkpoint at midday: staff and students can log in, and the generated client builds. If student PIN login does not work, the team switches to plan B (our own JWT issuer) at once.
+Checkpoint at midday: staff and students can log in, and the shared types compile. If student PIN login does not work, lane A stays on it until it does.
 
 ### Day 1 afternoon and evening
 
@@ -47,14 +47,14 @@ P2, then P3, in priority order. Put the demo story into the seed data, rehearse 
 
 ## Critical path
 
-SAB-001 (Repo and local stack), SAB-003 (Auth and roles), SAB-004 (API contract and generated client), SAB-012 (Question bank: core types), SAB-013 (Assessment builder), SAB-014 (Set work), SAB-015 (Do work: player and result screen), SAB-016 (Auto-marking at hand-in), SAB-017 (Evidence and mastery), SAB-018 (Next up), SAB-019 (XP, levels and stars engine), SAB-020 (Race to Good weekly board). If one of these slips, the other two people help before they start new work.
+SAB-001 (Repo and local stack), SAB-003 (Auth and roles), SAB-004 (API contract and shared types), SAB-012 (Question bank: core types), SAB-013 (Assessment builder), SAB-014 (Set work), SAB-015 (Do work: player and result screen), SAB-016 (Auto-marking at hand-in), SAB-017 (Evidence and mastery), SAB-018 (Next up), SAB-019 (XP, levels and stars engine), SAB-020 (Race to Good weekly board). If one of these slips, the other two people help before they start new work.
 
 ## Working agreements
 
 - Work on main with short branches that merge several times a day.
-- Each lane owns its folders: the backend feature folders of its areas, frontend/src/teacher for lane B and frontend/src/student for lane C.
-- Shared files (the contract, the generated client, the compose files, CLAUDE.md) change only through Person A, or after a message to the team.
-- After any DTO change, generate the client again and commit it in the same change.
+- Each lane owns its folders: `lib/` and `scripts/` for lane A, `app/teacher` for lane B and `app/student` for lane C, plus the route handlers for that lane.
+- Shared files (the shared types, the compose files, CLAUDE.md) change only through Person A, or after a message to the team.
+- After any DTO change, update `lib/api/types.ts` in the same change.
 - Every ticket names the files it touches. Two people never edit one file at the same time without a word first.
 
 ## Working with an AI agent on a ticket
@@ -91,7 +91,7 @@ The demo uses The Hijrah (an Understand subject) for the homework, because Qaida
 
 ## Cut lines
 
-- Student login fails at the midday checkpoint on day 1: switch to plan B at once.
+- Student login fails at the midday checkpoint on day 1: lane A stays on auth until a student can sign in. Lanes B and C keep building on the stub routes.
 - The loop does not work by the end of day 1: the morning of day 2 goes to the loop only, and the classes heatmap, the term boards and the class screen move to day 3.
 - P1 work is still open at the end of day 2: drop all of P3, and the P2 tickets for paper exam results, plan my week and cold start.
 - After the code freeze on day 3: bug fixes and the demo only.

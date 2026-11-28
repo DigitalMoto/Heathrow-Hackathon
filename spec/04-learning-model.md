@@ -1,6 +1,6 @@
 # Learning model
 
-This file defines how Sabaq turns returned work and teacher listening results into each student's curriculum: mastery, status bands, the Struggling flag, review dates, Next up cards and focus points. It covers A-08 to A-12, A-16, A-17 and the worker side of A-05. It follows Part 1 of [learning-design.md](../research/learning-design.md) (D-27) and applies D-09, D-28 and D-29. A research number that changes here comes with a reason in one sentence. Rules that the research and the brief left open carry tags such as LM-01, listed in [Decisions made here](#decisions-made-here). XP, stars and boards are in [05-gamification.md](05-gamification.md), the collections in [07-data-model.md](07-data-model.md) and the events in [08-api-and-events.md](08-api-and-events.md).
+This file defines how Sabaq turns returned work and teacher listening results into each student's curriculum: mastery, status bands, the Struggling flag, review dates, Next up cards and focus points. It covers A-08 to A-12, A-16, A-17 and the worker side of A-05. It follows Part 1 of [learning-design.md](../research/learning-design.md) (D-27) and applies D-09, D-28 and D-29. A research number that changes here comes with a reason in one sentence. Rules that the research and the brief left open carry tags such as LM-01, listed in [Decisions made here](#decisions-made-here). XP, stars and boards are in [05-gamification.md](05-gamification.md), the tables in [07-data-model.md](07-data-model.md) and the events in [08-api-and-events.md](08-api-and-events.md).
 
 ## Purpose and principles
 
@@ -56,7 +56,7 @@ The four rubric criteria are `accuracy`, `articulation`, `rulesApplied` and `flu
 
 ## The evidence event
 
-One event per source, per subtopic, per mark version. A marked item with k tags counts 1/k for each tag. Fields in the `evidence` collection (the research names, plus `schoolId`, `mistakePoints`, `weakestCriterion` and `label`, a short text for the trace):
+One event per source, per subtopic, per mark version. A marked item with k tags counts 1/k for each tag. Fields in the `evidence` table (the research names, plus `schoolId`, `mistakePoints`, `weakestCriterion` and `label`, a short text for the trace):
 
 ```
 id, schoolId, studentId, classId, subtopicId, sourceType, sourceId, markVersion,
@@ -236,7 +236,7 @@ Three progress updaters turn a cause into progress. `ProgressUpdater` consumes `
 
 The nightly tick runs in scheduler mode at 03:00 school time, and `make tick` runs one pass (A-11):
 
-1. `DecayProgress`: recompute `confidence` and `status` for every progress document with evidence. This is what turns Mastered into Secure. A changed band publishes `ProgressChanged` with cause `nightlyTick`, which earns no XP.
+1. `DecayProgress`: recompute `confidence` and `status` for every progress row with evidence. This is what turns Mastered into Secure. A changed band publishes `ProgressChanged` with cause `nightlyTick`, which earns no XP.
 2. `AgeFocusPoints`: expire points after 42 days without evidence, end dismissals that have run out, create `blocking` points and re-check class points.
 3. `DeleteExpiredRecordings`: delete recordings past 60 days (A-18).
 4. `RepublishMissedMarks`: publish `SubmissionMarked` or `RecitationMarked` again for any source whose `evidenceVersion` is below its `markVersion`.
@@ -359,7 +359,7 @@ They live in `backend/Tests/LearningEngineTests` (xunit 2.x). The calculator nee
 15. `RollUp`: importance 3 at M 80 plus importance 1 unstarted gives 60; closed, exempt and content-free subtopics are left out.
 16. `NextUp`: the worked example's lists; one card per subtopic; a Due card covers its subtopics; one New card; the gate at mastery 59 and 60; a locked subtopic has no card; five cards at most; welcome-back caps Review at two; due urgency 0.99 when overdue and 0.05 beyond 168 hours.
 17. `FocusRules`: create, resolve and expire; one open point per student and subtopic; a removed point stays quiet for 14 days unless two new results are under 50; the class trigger (5 of 15 no, 6 of 15 yes, 2 of 4 no, 3 of 7 yes).
-18. `Evidence_AppendIfAbsent_IsIdempotent` and `ProgressUpdater_Redelivery_ChangesNothing`, against MongoDB.
+18. `Evidence_AppendIfAbsent_IsIdempotent` and `ProgressUpdater_Redelivery_ChangesNothing`, against Supabase.
 19. `Rebuild_FromEvidence_EqualsIncremental`: replaying all seed evidence from scratch gives the same progress as the worker path, apart from `bestStatus`, which the worker never lowers.
 
 ## Decisions made here

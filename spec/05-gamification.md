@@ -99,7 +99,7 @@ There are 34 achievements, made of 10 ladders with bronze, silver and gold tiers
 | `fresh-as-new` | Fresh as New | none | Mastery | `reviewPasses`: the first review pass | 1 | none | none |
 | `welcome-back` | Welcome Back | none | Consistency | `welcomeBackHandIns`: hand-ins in the 7 days after `returnedAt` | 3 | none | none |
 
-Counters are recomputed from the source collections (`xpEntries`, `recitationMarks`, `subtopicProgress`, `studentStats`), never kept as running totals, so a capped XP entry or a redelivered `XpAwarded` cannot change a count. The worker has one function per `counter` name, and an unknown name fails the load. An award is `{ schoolId, studentId, achievementId, tier, awardedAt, counterValue }` with a unique key on `{schoolId, studentId, achievementId, tier}`. A counter that jumps past several thresholds earns every tier at once, and only the highest plays the burst. A bounce back counts each low-then-high pair once, and a hifz portion counts once however often it is marked. The gallery shows the next tier and its target for each ladder.
+Counters are recomputed from the source tables (`xpEntries`, `recitationMarks`, `subtopicProgress`, `studentStats`), never kept as running totals, so a capped XP entry or a redelivered `XpAwarded` cannot change a count. The worker has one function per `counter` name, and an unknown name fails the load. An award is `{ schoolId, studentId, achievementId, tier, awardedAt, counterValue }` with a unique key on `{schoolId, studentId, achievementId, tier}`. A counter that jumps past several thresholds earns every tier at once, and only the highest plays the burst. A bounce back counts each low-then-high pair once, and a hifz portion counts once however often it is marked. The gallery shows the next tier and its target for each ladder.
 
 `achievements.json` holds the definitions, one object per achievement:
 
@@ -261,7 +261,7 @@ Confetti uses star and circle shapes in the app palette, and nothing else.
 
 Sound is off by default and is a per-device switch in Settings (C-18, D-66). There are three clips, each under 120 ms and non-musical: a soft click for a star, a double click for a level-up and a tick when a count-up ends. They are synthesised with Web Audio, with no files: a 10 ms white-noise burst through a 2 kHz band-pass filter, gain 0.3 falling to 0.001 (GF-15). Sound plays only after a tap and never on the class screen.
 
-The class screen (C-15) is a full-screen view for a projector, through the Fullscreen API, with text of at least 28 px. It rotates every 12 s, with a 400 ms crossfade, through the podium, the mosaic, Most improved and the class chain. It polls every 15 s and updates at once on `BoardChanged` when SignalR is up. The `H` key hides names and leaves avatar tiles, `Space` pauses the rotation, `F` toggles full screen and `Esc` leaves. The rotation follows the class's board mode: `goalOnly` shows the mosaic and the chain, `kind` adds the podium, and `full` adds Most improved. It never shows more rows than the kind view, and it shows no mastery, stars or individual streaks (GF-10).
+The class screen (C-15) is a full-screen view for a projector, through the Fullscreen API, with text of at least 28 px. It rotates every 12 s, with a 400 ms crossfade, through the podium, the mosaic, Most improved and the class chain. It polls every 15 s and updates at once on `BoardChanged` when the live stream is up. The `H` key hides names and leaves avatar tiles, `Space` pauses the rotation, `F` toggles full screen and `Esc` leaves. The rotation follows the class's board mode: `goalOnly` shows the mosaic and the chain, `kind` adds the podium, and `full` adds Most improved. It never shows more rows than the kind view, and it shows no mastery, stars or individual streaks (GF-10).
 
 ## Configuration
 
@@ -295,7 +295,7 @@ The class screen (C-15) is a full-screen view for a projector, through the Fulls
 | GF-11 | An active day is a hand-in or a marked present; an excused absence freezes the week |
 | GF-12 | Gamification may raise four notification types only, enforced by a test |
 | GF-13 | Full motion overrides the device setting, and Calm shows numbers at once |
-| GF-14 | Achievements give no XP, and their counters read source collections |
+| GF-14 | Achievements give no XP, and their counters read source tables |
 | GF-15 | Celebrations queue off Quran text screens, and sound is synthesised with Web Audio |
 | GF-16 | Mosaic timings, class screen keys and rotation rules |
 | GF-17 | Only rule-resolved focus points pay XP; Today's three needs three distinct `cardKey` hand-ins |
