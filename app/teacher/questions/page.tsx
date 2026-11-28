@@ -1,0 +1,88 @@
+"use client"
+
+import Link from "next/link"
+import { useState } from "react"
+
+import { EmptyState } from "@/components/teacher/states"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Switch } from "@/components/ui/switch"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { formatDay } from "@/lib/teacher/format"
+import { staffName, subtopicPath } from "@/lib/teacher/read"
+import { useTeacher } from "@/lib/teacher/store"
+
+export default function QuestionsPage() {
+  const teacher = useTeacher()
+  const [query, setQuery] = useState("")
+  const [needsReview, setNeedsReview] = useState(false)
+  const school = teacher.data.schools.find((item) => item.id === teacher.staff?.schoolId)
+  const rows = teacher.data.questions.filter((item) => {
+    if (item.schoolId !== teacher.staff?.schoolId || item.archived) return false
+    if (needsReview && item.review.status === "Approved") return false
+    if (query && !item.text.toLowerCase().includes(query.toLowerCase())) return false
+    if (school && school.tradition !== "Any" && item.tradition && item.tradition !== school.tradition && !teacher.data.showOtherTraditions) return false
+    return true
+  })
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-xl font-medium">Question bank</h1>
+        <Button className="h-11" render={<Link href="/teacher/questions/new" />} nativeButton={false}>New question</Button>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Input className="h-11 max-w-xs" placeholder="Search" value={query} onChange={(event) => setQuery(event.target.value)} />
+        <label className="flex items-center gap-2 text-sm">
+          <Switch checked={needsReview} onCheckedChange={setNeedsReview} />
+          Needs review
+        </label>
+        <label className="flex items-center gap-2 text-sm">
+          <Switch checked={teacher.data.showOtherTraditions} onCheckedChange={teacher.setShowOtherTraditions} />
+          Show other traditions
+        </label>
+        {query || needsReview ? <Button variant="ghost" className="h-11" onClick={() => { setQuery(""); setNeedsReview(false) }}>Clear filters</Button> : null}
+      </div>
+      {teacher.data.questions.filter((item) => item.schoolId === teacher.staff?.schoolId).length === 0 ? <EmptyState title="No questions yet." action={<Button className="h-11" render={<Link href="/teacher/questions/new" />} nativeButton={false}>New question</Button>} /> : null}
+      {rows.length === 0 && query ? <EmptyState title="No questions match these filters." action={<Button className="h-11" onClick={() => setQuery("")}>Clear filters</Button>} /> : null}
+      {rows.length > 0 ? (
+        <div className="overflow-auto border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Question</TableHead>
+                <TableHead>Type</TableHead>
+                <TableHead>Tags</TableHead>
+                <TableHead>Difficulty</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Updated</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {rows.map((item) => (
+                <TableRow key={item.id}>
+                  <TableCell><Link className="underline" href={`/teacher/questions/${item.id}`}>{item.text}</Link></TableCell>
+                  <TableCell>{item.type}</TableCell>
+                  <TableCell>{item.subtopicIds.map((id) => subtopicPath(teacher.data, id).subtopic?.name).join(", ")}</TableCell>
+                  <TableCell>{item.difficulty}</TableCell>
+                  <TableCell>
+                    <Badge>
+                      {item.review.status === "Approved"
+                        ? `Approved by ${staffName(teacher.data, item.review.approvedBy ?? "")}${item.review.approvedAt ? `, ${formatDay(item.review.approvedAt)}` : ""}`
+                        : item.review.status === "Reviewed"
+                          ? `Reviewed by ${staffName(teacher.data, item.review.reviewedBy ?? "")}`
+                          : "Draft"}
+                    </Badge>
+                    {item.review.demo ? <span className="ml-2 text-xs text-muted-foreground">Demo content, not yet reviewed by a scholar</span> : null}
+                  </TableCell>
+                  <TableCell>{formatDay(item.updatedAt)}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      ) : null}
+    </div>
+  )
+}

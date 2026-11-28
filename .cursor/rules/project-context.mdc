@@ -43,16 +43,14 @@ Supabase keys stay server-side. Never `NEXT_PUBLIC_`.
 In the repo now:
 
 ```
-app/page.tsx, layout.tsx, globals.css   starter page only
-components/ui/button.tsx                 shadcn button
-components/theme-provider.tsx
+app/login, app/signup, app/accept-invite, app/teacher   staff UI
+lib/teacher/store.tsx                                   in-memory dummy school, not Supabase yet
+components/ui/                                          shadcn (base-lyra)
 lib/supabase/env.ts, server.ts, admin.ts
-lib/utils.ts
-spec/          product, screens, learning model, gamification, architecture, data, API, plan
-tickets/       SAB-*.md and BOARD.md
-research/      domain, learning design, stack
-product-overview/
+spec/ tickets/ research/ product-overview/
 ```
+
+The teacher app reads and writes `TeacherProvider` state only. Supabase clients exist but no screen calls them yet.
 
 Specified in `spec/06-architecture.md`, not built yet: `app/student`, `app/teacher`, `app/api/v1`, `lib/{db,events,learning,gamification,auth}`, `scripts/{worker,scheduler,seed}.ts`. Browser talks only to Next.js. Live updates are SSE (`GET /api/v1/live`), not Supabase Realtime.
 
@@ -77,7 +75,6 @@ No auth proxy and no session cookies yet. Both Supabase clients disable persist 
 
 ## Rules
 
-- Do not use the browser or take screenshots unless the user asks first.
 - Do not create unit tests.
 - Do not leave comments in code. `spec/` is how to understand the codebase.
 - Replies stay short. After a change, name the areas or features affected.
