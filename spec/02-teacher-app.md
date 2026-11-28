@@ -37,7 +37,7 @@ The teacher app is the `/teacher` area of the one Next.js app (D-11). Heads and 
 /signup                               Create a school (B-21)
 ```
 
-Sidebar items, top to bottom: Dashboard, Classes, Heatmap, Marking (badge: submissions waiting), Recitation, Set work, Assessments, Question bank, Lessons, Curriculum, and School (head only).
+Sidebar items, top to bottom: Dashboard, Classes (Classes, Heatmap), Marking (To mark, Recitation, with a badge for submissions waiting), Work (Set work, Assessments), Content (Question bank, Lessons, Curriculum), and School (head only). A group opens when one of its pages is open. On the icon rail each group is one icon that opens the first page in that group.
 
 ## Layout rules
 

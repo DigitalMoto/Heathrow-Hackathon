@@ -80,6 +80,14 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
+    --shadow-border:
+        0px 0px 0px 1px oklch(0 0 0 / 0.06),
+        0px 1px 2px -1px oklch(0 0 0 / 0.06),
+        0px 2px 4px 0px oklch(0 0 0 / 0.04);
+    --shadow-border-hover:
+        0px 0px 0px 1px oklch(0 0 0 / 0.08),
+        0px 1px 2px -1px oklch(0 0 0 / 0.08),
+        0px 2px 4px 0px oklch(0 0 0 / 0.06);
 }
 
 .dark {
@@ -114,6 +122,8 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);
+    --shadow-border: 0 0 0 1px oklch(1 0 0 / 0.08);
+    --shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.13);
 }
 
 @layer base {
@@ -129,4 +139,31 @@
   html {
     @apply font-sans;
     }
+  .font-arabic {
+    font-family: var(--font-arabic), serif;
+  }
+  .font-quran {
+    font-family: var(--font-quran), serif;
+    font-size: 24px;
+    line-height: 2;
+  }
+  .lucide {
+    stroke-width: 1.5px;
+  }
+  .lucide * {
+    vector-effect: non-scaling-stroke;
+  }
+  .font-medium .lucide,
+  [data-active] .lucide {
+    stroke-width: 2px;
+  }
+}
+
+@utility elevation {
+  box-shadow: var(--shadow-border);
+}
+
+[data-sonner-toast] {
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
 }
