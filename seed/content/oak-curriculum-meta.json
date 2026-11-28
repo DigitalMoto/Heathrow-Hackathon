@@ -1,0 +1,3098 @@
+{
+  "schoolId": "school-demo",
+  "source": "Oak National Academy",
+  "license": "OGL-3.0",
+  "subtopics": {
+    "sub-oak-11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world-1-baghdad-in-the-11th-century": {
+      "oakUnitSlug": "11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world",
+      "oakLessonSlug": "1-baghdad-in-the-11th-century",
+      "zipLessonFolder": "1-baghdad-in-the-11th-century",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world-2-cordoba-in-the-11th-century": {
+      "oakUnitSlug": "11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world",
+      "oakLessonSlug": "2-cordoba-in-the-11th-century",
+      "zipLessonFolder": "2-cordoba-in-the-11th-century",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world-3-sicily-and-other-islamic-worlds-in-the-11th-century": {
+      "oakUnitSlug": "11th-century-islamic-worlds-how-similar-were-the-regions-of-the-islamic-world",
+      "oakLessonSlug": "3-sicily-and-other-islamic-worlds-in-the-11th-century",
+      "zipLessonFolder": "3-sicily-and-other-islamic-worlds-in-the-11th-century",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-1-meaning-and-examples-of-covenants": {
+      "oakUnitSlug": "abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims",
+      "oakLessonSlug": "1-meaning-and-examples-of-covenants",
+      "zipLessonFolder": "1-meaning-and-examples-of-covenants",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-2-the-world-of-abram": {
+      "oakUnitSlug": "abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims",
+      "oakLessonSlug": "2-the-world-of-abram",
+      "zipLessonFolder": "2-the-world-of-abram",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-3-becoming-abraham": {
+      "oakUnitSlug": "abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims",
+      "oakLessonSlug": "3-becoming-abraham",
+      "zipLessonFolder": "3-becoming-abraham",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-4-father-of-many-nations": {
+      "oakUnitSlug": "abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims",
+      "oakLessonSlug": "4-father-of-many-nations",
+      "zipLessonFolder": "4-father-of-many-nations",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-5-the-promised-lands": {
+      "oakUnitSlug": "abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims",
+      "oakLessonSlug": "5-the-promised-lands",
+      "zipLessonFolder": "5-the-promised-lands",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims-6-the-new-covenant": {
+      "oakUnitSlug": "abraham-what-is-the-significance-of-covenants-for-jews-christians-and-muslims",
+      "oakLessonSlug": "6-the-new-covenant",
+      "zipLessonFolder": "6-the-new-covenant",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-caring-how-do-stories-inspire-actions-1-thought-experiment-the-idea-of-care": {
+      "oakUnitSlug": "caring-how-do-stories-inspire-actions",
+      "oakLessonSlug": "1-thought-experiment-the-idea-of-care",
+      "zipLessonFolder": "1-thought-experiment-the-idea-of-care",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-caring-how-do-stories-inspire-actions-2-the-story-of-the-good-samaritan": {
+      "oakUnitSlug": "caring-how-do-stories-inspire-actions",
+      "oakLessonSlug": "2-the-story-of-the-good-samaritan",
+      "zipLessonFolder": "2-the-story-of-the-good-samaritan",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-caring-how-do-stories-inspire-actions-3-the-good-samaritan-christian-caring-today": {
+      "oakUnitSlug": "caring-how-do-stories-inspire-actions",
+      "oakLessonSlug": "3-the-good-samaritan-christian-caring-today",
+      "zipLessonFolder": "3-the-good-samaritan-christian-caring-today",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-caring-how-do-stories-inspire-actions-4-the-story-of-muhammad-and-the-hungry-stranger": {
+      "oakUnitSlug": "caring-how-do-stories-inspire-actions",
+      "oakLessonSlug": "4-the-story-of-muhammad-and-the-hungry-stranger",
+      "zipLessonFolder": "4-the-story-of-muhammad-and-the-hungry-stranger",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-caring-how-do-stories-inspire-actions-5-the-hungry-stranger-muslim-caring-today": {
+      "oakUnitSlug": "caring-how-do-stories-inspire-actions",
+      "oakLessonSlug": "5-the-hungry-stranger-muslim-caring-today",
+      "zipLessonFolder": "5-the-hungry-stranger-muslim-caring-today",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-caring-how-do-stories-inspire-actions-6-how-faith-can-inspire-others-to-care": {
+      "oakUnitSlug": "caring-how-do-stories-inspire-actions",
+      "oakLessonSlug": "6-how-faith-can-inspire-others-to-care",
+      "zipLessonFolder": "6-how-faith-can-inspire-others-to-care",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-changing-world-how-should-the-earths-resources-be-used-1-stewardship-versus-dominion": {
+      "oakUnitSlug": "changing-world-how-should-the-earths-resources-be-used",
+      "oakLessonSlug": "1-stewardship-versus-dominion",
+      "zipLessonFolder": "1-stewardship-versus-dominion",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-changing-world-how-should-the-earths-resources-be-used-2-khalifah-muslim-perspectives-on-the-earth": {
+      "oakUnitSlug": "changing-world-how-should-the-earths-resources-be-used",
+      "oakLessonSlug": "2-khalifah-muslim-perspectives-on-the-earth",
+      "zipLessonFolder": "2-khalifah-muslim-perspectives-on-the-earth",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-changing-world-how-should-the-earths-resources-be-used-3-tikkun-olam-and-the-role-of-personal-responsibility": {
+      "oakUnitSlug": "changing-world-how-should-the-earths-resources-be-used",
+      "oakLessonSlug": "3-tikkun-olam-and-the-role-of-personal-responsibility",
+      "zipLessonFolder": "3-tikkun-olam-and-the-role-of-personal-responsibility",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-changing-world-how-should-the-earths-resources-be-used-4-pope-francis-and-the-laudato-si-encyclical": {
+      "oakUnitSlug": "changing-world-how-should-the-earths-resources-be-used",
+      "oakLessonSlug": "4-pope-francis-and-the-laudato-si-encyclical",
+      "zipLessonFolder": "4-pope-francis-and-the-laudato-si-encyclical",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-changing-world-how-should-the-earths-resources-be-used-5-peter-singer-and-animal-rights": {
+      "oakUnitSlug": "changing-world-how-should-the-earths-resources-be-used",
+      "oakLessonSlug": "5-peter-singer-and-animal-rights",
+      "zipLessonFolder": "5-peter-singer-and-animal-rights",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-changing-world-how-should-the-earths-resources-be-used-6-mary-midgley-and-why-animals-matter": {
+      "oakUnitSlug": "changing-world-how-should-the-earths-resources-be-used",
+      "oakLessonSlug": "6-mary-midgley-and-why-animals-matter",
+      "zipLessonFolder": "6-mary-midgley-and-why-animals-matter",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-crime-and-punishment-1-muslim-attitudes-towards-justice": {
+      "oakUnitSlug": "crime-and-punishment",
+      "oakLessonSlug": "1-muslim-attitudes-towards-justice",
+      "zipLessonFolder": "1-muslim-attitudes-towards-justice",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-crime-and-punishment-2-muslim-attitudes-towards-crime": {
+      "oakUnitSlug": "crime-and-punishment",
+      "oakLessonSlug": "2-muslim-attitudes-towards-crime",
+      "zipLessonFolder": "2-muslim-attitudes-towards-crime",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-crime-and-punishment-3-the-muslim-chaplains-association-and-mosaic": {
+      "oakUnitSlug": "crime-and-punishment",
+      "oakLessonSlug": "3-the-muslim-chaplains-association-and-mosaic",
+      "zipLessonFolder": "3-the-muslim-chaplains-association-and-mosaic",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-crime-and-punishment-4-muslim-teachings-about-good-evil-and-suffering": {
+      "oakUnitSlug": "crime-and-punishment",
+      "oakLessonSlug": "4-muslim-teachings-about-good-evil-and-suffering",
+      "zipLessonFolder": "4-muslim-teachings-about-good-evil-and-suffering",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-crime-and-punishment-5-islam-and-the-aims-of-punishment": {
+      "oakUnitSlug": "crime-and-punishment",
+      "oakLessonSlug": "5-islam-and-the-aims-of-punishment",
+      "zipLessonFolder": "5-islam-and-the-aims-of-punishment",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-crime-and-punishment-6-muslim-attitudes-towards-punishment": {
+      "oakUnitSlug": "crime-and-punishment",
+      "oakLessonSlug": "6-muslim-attitudes-towards-punishment",
+      "zipLessonFolder": "6-muslim-attitudes-towards-punishment",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-crime-and-punishment-7-muslim-teachings-about-forgiveness": {
+      "oakUnitSlug": "crime-and-punishment",
+      "oakLessonSlug": "7-muslim-teachings-about-forgiveness",
+      "zipLessonFolder": "7-muslim-teachings-about-forgiveness",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-crime-and-punishment-8-islam-and-the-treatment-of-criminals": {
+      "oakUnitSlug": "crime-and-punishment",
+      "oakLessonSlug": "8-islam-and-the-treatment-of-criminals",
+      "zipLessonFolder": "8-islam-and-the-treatment-of-criminals",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-crime-and-punishment-9-muslim-attitudes-towards-the-death-penalty": {
+      "oakUnitSlug": "crime-and-punishment",
+      "oakLessonSlug": "9-muslim-attitudes-towards-the-death-penalty",
+      "zipLessonFolder": "9-muslim-attitudes-towards-the-death-penalty",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Sensitive hukm topic — head teacher should frame for the class madhab.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-essay-writing-1-identifying-features-of-an-essay-for-writing-about-early-islamic-civilisation": {
+      "oakUnitSlug": "early-islamic-civilisation-essay-writing",
+      "oakLessonSlug": "1-identifying-features-of-an-essay-for-writing-about-early-islamic-civilisation",
+      "zipLessonFolder": "1-identifying-features-of-an-essay-for-writing-about-early-islamic-civilisation",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-essay-writing-2-researching-early-islamic-civilisation": {
+      "oakUnitSlug": "early-islamic-civilisation-essay-writing",
+      "oakLessonSlug": "2-researching-early-islamic-civilisation",
+      "zipLessonFolder": "2-researching-early-islamic-civilisation",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-essay-writing-3-plan-and-write-the-introduction-of-an-essay-about-early-islamic-civilisation": {
+      "oakUnitSlug": "early-islamic-civilisation-essay-writing",
+      "oakLessonSlug": "3-plan-and-write-the-introduction-of-an-essay-about-early-islamic-civilisation",
+      "zipLessonFolder": "3-plan-and-write-the-introduction-of-an-essay-about-early-islamic-civilisation",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-essay-writing-4-planning-and-writing-section-one-of-an-essay-about-early-islamic-civilisation": {
+      "oakUnitSlug": "early-islamic-civilisation-essay-writing",
+      "oakLessonSlug": "4-planning-and-writing-section-one-of-an-essay-about-early-islamic-civilisation",
+      "zipLessonFolder": "4-planning-and-writing-section-one-of-an-essay-about-early-islamic-civilisation",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-essay-writing-5-planning-and-writing-section-two-of-an-essay-about-early-islamic-civilisation": {
+      "oakUnitSlug": "early-islamic-civilisation-essay-writing",
+      "oakLessonSlug": "5-planning-and-writing-section-two-of-an-essay-about-early-islamic-civilisation",
+      "zipLessonFolder": "5-planning-and-writing-section-two-of-an-essay-about-early-islamic-civilisation",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-essay-writing-6-planning-and-writing-the-conclusion-of-an-essay-about-early-islamic-civilisation": {
+      "oakUnitSlug": "early-islamic-civilisation-essay-writing",
+      "oakLessonSlug": "6-planning-and-writing-the-conclusion-of-an-essay-about-early-islamic-civilisation",
+      "zipLessonFolder": "6-planning-and-writing-the-conclusion-of-an-essay-about-early-islamic-civilisation",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-essay-writing-7-presenting-our-knowledge-related-to-early-islamic-civilisation": {
+      "oakUnitSlug": "early-islamic-civilisation-essay-writing",
+      "oakLessonSlug": "7-presenting-our-knowledge-related-to-early-islamic-civilisation",
+      "zipLessonFolder": "7-presenting-our-knowledge-related-to-early-islamic-civilisation",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-1-muhammad-the-quran-and-the-rise-of-islam": {
+      "oakUnitSlug": "early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace",
+      "oakLessonSlug": "1-muhammad-the-quran-and-the-rise-of-islam",
+      "zipLessonFolder": "1-muhammad-the-quran-and-the-rise-of-islam",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-2-the-early-success-of-islam": {
+      "oakUnitSlug": "early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace",
+      "oakLessonSlug": "2-the-early-success-of-islam",
+      "zipLessonFolder": "2-the-early-success-of-islam",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-3-the-early-caliphates-and-the-spread-of-islam": {
+      "oakUnitSlug": "early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace",
+      "oakLessonSlug": "3-the-early-caliphates-and-the-spread-of-islam",
+      "zipLessonFolder": "3-the-early-caliphates-and-the-spread-of-islam",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-4-the-geography-of-the-umayyad-caliphate": {
+      "oakUnitSlug": "early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace",
+      "oakLessonSlug": "4-the-geography-of-the-umayyad-caliphate",
+      "zipLessonFolder": "4-the-geography-of-the-umayyad-caliphate",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-5-baghdad-the-city-of-peace": {
+      "oakUnitSlug": "early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace",
+      "oakLessonSlug": "5-baghdad-the-city-of-peace",
+      "zipLessonFolder": "5-baghdad-the-city-of-peace",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-6-how-baghdad-became-the-city-of-peace": {
+      "oakUnitSlug": "early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace",
+      "oakLessonSlug": "6-how-baghdad-became-the-city-of-peace",
+      "zipLessonFolder": "6-how-baghdad-became-the-city-of-peace",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-1-europe-the-mediterranean-and-asia-in-the-early-9th-century-world": {
+      "oakUnitSlug": "early-islamic-civilisation-what-connected-baghdad-to-the-wider-world",
+      "oakLessonSlug": "1-europe-the-mediterranean-and-asia-in-the-early-9th-century-world",
+      "zipLessonFolder": "1-europe-the-mediterranean-and-asia-in-the-early-9th-century-world",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-2-baghdads-connections-to-the-east": {
+      "oakUnitSlug": "early-islamic-civilisation-what-connected-baghdad-to-the-wider-world",
+      "oakLessonSlug": "2-baghdads-connections-to-the-east",
+      "zipLessonFolder": "2-baghdads-connections-to-the-east",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-3-baghdads-connections-to-the-west": {
+      "oakUnitSlug": "early-islamic-civilisation-what-connected-baghdad-to-the-wider-world",
+      "oakLessonSlug": "3-baghdads-connections-to-the-west",
+      "zipLessonFolder": "3-baghdads-connections-to-the-west",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-4-baghdad-and-the-spread-of-ideas": {
+      "oakUnitSlug": "early-islamic-civilisation-what-connected-baghdad-to-the-wider-world",
+      "oakLessonSlug": "4-baghdad-and-the-spread-of-ideas",
+      "zipLessonFolder": "4-baghdad-and-the-spread-of-ideas",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-5-baghdad-and-cordoba": {
+      "oakUnitSlug": "early-islamic-civilisation-what-connected-baghdad-to-the-wider-world",
+      "oakLessonSlug": "5-baghdad-and-cordoba",
+      "zipLessonFolder": "5-baghdad-and-cordoba",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-early-islamic-civilisation-what-connected-baghdad-to-the-wider-world-6-baghdads-connection-to-the-medieval-world": {
+      "oakUnitSlug": "early-islamic-civilisation-what-connected-baghdad-to-the-wider-world",
+      "oakLessonSlug": "6-baghdads-connection-to-the-medieval-world",
+      "zipLessonFolder": "6-baghdads-connection-to-the-medieval-world",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-ethics-how-do-we-decide-what-is-good-1-ethics-and-values": {
+      "oakUnitSlug": "ethics-how-do-we-decide-what-is-good",
+      "oakLessonSlug": "1-ethics-and-values",
+      "zipLessonFolder": "1-ethics-and-values",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-ethics-how-do-we-decide-what-is-good-2-christian-values": {
+      "oakUnitSlug": "ethics-how-do-we-decide-what-is-good",
+      "oakLessonSlug": "2-christian-values",
+      "zipLessonFolder": "2-christian-values",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-ethics-how-do-we-decide-what-is-good-3-muslim-values": {
+      "oakUnitSlug": "ethics-how-do-we-decide-what-is-good",
+      "oakLessonSlug": "3-muslim-values",
+      "zipLessonFolder": "3-muslim-values",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-ethics-how-do-we-decide-what-is-good-4-humanist-values": {
+      "oakUnitSlug": "ethics-how-do-we-decide-what-is-good",
+      "oakLessonSlug": "4-humanist-values",
+      "zipLessonFolder": "4-humanist-values",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-ethics-how-do-we-decide-what-is-good-5-aristotle-and-the-golden-mean": {
+      "oakUnitSlug": "ethics-how-do-we-decide-what-is-good",
+      "oakLessonSlug": "5-aristotle-and-the-golden-mean",
+      "zipLessonFolder": "5-aristotle-and-the-golden-mean",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-ethics-how-do-we-decide-what-is-good-6-deciding-what-is-a-good-life": {
+      "oakUnitSlug": "ethics-how-do-we-decide-what-is-good",
+      "oakLessonSlug": "6-deciding-what-is-a-good-life",
+      "zipLessonFolder": "6-deciding-what-is-a-good-life",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-1-the-six-articles-of-faith": {
+      "oakUnitSlug": "islam-beliefs",
+      "oakLessonSlug": "1-the-six-articles-of-faith",
+      "zipLessonFolder": "1-the-six-articles-of-faith",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-2-the-five-roots-of-usul-ad-din": {
+      "oakUnitSlug": "islam-beliefs",
+      "oakLessonSlug": "2-the-five-roots-of-usul-ad-din",
+      "zipLessonFolder": "2-the-five-roots-of-usul-ad-din",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-3-tawhid": {
+      "oakUnitSlug": "islam-beliefs",
+      "oakLessonSlug": "3-tawhid",
+      "zipLessonFolder": "3-tawhid",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-4-the-nature-of-allah": {
+      "oakUnitSlug": "islam-beliefs",
+      "oakLessonSlug": "4-the-nature-of-allah",
+      "zipLessonFolder": "4-the-nature-of-allah",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-5-nature-and-role-of-angels": {
+      "oakUnitSlug": "islam-beliefs",
+      "oakLessonSlug": "5-nature-and-role-of-angels",
+      "zipLessonFolder": "5-nature-and-role-of-angels",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-6-the-last-day-resurrection-and-judgement": {
+      "oakUnitSlug": "islam-beliefs",
+      "oakLessonSlug": "6-the-last-day-resurrection-and-judgement",
+      "zipLessonFolder": "6-the-last-day-resurrection-and-judgement",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-7-predestination-and-human-freedom": {
+      "oakUnitSlug": "islam-beliefs",
+      "oakLessonSlug": "7-predestination-and-human-freedom",
+      "zipLessonFolder": "7-predestination-and-human-freedom",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-8-human-responsibility-and-accountability": {
+      "oakUnitSlug": "islam-beliefs",
+      "oakLessonSlug": "8-human-responsibility-and-accountability",
+      "zipLessonFolder": "8-human-responsibility-and-accountability",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-9-life-after-death-in-islam": {
+      "oakUnitSlug": "islam-beliefs",
+      "oakLessonSlug": "9-life-after-death-in-islam",
+      "zipLessonFolder": "9-life-after-death-in-islam",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-10-role-and-importance-of-adam": {
+      "oakUnitSlug": "islam-beliefs",
+      "oakLessonSlug": "10-role-and-importance-of-adam",
+      "zipLessonFolder": "10-role-and-importance-of-adam",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-11-role-and-importance-of-ibrahim": {
+      "oakUnitSlug": "islam-beliefs",
+      "oakLessonSlug": "11-role-and-importance-of-ibrahim",
+      "zipLessonFolder": "11-role-and-importance-of-ibrahim",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-12-role-and-importace-of-muhammad": {
+      "oakUnitSlug": "islam-beliefs",
+      "oakLessonSlug": "12-role-and-importace-of-muhammad",
+      "zipLessonFolder": "12-role-and-importace-of-muhammad",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-13-revelation-and-authority-of-the-quran": {
+      "oakUnitSlug": "islam-beliefs",
+      "oakLessonSlug": "13-revelation-and-authority-of-the-quran",
+      "zipLessonFolder": "13-revelation-and-authority-of-the-quran",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-14-authority-of-other-sacred-texts-in-islam": {
+      "oakUnitSlug": "islam-beliefs",
+      "oakLessonSlug": "14-authority-of-other-sacred-texts-in-islam",
+      "zipLessonFolder": "14-authority-of-other-sacred-texts-in-islam",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-15-the-imamate-in-shia-islam": {
+      "oakUnitSlug": "islam-beliefs",
+      "oakLessonSlug": "15-the-imamate-in-shia-islam",
+      "zipLessonFolder": "15-the-imamate-in-shia-islam",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Doctrinal diversity content — teacher-led discussion.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-and-teachings-1-tawhid-and-the-nature-of-allah": {
+      "oakUnitSlug": "islam-beliefs-and-teachings",
+      "oakLessonSlug": "1-tawhid-and-the-nature-of-allah",
+      "zipLessonFolder": "1-tawhid-and-the-nature-of-allah",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-and-teachings-2-foundations-of-faith-sunni-islam": {
+      "oakUnitSlug": "islam-beliefs-and-teachings",
+      "oakLessonSlug": "2-foundations-of-faith-sunni-islam",
+      "zipLessonFolder": "2-foundations-of-faith-sunni-islam",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-and-teachings-3-foundations-of-faith-shia-islam": {
+      "oakUnitSlug": "islam-beliefs-and-teachings",
+      "oakLessonSlug": "3-foundations-of-faith-shia-islam",
+      "zipLessonFolder": "3-foundations-of-faith-shia-islam",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Doctrinal diversity content — teacher-led discussion.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-and-teachings-4-the-nature-of-prophethood": {
+      "oakUnitSlug": "islam-beliefs-and-teachings",
+      "oakLessonSlug": "4-the-nature-of-prophethood",
+      "zipLessonFolder": "4-the-nature-of-prophethood",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-and-teachings-5-examples-of-prophets": {
+      "oakUnitSlug": "islam-beliefs-and-teachings",
+      "oakLessonSlug": "5-examples-of-prophets",
+      "zipLessonFolder": "5-examples-of-prophets",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-and-teachings-6-muhammad-as-the-seal-of-the-prophets": {
+      "oakUnitSlug": "islam-beliefs-and-teachings",
+      "oakLessonSlug": "6-muhammad-as-the-seal-of-the-prophets",
+      "zipLessonFolder": "6-muhammad-as-the-seal-of-the-prophets",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-and-teachings-7-significance-of-angels": {
+      "oakUnitSlug": "islam-beliefs-and-teachings",
+      "oakLessonSlug": "7-significance-of-angels",
+      "zipLessonFolder": "7-significance-of-angels",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-and-teachings-8-diversity-in-belief-about-angels-and-free-will": {
+      "oakUnitSlug": "islam-beliefs-and-teachings",
+      "oakLessonSlug": "8-diversity-in-belief-about-angels-and-free-will",
+      "zipLessonFolder": "8-diversity-in-belief-about-angels-and-free-will",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-and-teachings-9-human-responsibility-and-freedom": {
+      "oakUnitSlug": "islam-beliefs-and-teachings",
+      "oakLessonSlug": "9-human-responsibility-and-freedom",
+      "zipLessonFolder": "9-human-responsibility-and-freedom",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-and-teachings-10-heaven-and-hell-in-islam": {
+      "oakUnitSlug": "islam-beliefs-and-teachings",
+      "oakLessonSlug": "10-heaven-and-hell-in-islam",
+      "zipLessonFolder": "10-heaven-and-hell-in-islam",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-beliefs-and-teachings-11-islamic-attitudes-to-holy-books": {
+      "oakUnitSlug": "islam-beliefs-and-teachings",
+      "oakLessonSlug": "11-islamic-attitudes-to-holy-books",
+      "zipLessonFolder": "11-islamic-attitudes-to-holy-books",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices--1-shahadah-the-muslim-statement-of-faith": {
+      "oakUnitSlug": "islam-practices-",
+      "oakLessonSlug": "1-shahadah-the-muslim-statement-of-faith",
+      "zipLessonFolder": "1-shahadah-the-muslim-statement-of-faith",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices--2-salah-in-the-mosque-and-home": {
+      "oakUnitSlug": "islam-practices-",
+      "oakLessonSlug": "2-salah-in-the-mosque-and-home",
+      "zipLessonFolder": "2-salah-in-the-mosque-and-home",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices--3-zakah-and-its-uses": {
+      "oakUnitSlug": "islam-practices-",
+      "oakLessonSlug": "3-zakah-and-its-uses",
+      "zipLessonFolder": "3-zakah-and-its-uses",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices--4-fasting-during-ramadan": {
+      "oakUnitSlug": "islam-practices-",
+      "oakLessonSlug": "4-fasting-during-ramadan",
+      "zipLessonFolder": "4-fasting-during-ramadan",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices--5-the-night-of-power-and-id-ul-fitr": {
+      "oakUnitSlug": "islam-practices-",
+      "oakLessonSlug": "5-the-night-of-power-and-id-ul-fitr",
+      "zipLessonFolder": "5-the-night-of-power-and-id-ul-fitr",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices--6-hajj-and-shia-shrines": {
+      "oakUnitSlug": "islam-practices-",
+      "oakLessonSlug": "6-hajj-and-shia-shrines",
+      "zipLessonFolder": "6-hajj-and-shia-shrines",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Doctrinal diversity content — teacher-led discussion.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices--7-celebrating-id-ul-adha": {
+      "oakUnitSlug": "islam-practices-",
+      "oakLessonSlug": "7-celebrating-id-ul-adha",
+      "zipLessonFolder": "7-celebrating-id-ul-adha",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices--8-ten-obligatory-acts-shia-distinctions": {
+      "oakUnitSlug": "islam-practices-",
+      "oakLessonSlug": "8-ten-obligatory-acts-shia-distinctions",
+      "zipLessonFolder": "8-ten-obligatory-acts-shia-distinctions",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Doctrinal diversity content — teacher-led discussion.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices--9-jihad-greater-and-lesser": {
+      "oakUnitSlug": "islam-practices-",
+      "oakLessonSlug": "9-jihad-greater-and-lesser",
+      "zipLessonFolder": "9-jihad-greater-and-lesser",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices--10-ten-obligatory-acts-in-action": {
+      "oakUnitSlug": "islam-practices-",
+      "oakLessonSlug": "10-ten-obligatory-acts-in-action",
+      "zipLessonFolder": "10-ten-obligatory-acts-in-action",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices--11-ashura-in-britain-and-worldwide": {
+      "oakUnitSlug": "islam-practices-",
+      "oakLessonSlug": "11-ashura-in-britain-and-worldwide",
+      "zipLessonFolder": "11-ashura-in-britain-and-worldwide",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices-1-the-five-pillars": {
+      "oakUnitSlug": "islam-practices",
+      "oakLessonSlug": "1-the-five-pillars",
+      "zipLessonFolder": "1-the-five-pillars",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices-2-shahadah-the-declaration-of-faith": {
+      "oakUnitSlug": "islam-practices",
+      "oakLessonSlug": "2-shahadah-the-declaration-of-faith",
+      "zipLessonFolder": "2-shahadah-the-declaration-of-faith",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices-3-how-and-why-muslims-perform-salah": {
+      "oakUnitSlug": "islam-practices",
+      "oakLessonSlug": "3-how-and-why-muslims-perform-salah",
+      "zipLessonFolder": "3-how-and-why-muslims-perform-salah",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices-4-salah-in-the-home-and-mosque": {
+      "oakUnitSlug": "islam-practices",
+      "oakLessonSlug": "4-salah-in-the-home-and-mosque",
+      "zipLessonFolder": "4-salah-in-the-home-and-mosque",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices-5-the-ten-obligatory-acts": {
+      "oakUnitSlug": "islam-practices",
+      "oakLessonSlug": "5-the-ten-obligatory-acts",
+      "zipLessonFolder": "5-the-ten-obligatory-acts",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices-6-zakah-and-its-significance": {
+      "oakUnitSlug": "islam-practices",
+      "oakLessonSlug": "6-zakah-and-its-significance",
+      "zipLessonFolder": "6-zakah-and-its-significance",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices-7-how-and-why-muslims-complete-sawm": {
+      "oakUnitSlug": "islam-practices",
+      "oakLessonSlug": "7-how-and-why-muslims-complete-sawm",
+      "zipLessonFolder": "7-how-and-why-muslims-complete-sawm",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices-8-the-night-of-power": {
+      "oakUnitSlug": "islam-practices",
+      "oakLessonSlug": "8-the-night-of-power",
+      "zipLessonFolder": "8-the-night-of-power",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices-9-id-ul-fitr": {
+      "oakUnitSlug": "islam-practices",
+      "oakLessonSlug": "9-id-ul-fitr",
+      "zipLessonFolder": "9-id-ul-fitr",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices-10-how-and-why-muslims-perform-hajj": {
+      "oakUnitSlug": "islam-practices",
+      "oakLessonSlug": "10-how-and-why-muslims-perform-hajj",
+      "zipLessonFolder": "10-how-and-why-muslims-perform-hajj",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices-11-id-ul-adha": {
+      "oakUnitSlug": "islam-practices",
+      "oakLessonSlug": "11-id-ul-adha",
+      "zipLessonFolder": "11-id-ul-adha",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices-12-ashura": {
+      "oakUnitSlug": "islam-practices",
+      "oakLessonSlug": "12-ashura",
+      "zipLessonFolder": "12-ashura",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices-13-different-understandings-of-jihad": {
+      "oakUnitSlug": "islam-practices",
+      "oakLessonSlug": "13-different-understandings-of-jihad",
+      "zipLessonFolder": "13-different-understandings-of-jihad",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices-14-conditions-for-declaring-lesser-jihad": {
+      "oakUnitSlug": "islam-practices",
+      "oakLessonSlug": "14-conditions-for-declaring-lesser-jihad",
+      "zipLessonFolder": "14-conditions-for-declaring-lesser-jihad",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-islam-practices-15-additional-duties-of-shia-islam": {
+      "oakUnitSlug": "islam-practices",
+      "oakLessonSlug": "15-additional-duties-of-shia-islam",
+      "zipLessonFolder": "15-additional-duties-of-shia-islam",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Doctrinal diversity content — teacher-led discussion.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-issues-of-good-and-evil-1-christianity-and-crime": {
+      "oakUnitSlug": "issues-of-good-and-evil",
+      "oakLessonSlug": "1-christianity-and-crime",
+      "zipLessonFolder": "1-christianity-and-crime",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-issues-of-good-and-evil-2-christianity-and-the-aims-of-punishment": {
+      "oakUnitSlug": "issues-of-good-and-evil",
+      "oakLessonSlug": "2-christianity-and-the-aims-of-punishment",
+      "zipLessonFolder": "2-christianity-and-the-aims-of-punishment",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-issues-of-good-and-evil-3-christianity-and-types-of-punishment": {
+      "oakUnitSlug": "issues-of-good-and-evil",
+      "oakLessonSlug": "3-christianity-and-types-of-punishment",
+      "zipLessonFolder": "3-christianity-and-types-of-punishment",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-issues-of-good-and-evil-4-christianity-and-the-death-penalty": {
+      "oakUnitSlug": "issues-of-good-and-evil",
+      "oakLessonSlug": "4-christianity-and-the-death-penalty",
+      "zipLessonFolder": "4-christianity-and-the-death-penalty",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-issues-of-good-and-evil-5-christian-attitudes-to-forgiveness": {
+      "oakUnitSlug": "issues-of-good-and-evil",
+      "oakLessonSlug": "5-christian-attitudes-to-forgiveness",
+      "zipLessonFolder": "5-christian-attitudes-to-forgiveness",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-issues-of-good-and-evil-6-christian-teachings-about-good-and-evil": {
+      "oakUnitSlug": "issues-of-good-and-evil",
+      "oakLessonSlug": "6-christian-teachings-about-good-and-evil",
+      "zipLessonFolder": "6-christian-teachings-about-good-and-evil",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-issues-of-good-and-evil-7-christianity-and-suffering": {
+      "oakUnitSlug": "issues-of-good-and-evil",
+      "oakLessonSlug": "7-christianity-and-suffering",
+      "zipLessonFolder": "7-christianity-and-suffering",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-issues-of-good-and-evil-8-muslim-attitudes-to-forgiveness": {
+      "oakUnitSlug": "issues-of-good-and-evil",
+      "oakLessonSlug": "8-muslim-attitudes-to-forgiveness",
+      "zipLessonFolder": "8-muslim-attitudes-to-forgiveness",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-issues-of-good-and-evil-9-islam-and-the-death-penalty": {
+      "oakUnitSlug": "issues-of-good-and-evil",
+      "oakLessonSlug": "9-islam-and-the-death-penalty",
+      "zipLessonFolder": "9-islam-and-the-death-penalty",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-1-anthropology-of-jesus": {
+      "oakUnitSlug": "jesus-how-do-abrahamic-faiths-view-jesus-differently",
+      "oakLessonSlug": "1-anthropology-of-jesus",
+      "zipLessonFolder": "1-anthropology-of-jesus",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-2-messianic-prophecy-in-judaism": {
+      "oakUnitSlug": "jesus-how-do-abrahamic-faiths-view-jesus-differently",
+      "oakLessonSlug": "2-messianic-prophecy-in-judaism",
+      "zipLessonFolder": "2-messianic-prophecy-in-judaism",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-3-jesus-of-the-gospels": {
+      "oakUnitSlug": "jesus-how-do-abrahamic-faiths-view-jesus-differently",
+      "oakLessonSlug": "3-jesus-of-the-gospels",
+      "zipLessonFolder": "3-jesus-of-the-gospels",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-4-jesus-the-incarnation": {
+      "oakUnitSlug": "jesus-how-do-abrahamic-faiths-view-jesus-differently",
+      "oakLessonSlug": "4-jesus-the-incarnation",
+      "zipLessonFolder": "4-jesus-the-incarnation",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-5-jesus-the-teacher": {
+      "oakUnitSlug": "jesus-how-do-abrahamic-faiths-view-jesus-differently",
+      "oakLessonSlug": "5-jesus-the-teacher",
+      "zipLessonFolder": "5-jesus-the-teacher",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-jesus-how-do-abrahamic-faiths-view-jesus-differently-6-jesus-islamic-interpretations-": {
+      "oakUnitSlug": "jesus-how-do-abrahamic-faiths-view-jesus-differently",
+      "oakLessonSlug": "6-jesus-islamic-interpretations-",
+      "zipLessonFolder": "6-jesus-islamic-interpretations-",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-knowing-god-does-religious-experience-prove-god-exists-1-william-james-and-mystical-experience": {
+      "oakUnitSlug": "knowing-god-does-religious-experience-prove-god-exists",
+      "oakLessonSlug": "1-william-james-and-mystical-experience",
+      "zipLessonFolder": "1-william-james-and-mystical-experience",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-knowing-god-does-religious-experience-prove-god-exists-2-persingers-god-helmet": {
+      "oakUnitSlug": "knowing-god-does-religious-experience-prove-god-exists",
+      "oakLessonSlug": "2-persingers-god-helmet",
+      "zipLessonFolder": "2-persingers-god-helmet",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-knowing-god-does-religious-experience-prove-god-exists-3-ian-mccormack-and-near-death-experience": {
+      "oakUnitSlug": "knowing-god-does-religious-experience-prove-god-exists",
+      "oakLessonSlug": "3-ian-mccormack-and-near-death-experience",
+      "zipLessonFolder": "3-ian-mccormack-and-near-death-experience",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-knowing-god-does-religious-experience-prove-god-exists-4-st-bernadette-of-lourdes": {
+      "oakUnitSlug": "knowing-god-does-religious-experience-prove-god-exists",
+      "oakLessonSlug": "4-st-bernadette-of-lourdes",
+      "zipLessonFolder": "4-st-bernadette-of-lourdes",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-knowing-god-does-religious-experience-prove-god-exists-5-sufism-and-connecting-with-allah": {
+      "oakUnitSlug": "knowing-god-does-religious-experience-prove-god-exists",
+      "oakLessonSlug": "5-sufism-and-connecting-with-allah",
+      "zipLessonFolder": "5-sufism-and-connecting-with-allah",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-knowing-god-does-religious-experience-prove-god-exists-6-atman-the-divine-within-all": {
+      "oakUnitSlug": "knowing-god-does-religious-experience-prove-god-exists",
+      "oakLessonSlug": "6-atman-the-divine-within-all",
+      "zipLessonFolder": "6-atman-the-divine-within-all",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-living-the-muslim-life-1-shahadah-as-one-of-the-five-pillars": {
+      "oakUnitSlug": "living-the-muslim-life",
+      "oakLessonSlug": "1-shahadah-as-one-of-the-five-pillars",
+      "zipLessonFolder": "1-shahadah-as-one-of-the-five-pillars",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-living-the-muslim-life-2-salah-as-one-of-the-five-pillars": {
+      "oakUnitSlug": "living-the-muslim-life",
+      "oakLessonSlug": "2-salah-as-one-of-the-five-pillars",
+      "zipLessonFolder": "2-salah-as-one-of-the-five-pillars",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-living-the-muslim-life-3-contrasting-worship-in-islam-and-christianity": {
+      "oakUnitSlug": "living-the-muslim-life",
+      "oakLessonSlug": "3-contrasting-worship-in-islam-and-christianity",
+      "zipLessonFolder": "3-contrasting-worship-in-islam-and-christianity",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-living-the-muslim-life-4-sawm-as-one-of-the-five-pillars": {
+      "oakUnitSlug": "living-the-muslim-life",
+      "oakLessonSlug": "4-sawm-as-one-of-the-five-pillars",
+      "zipLessonFolder": "4-sawm-as-one-of-the-five-pillars",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-living-the-muslim-life-5-zakah-as-one-of-the-five-pillars": {
+      "oakUnitSlug": "living-the-muslim-life",
+      "oakLessonSlug": "5-zakah-as-one-of-the-five-pillars",
+      "zipLessonFolder": "5-zakah-as-one-of-the-five-pillars",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-living-the-muslim-life-6-hajj-as-one-of-the-five-pillars": {
+      "oakUnitSlug": "living-the-muslim-life",
+      "oakLessonSlug": "6-hajj-as-one-of-the-five-pillars",
+      "zipLessonFolder": "6-hajj-as-one-of-the-five-pillars",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-living-the-muslim-life-7-ten-obligatory-acts-of-shia-islam": {
+      "oakUnitSlug": "living-the-muslim-life",
+      "oakLessonSlug": "7-ten-obligatory-acts-of-shia-islam",
+      "zipLessonFolder": "7-ten-obligatory-acts-of-shia-islam",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Doctrinal diversity content — teacher-led discussion.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-living-the-muslim-life-8-origins-and-meaning-of-jihad": {
+      "oakUnitSlug": "living-the-muslim-life",
+      "oakLessonSlug": "8-origins-and-meaning-of-jihad",
+      "zipLessonFolder": "8-origins-and-meaning-of-jihad",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-living-the-muslim-life-9-id-ul-adha-and-id-ul-fitr": {
+      "oakUnitSlug": "living-the-muslim-life",
+      "oakLessonSlug": "9-id-ul-adha-and-id-ul-fitr",
+      "zipLessonFolder": "9-id-ul-adha-and-id-ul-fitr",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-living-the-muslim-life-10-id-ul-ghadeer-and-ashura": {
+      "oakUnitSlug": "living-the-muslim-life",
+      "oakLessonSlug": "10-id-ul-ghadeer-and-ashura",
+      "zipLessonFolder": "10-id-ul-ghadeer-and-ashura",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslim-beliefs-1-the-six-beliefs-of-sunni-islam": {
+      "oakUnitSlug": "muslim-beliefs",
+      "oakLessonSlug": "1-the-six-beliefs-of-sunni-islam",
+      "zipLessonFolder": "1-the-six-beliefs-of-sunni-islam",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslim-beliefs-2-allahs-nature": {
+      "oakUnitSlug": "muslim-beliefs",
+      "oakLessonSlug": "2-allahs-nature",
+      "zipLessonFolder": "2-allahs-nature",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslim-beliefs-3-prophethood": {
+      "oakUnitSlug": "muslim-beliefs",
+      "oakLessonSlug": "3-prophethood",
+      "zipLessonFolder": "3-prophethood",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslim-beliefs-4-seal-of-the-prophets": {
+      "oakUnitSlug": "muslim-beliefs",
+      "oakLessonSlug": "4-seal-of-the-prophets",
+      "zipLessonFolder": "4-seal-of-the-prophets",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslim-beliefs-5-holy-books": {
+      "oakUnitSlug": "muslim-beliefs",
+      "oakLessonSlug": "5-holy-books",
+      "zipLessonFolder": "5-holy-books",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslim-beliefs-6-angels": {
+      "oakUnitSlug": "muslim-beliefs",
+      "oakLessonSlug": "6-angels",
+      "zipLessonFolder": "6-angels",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslim-beliefs-7-predestination": {
+      "oakUnitSlug": "muslim-beliefs",
+      "oakLessonSlug": "7-predestination",
+      "zipLessonFolder": "7-predestination",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslim-beliefs-8-judgement-and-the-afterlife": {
+      "oakUnitSlug": "muslim-beliefs",
+      "oakLessonSlug": "8-judgement-and-the-afterlife",
+      "zipLessonFolder": "8-judgement-and-the-afterlife",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslim-beliefs-9-the-five-roots-of-shia-islam": {
+      "oakUnitSlug": "muslim-beliefs",
+      "oakLessonSlug": "9-the-five-roots-of-shia-islam",
+      "zipLessonFolder": "9-the-five-roots-of-shia-islam",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Shia doctrinal outline — discuss in class with the head.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslim-beliefs-10-the-imamah": {
+      "oakUnitSlug": "muslim-beliefs",
+      "oakLessonSlug": "10-the-imamah",
+      "zipLessonFolder": "10-the-imamah",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Shia imamah content — teacher-led only.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-1-allah-and-harmony": {
+      "oakUnitSlug": "muslims-how-does-prayer-and-fasting-help-muslims-find-harmony",
+      "oakLessonSlug": "1-allah-and-harmony",
+      "zipLessonFolder": "1-allah-and-harmony",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-2-the-shahadah-harmony-through-faith": {
+      "oakUnitSlug": "muslims-how-does-prayer-and-fasting-help-muslims-find-harmony",
+      "oakLessonSlug": "2-the-shahadah-harmony-through-faith",
+      "zipLessonFolder": "2-the-shahadah-harmony-through-faith",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-3-salat-finding-harmony-through-daily-prayer": {
+      "oakUnitSlug": "muslims-how-does-prayer-and-fasting-help-muslims-find-harmony",
+      "oakLessonSlug": "3-salat-finding-harmony-through-daily-prayer",
+      "zipLessonFolder": "3-salat-finding-harmony-through-daily-prayer",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-4-mosque-finding-harmony-through-praying-together": {
+      "oakUnitSlug": "muslims-how-does-prayer-and-fasting-help-muslims-find-harmony",
+      "oakLessonSlug": "4-mosque-finding-harmony-through-praying-together",
+      "zipLessonFolder": "4-mosque-finding-harmony-through-praying-together",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-5-sawm-finding-harmony-through-fasting": {
+      "oakUnitSlug": "muslims-how-does-prayer-and-fasting-help-muslims-find-harmony",
+      "oakLessonSlug": "5-sawm-finding-harmony-through-fasting",
+      "zipLessonFolder": "5-sawm-finding-harmony-through-fasting",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-6-ramadan-and-harmony": {
+      "oakUnitSlug": "muslims-how-does-prayer-and-fasting-help-muslims-find-harmony",
+      "oakLessonSlug": "6-ramadan-and-harmony",
+      "zipLessonFolder": "6-ramadan-and-harmony",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-1-muslims-in-britain-today": {
+      "oakUnitSlug": "muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain",
+      "oakLessonSlug": "1-muslims-in-britain-today",
+      "zipLessonFolder": "1-muslims-in-britain-today",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-2-diversity-in-the-muslim-community-today": {
+      "oakUnitSlug": "muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain",
+      "oakLessonSlug": "2-diversity-in-the-muslim-community-today",
+      "zipLessonFolder": "2-diversity-in-the-muslim-community-today",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-3-belonging-to-a-muslim-family": {
+      "oakUnitSlug": "muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain",
+      "oakLessonSlug": "3-belonging-to-a-muslim-family",
+      "zipLessonFolder": "3-belonging-to-a-muslim-family",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-4-dress-and-modesty-for-muslims-today": {
+      "oakUnitSlug": "muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain",
+      "oakLessonSlug": "4-dress-and-modesty-for-muslims-today",
+      "zipLessonFolder": "4-dress-and-modesty-for-muslims-today",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-5-charity-and-generosity": {
+      "oakUnitSlug": "muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain",
+      "oakLessonSlug": "5-charity-and-generosity",
+      "zipLessonFolder": "5-charity-and-generosity",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain-6-contributions-and-challenges": {
+      "oakUnitSlug": "muslims-what-are-the-joys-and-challenges-of-being-muslim-in-britain",
+      "oakLessonSlug": "6-contributions-and-challenges",
+      "zipLessonFolder": "6-contributions-and-challenges",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Ethics, justice, and Muslim life in the UK.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-peace-and-conflict-1-muslim-attitudes-towards-peace": {
+      "oakUnitSlug": "peace-and-conflict",
+      "oakLessonSlug": "1-muslim-attitudes-towards-peace",
+      "zipLessonFolder": "1-muslim-attitudes-towards-peace",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-peace-and-conflict-2-the-role-of-muslims-in-peacemaking": {
+      "oakUnitSlug": "peace-and-conflict",
+      "oakLessonSlug": "2-the-role-of-muslims-in-peacemaking",
+      "zipLessonFolder": "2-the-role-of-muslims-in-peacemaking",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-peace-and-conflict-3-muslim-attitudes-to-conflict": {
+      "oakUnitSlug": "peace-and-conflict",
+      "oakLessonSlug": "3-muslim-attitudes-to-conflict",
+      "zipLessonFolder": "3-muslim-attitudes-to-conflict",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-peace-and-conflict-4-divergent-muslim-attitudes-to-pacifism": {
+      "oakUnitSlug": "peace-and-conflict",
+      "oakLessonSlug": "4-divergent-muslim-attitudes-to-pacifism",
+      "zipLessonFolder": "4-divergent-muslim-attitudes-to-pacifism",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-peace-and-conflict-5-islam-and-just-war-theory": {
+      "oakUnitSlug": "peace-and-conflict",
+      "oakLessonSlug": "5-islam-and-just-war-theory",
+      "zipLessonFolder": "5-islam-and-just-war-theory",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-peace-and-conflict-6-holy-war-and-lesser-jihad": {
+      "oakUnitSlug": "peace-and-conflict",
+      "oakLessonSlug": "6-holy-war-and-lesser-jihad",
+      "zipLessonFolder": "6-holy-war-and-lesser-jihad",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-peace-and-conflict-7-muslim-responses-to-weapons-of-mass-destruction": {
+      "oakUnitSlug": "peace-and-conflict",
+      "oakLessonSlug": "7-muslim-responses-to-weapons-of-mass-destruction",
+      "zipLessonFolder": "7-muslim-responses-to-weapons-of-mass-destruction",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-peace-and-conflict-8-islam-and-issues-surrounding-conflict": {
+      "oakUnitSlug": "peace-and-conflict",
+      "oakLessonSlug": "8-islam-and-issues-surrounding-conflict",
+      "zipLessonFolder": "8-islam-and-issues-surrounding-conflict",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-1-the-idea-of-pilgrimage": {
+      "oakUnitSlug": "pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah",
+      "oakLessonSlug": "1-the-idea-of-pilgrimage",
+      "zipLessonFolder": "1-the-idea-of-pilgrimage",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-2-hajj-a-sacred-duty-for-muslims": {
+      "oakUnitSlug": "pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah",
+      "oakLessonSlug": "2-hajj-a-sacred-duty-for-muslims",
+      "zipLessonFolder": "2-hajj-a-sacred-duty-for-muslims",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-3-hajj-the-impact-on-believers": {
+      "oakUnitSlug": "pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah",
+      "oakLessonSlug": "3-hajj-the-impact-on-believers",
+      "zipLessonFolder": "3-hajj-the-impact-on-believers",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Salah, fasting, and related worship themes.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-4-karbala-a-shia-place-of-pilgrimage": {
+      "oakUnitSlug": "pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah",
+      "oakLessonSlug": "4-karbala-a-shia-place-of-pilgrimage",
+      "zipLessonFolder": "4-karbala-a-shia-place-of-pilgrimage",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Shia pilgrimage focus — teacher-led framing.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-5-jerusalem-the-site-of-the-jewish-temple": {
+      "oakUnitSlug": "pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah",
+      "oakLessonSlug": "5-jerusalem-the-site-of-the-jewish-temple",
+      "zipLessonFolder": "5-jerusalem-the-site-of-the-jewish-temple",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Jewish sacred history — comparative RE.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah-6-jerusalem-a-place-of-christian-pilgrimage": {
+      "oakUnitSlug": "pilgrimage-why-might-some-people-visit-jerusalem-karbala-or-makkah",
+      "oakLessonSlug": "6-jerusalem-a-place-of-christian-pilgrimage",
+      "zipLessonFolder": "6-jerusalem-a-place-of-christian-pilgrimage",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "exclude",
+      "madrasahReason": "Christian pilgrimage focus — not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-places-of-worship-what-makes-them-sacred-1-belonging-to-a-church": {
+      "oakUnitSlug": "places-of-worship-what-makes-them-sacred",
+      "oakLessonSlug": "1-belonging-to-a-church",
+      "zipLessonFolder": "1-belonging-to-a-church",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-places-of-worship-what-makes-them-sacred-2-how-churches-differ": {
+      "oakUnitSlug": "places-of-worship-what-makes-them-sacred",
+      "oakLessonSlug": "2-how-churches-differ",
+      "zipLessonFolder": "2-how-churches-differ",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-places-of-worship-what-makes-them-sacred-3-belonging-to-a-mosque": {
+      "oakUnitSlug": "places-of-worship-what-makes-them-sacred",
+      "oakLessonSlug": "3-belonging-to-a-mosque",
+      "zipLessonFolder": "3-belonging-to-a-mosque",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-places-of-worship-what-makes-them-sacred-4-how-mosques-differ": {
+      "oakUnitSlug": "places-of-worship-what-makes-them-sacred",
+      "oakLessonSlug": "4-how-mosques-differ",
+      "zipLessonFolder": "4-how-mosques-differ",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-places-of-worship-what-makes-them-sacred-5-belonging-to-an-orthodox-synagogue": {
+      "oakUnitSlug": "places-of-worship-what-makes-them-sacred",
+      "oakLessonSlug": "5-belonging-to-an-orthodox-synagogue",
+      "zipLessonFolder": "5-belonging-to-an-orthodox-synagogue",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-places-of-worship-what-makes-them-sacred-6-how-synagogues-differ": {
+      "oakUnitSlug": "places-of-worship-what-makes-them-sacred",
+      "oakLessonSlug": "6-how-synagogues-differ",
+      "zipLessonFolder": "6-how-synagogues-differ",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prayer-is-it-possible-to-speak-to-god-1-introducing-prayer": {
+      "oakUnitSlug": "prayer-is-it-possible-to-speak-to-god",
+      "oakLessonSlug": "1-introducing-prayer",
+      "zipLessonFolder": "1-introducing-prayer",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prayer-is-it-possible-to-speak-to-god-2-the-lords-prayer": {
+      "oakUnitSlug": "prayer-is-it-possible-to-speak-to-god",
+      "oakLessonSlug": "2-the-lords-prayer",
+      "zipLessonFolder": "2-the-lords-prayer",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prayer-is-it-possible-to-speak-to-god-3-different-christian-prayers": {
+      "oakUnitSlug": "prayer-is-it-possible-to-speak-to-god",
+      "oakLessonSlug": "3-different-christian-prayers",
+      "zipLessonFolder": "3-different-christian-prayers",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prayer-is-it-possible-to-speak-to-god-4-different-muslim-prayers": {
+      "oakUnitSlug": "prayer-is-it-possible-to-speak-to-god",
+      "oakLessonSlug": "4-different-muslim-prayers",
+      "zipLessonFolder": "4-different-muslim-prayers",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prayer-is-it-possible-to-speak-to-god-5-humanist-reflection": {
+      "oakUnitSlug": "prayer-is-it-possible-to-speak-to-god",
+      "oakLessonSlug": "5-humanist-reflection",
+      "zipLessonFolder": "5-humanist-reflection",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prayer-is-it-possible-to-speak-to-god-6-comparing-prayer-and-reflection": {
+      "oakUnitSlug": "prayer-is-it-possible-to-speak-to-god",
+      "oakLessonSlug": "6-comparing-prayer-and-reflection",
+      "zipLessonFolder": "6-comparing-prayer-and-reflection",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-1-the-childhood-of-prophet-muhammad": {
+      "oakUnitSlug": "prophet-muhammad-how-does-he-inspire-muslims-today",
+      "oakLessonSlug": "1-the-childhood-of-prophet-muhammad",
+      "zipLessonFolder": "1-the-childhood-of-prophet-muhammad",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Prophetic example for madrasah students.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-2-the-early-life-of-prophet-muhammad": {
+      "oakUnitSlug": "prophet-muhammad-how-does-he-inspire-muslims-today",
+      "oakLessonSlug": "2-the-early-life-of-prophet-muhammad",
+      "zipLessonFolder": "2-the-early-life-of-prophet-muhammad",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Prophetic example for madrasah students.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-3-prophet-muhammads-challenges": {
+      "oakUnitSlug": "prophet-muhammad-how-does-he-inspire-muslims-today",
+      "oakLessonSlug": "3-prophet-muhammads-challenges",
+      "zipLessonFolder": "3-prophet-muhammads-challenges",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Prophetic example for madrasah students.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-4-prophet-muhammad-the-leader": {
+      "oakUnitSlug": "prophet-muhammad-how-does-he-inspire-muslims-today",
+      "oakLessonSlug": "4-prophet-muhammad-the-leader",
+      "zipLessonFolder": "4-prophet-muhammad-the-leader",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Prophetic example for madrasah students.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-5-the-words-of-prophet-muhammad-today": {
+      "oakUnitSlug": "prophet-muhammad-how-does-he-inspire-muslims-today",
+      "oakLessonSlug": "5-the-words-of-prophet-muhammad-today",
+      "zipLessonFolder": "5-the-words-of-prophet-muhammad-today",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Prophetic example for madrasah students.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-6-prophet-muhammad-and-care-for-the-world": {
+      "oakUnitSlug": "prophet-muhammad-how-does-he-inspire-muslims-today",
+      "oakLessonSlug": "6-prophet-muhammad-and-care-for-the-world",
+      "zipLessonFolder": "6-prophet-muhammad-and-care-for-the-world",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Prophetic example for madrasah students.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-1-prophethood-in-abrahamic-religions": {
+      "oakUnitSlug": "prophethood-how-are-abrahamic-faiths-connected-through-prophets",
+      "oakLessonSlug": "1-prophethood-in-abrahamic-religions",
+      "zipLessonFolder": "1-prophethood-in-abrahamic-religions",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-2-adam-and-creation": {
+      "oakUnitSlug": "prophethood-how-are-abrahamic-faiths-connected-through-prophets",
+      "oakLessonSlug": "2-adam-and-creation",
+      "zipLessonFolder": "2-adam-and-creation",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-3-isaac-and-ismail": {
+      "oakUnitSlug": "prophethood-how-are-abrahamic-faiths-connected-through-prophets",
+      "oakLessonSlug": "3-isaac-and-ismail",
+      "zipLessonFolder": "3-isaac-and-ismail",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-4-moses-and-the-burning-bush": {
+      "oakUnitSlug": "prophethood-how-are-abrahamic-faiths-connected-through-prophets",
+      "oakLessonSlug": "4-moses-and-the-burning-bush",
+      "zipLessonFolder": "4-moses-and-the-burning-bush",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-5-david-and-bathsheba": {
+      "oakUnitSlug": "prophethood-how-are-abrahamic-faiths-connected-through-prophets",
+      "oakLessonSlug": "5-david-and-bathsheba",
+      "zipLessonFolder": "5-david-and-bathsheba",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-prophethood-how-are-abrahamic-faiths-connected-through-prophets-6-muhammad-the-seal-of-the-prophets": {
+      "oakUnitSlug": "prophethood-how-are-abrahamic-faiths-connected-through-prophets",
+      "oakLessonSlug": "6-muhammad-the-seal-of-the-prophets",
+      "zipLessonFolder": "6-muhammad-the-seal-of-the-prophets",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religion-peace-and-conflict-1-the-meaning-and-significance-of-peace-justice-forgiveness-and-reconciliation": {
+      "oakUnitSlug": "religion-peace-and-conflict",
+      "oakLessonSlug": "1-the-meaning-and-significance-of-peace-justice-forgiveness-and-reconciliation",
+      "zipLessonFolder": "1-the-meaning-and-significance-of-peace-justice-forgiveness-and-reconciliation",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religion-peace-and-conflict-2-violence-including-violent-protest": {
+      "oakUnitSlug": "religion-peace-and-conflict",
+      "oakLessonSlug": "2-violence-including-violent-protest",
+      "zipLessonFolder": "2-violence-including-violent-protest",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religion-peace-and-conflict-3-contrasting-religious-views-about-violence": {
+      "oakUnitSlug": "religion-peace-and-conflict",
+      "oakLessonSlug": "3-contrasting-religious-views-about-violence",
+      "zipLessonFolder": "3-contrasting-religious-views-about-violence",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religion-peace-and-conflict-4-reasons-for-war": {
+      "oakUnitSlug": "religion-peace-and-conflict",
+      "oakLessonSlug": "4-reasons-for-war",
+      "zipLessonFolder": "4-reasons-for-war",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religion-peace-and-conflict-5-religion-as-a-cause-of-war-and-holy-war": {
+      "oakUnitSlug": "religion-peace-and-conflict",
+      "oakLessonSlug": "5-religion-as-a-cause-of-war-and-holy-war",
+      "zipLessonFolder": "5-religion-as-a-cause-of-war-and-holy-war",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religion-peace-and-conflict-6-the-just-war-theory": {
+      "oakUnitSlug": "religion-peace-and-conflict",
+      "oakLessonSlug": "6-the-just-war-theory",
+      "zipLessonFolder": "6-the-just-war-theory",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religion-peace-and-conflict-7-terrorism": {
+      "oakUnitSlug": "religion-peace-and-conflict",
+      "oakLessonSlug": "7-terrorism",
+      "zipLessonFolder": "7-terrorism",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religion-peace-and-conflict-8-pacifism": {
+      "oakUnitSlug": "religion-peace-and-conflict",
+      "oakLessonSlug": "8-pacifism",
+      "zipLessonFolder": "8-pacifism",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religion-peace-and-conflict-9-different-religious-views-about-pacifism": {
+      "oakUnitSlug": "religion-peace-and-conflict",
+      "oakLessonSlug": "9-different-religious-views-about-pacifism",
+      "zipLessonFolder": "9-different-religious-views-about-pacifism",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religion-peace-and-conflict-10-nuclear-weapons-and-nuclear-deterrence": {
+      "oakUnitSlug": "religion-peace-and-conflict",
+      "oakLessonSlug": "10-nuclear-weapons-and-nuclear-deterrence",
+      "zipLessonFolder": "10-nuclear-weapons-and-nuclear-deterrence",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religion-peace-and-conflict-11-weapons-of-mass-destruction": {
+      "oakUnitSlug": "religion-peace-and-conflict",
+      "oakLessonSlug": "11-weapons-of-mass-destruction",
+      "zipLessonFolder": "11-weapons-of-mass-destruction",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religion-peace-and-conflict-12-different-religious-views-about-weapons-of-mass-destruction": {
+      "oakUnitSlug": "religion-peace-and-conflict",
+      "oakLessonSlug": "12-different-religious-views-about-weapons-of-mass-destruction",
+      "zipLessonFolder": "12-different-religious-views-about-weapons-of-mass-destruction",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religion-peace-and-conflict-13-religion-and-peace-making": {
+      "oakUnitSlug": "religion-peace-and-conflict",
+      "oakLessonSlug": "13-religion-and-peace-making",
+      "zipLessonFolder": "13-religion-and-peace-making",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religion-peace-and-conflict-14-religious-responses-to-victims-of-war": {
+      "oakUnitSlug": "religion-peace-and-conflict",
+      "oakLessonSlug": "14-religious-responses-to-victims-of-war",
+      "zipLessonFolder": "14-religious-responses-to-victims-of-war",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religion-peace-and-conflict-15-the-work-of-christian-aid-for-victims-of-war": {
+      "oakUnitSlug": "religion-peace-and-conflict",
+      "oakLessonSlug": "15-the-work-of-christian-aid-for-victims-of-war",
+      "zipLessonFolder": "15-the-work-of-christian-aid-for-victims-of-war",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-1-ten-commandments": {
+      "oakUnitSlug": "religious-law-what-is-the-social-context-and-relevance-today",
+      "oakLessonSlug": "1-ten-commandments",
+      "zipLessonFolder": "1-ten-commandments",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-2-two-great-commandments": {
+      "oakUnitSlug": "religious-law-what-is-the-social-context-and-relevance-today",
+      "oakLessonSlug": "2-two-great-commandments",
+      "zipLessonFolder": "2-two-great-commandments",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-3-situation-ethics-of-jesus": {
+      "oakUnitSlug": "religious-law-what-is-the-social-context-and-relevance-today",
+      "oakLessonSlug": "3-situation-ethics-of-jesus",
+      "zipLessonFolder": "3-situation-ethics-of-jesus",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-4-muslims-and-shariah-law": {
+      "oakUnitSlug": "religious-law-what-is-the-social-context-and-relevance-today",
+      "oakLessonSlug": "4-muslims-and-shariah-law",
+      "zipLessonFolder": "4-muslims-and-shariah-law",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-5-interpreting-shariah-using-ijtihad": {
+      "oakUnitSlug": "religious-law-what-is-the-social-context-and-relevance-today",
+      "oakLessonSlug": "5-interpreting-shariah-using-ijtihad",
+      "zipLessonFolder": "5-interpreting-shariah-using-ijtihad",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-religious-law-what-is-the-social-context-and-relevance-today-6-using-ijtihad-to-understand-differing-muslim-attitudes-to-music": {
+      "oakUnitSlug": "religious-law-what-is-the-social-context-and-relevance-today",
+      "oakLessonSlug": "6-using-ijtihad-to-understand-differing-muslim-attitudes-to-music",
+      "zipLessonFolder": "6-using-ijtihad-to-understand-differing-muslim-attitudes-to-music",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-1-different-styles-of-christian-music": {
+      "oakUnitSlug": "spirituality-how-do-music-and-silence-express-beliefs",
+      "oakLessonSlug": "1-different-styles-of-christian-music",
+      "zipLessonFolder": "1-different-styles-of-christian-music",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-2-christian-words-and-music": {
+      "oakUnitSlug": "spirituality-how-do-music-and-silence-express-beliefs",
+      "oakLessonSlug": "2-christian-words-and-music",
+      "zipLessonFolder": "2-christian-words-and-music",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-3-inspiration-through-music-in-sikhi": {
+      "oakUnitSlug": "spirituality-how-do-music-and-silence-express-beliefs",
+      "oakLessonSlug": "3-inspiration-through-music-in-sikhi",
+      "zipLessonFolder": "3-inspiration-through-music-in-sikhi",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-4-recitation-in-islam": {
+      "oakUnitSlug": "spirituality-how-do-music-and-silence-express-beliefs",
+      "oakLessonSlug": "4-recitation-in-islam",
+      "zipLessonFolder": "4-recitation-in-islam",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-5-different-muslim-approaches-to-music": {
+      "oakUnitSlug": "spirituality-how-do-music-and-silence-express-beliefs",
+      "oakLessonSlug": "5-different-muslim-approaches-to-music",
+      "zipLessonFolder": "5-different-muslim-approaches-to-music",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-spirituality-how-do-music-and-silence-express-beliefs-6-stillness-and-silence": {
+      "oakUnitSlug": "spirituality-how-do-music-and-silence-express-beliefs",
+      "oakLessonSlug": "6-stillness-and-silence",
+      "zipLessonFolder": "6-stillness-and-silence",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-1-symbols-instead-of-words": {
+      "oakUnitSlug": "spirituality-how-is-art-used-in-religions-and-beliefs",
+      "oakLessonSlug": "1-symbols-instead-of-words",
+      "zipLessonFolder": "1-symbols-instead-of-words",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-2-calligraphy-and-its-importance-to-muslims": {
+      "oakUnitSlug": "spirituality-how-is-art-used-in-religions-and-beliefs",
+      "oakLessonSlug": "2-calligraphy-and-its-importance-to-muslims",
+      "zipLessonFolder": "2-calligraphy-and-its-importance-to-muslims",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-3-poetry-and-expressing-feelings": {
+      "oakUnitSlug": "spirituality-how-is-art-used-in-religions-and-beliefs",
+      "oakLessonSlug": "3-poetry-and-expressing-feelings",
+      "zipLessonFolder": "3-poetry-and-expressing-feelings",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-4-how-christians-use-art-to-tell-stories": {
+      "oakUnitSlug": "spirituality-how-is-art-used-in-religions-and-beliefs",
+      "oakLessonSlug": "4-how-christians-use-art-to-tell-stories",
+      "zipLessonFolder": "4-how-christians-use-art-to-tell-stories",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-5-how-christians-use-art-to-show-faith": {
+      "oakUnitSlug": "spirituality-how-is-art-used-in-religions-and-beliefs",
+      "oakLessonSlug": "5-how-christians-use-art-to-show-faith",
+      "zipLessonFolder": "5-how-christians-use-art-to-show-faith",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-spirituality-how-is-art-used-in-religions-and-beliefs-6-design-an-artwork-to-express-beliefs": {
+      "oakUnitSlug": "spirituality-how-is-art-used-in-religions-and-beliefs",
+      "oakLessonSlug": "6-design-an-artwork-to-express-beliefs",
+      "zipLessonFolder": "6-design-an-artwork-to-express-beliefs",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-stories-how-do-different-people-find-deeper-meanings-1-stories-and-deeper-meanings": {
+      "oakUnitSlug": "stories-how-do-different-people-find-deeper-meanings",
+      "oakLessonSlug": "1-stories-and-deeper-meanings",
+      "zipLessonFolder": "1-stories-and-deeper-meanings",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-stories-how-do-different-people-find-deeper-meanings-2-the-story-of-the-lost-son": {
+      "oakUnitSlug": "stories-how-do-different-people-find-deeper-meanings",
+      "oakLessonSlug": "2-the-story-of-the-lost-son",
+      "zipLessonFolder": "2-the-story-of-the-lost-son",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-stories-how-do-different-people-find-deeper-meanings-3-the-parable-of-the-lost-son-hidden-meanings": {
+      "oakUnitSlug": "stories-how-do-different-people-find-deeper-meanings",
+      "oakLessonSlug": "3-the-parable-of-the-lost-son-hidden-meanings",
+      "zipLessonFolder": "3-the-parable-of-the-lost-son-hidden-meanings",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-stories-how-do-different-people-find-deeper-meanings-4-muslim-stories-the-crying-camel": {
+      "oakUnitSlug": "stories-how-do-different-people-find-deeper-meanings",
+      "oakLessonSlug": "4-muslim-stories-the-crying-camel",
+      "zipLessonFolder": "4-muslim-stories-the-crying-camel",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-stories-how-do-different-people-find-deeper-meanings-5-muslim-stories-the-ants": {
+      "oakUnitSlug": "stories-how-do-different-people-find-deeper-meanings",
+      "oakLessonSlug": "5-muslim-stories-the-ants",
+      "zipLessonFolder": "5-muslim-stories-the-ants",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-stories-how-do-different-people-find-deeper-meanings-6-the-story-of-the-starfish-thrower": {
+      "oakUnitSlug": "stories-how-do-different-people-find-deeper-meanings",
+      "oakLessonSlug": "6-the-story-of-the-starfish-thrower",
+      "zipLessonFolder": "6-the-story-of-the-starfish-thrower",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-the-nature-and-importance-of-islamic-medicine-and-surgery-1-the-nature-and-importance-of-islamic-medicine-and-surgery": {
+      "oakUnitSlug": "the-nature-and-importance-of-islamic-medicine-and-surgery",
+      "oakLessonSlug": "1-the-nature-and-importance-of-islamic-medicine-and-surgery",
+      "zipLessonFolder": "1-the-nature-and-importance-of-islamic-medicine-and-surgery",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Islamic civilisation and heritage; strong teenage fit.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-the-six-articles-of-faith-1-the-six-articles-of-faith": {
+      "oakUnitSlug": "the-six-articles-of-faith",
+      "oakLessonSlug": "1-the-six-articles-of-faith",
+      "zipLessonFolder": "1-the-six-articles-of-faith",
+      "bandHint": [
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "yes",
+      "madrasahReason": "Core belief content aligned with Islamic studies.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-the-world-how-do-different-people-explain-how-it-started-1-the-idea-of-beginnings": {
+      "oakUnitSlug": "the-world-how-do-different-people-explain-how-it-started",
+      "oakLessonSlug": "1-the-idea-of-beginnings",
+      "zipLessonFolder": "1-the-idea-of-beginnings",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-the-world-how-do-different-people-explain-how-it-started-2-creation-deeper-meanings": {
+      "oakUnitSlug": "the-world-how-do-different-people-explain-how-it-started",
+      "oakLessonSlug": "2-creation-deeper-meanings",
+      "zipLessonFolder": "2-creation-deeper-meanings",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-the-world-how-do-different-people-explain-how-it-started-3-muslim-ideas-about-creation": {
+      "oakUnitSlug": "the-world-how-do-different-people-explain-how-it-started",
+      "oakLessonSlug": "3-muslim-ideas-about-creation",
+      "zipLessonFolder": "3-muslim-ideas-about-creation",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-the-world-how-do-different-people-explain-how-it-started-4-humanists-and-how-the-world-started": {
+      "oakUnitSlug": "the-world-how-do-different-people-explain-how-it-started",
+      "oakLessonSlug": "4-humanists-and-how-the-world-started",
+      "zipLessonFolder": "4-humanists-and-how-the-world-started",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-the-world-how-do-different-people-explain-how-it-started-5-different-ideas-about-origins-of-the-world": {
+      "oakUnitSlug": "the-world-how-do-different-people-explain-how-it-started",
+      "oakLessonSlug": "5-different-ideas-about-origins-of-the-world",
+      "zipLessonFolder": "5-different-ideas-about-origins-of-the-world",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    },
+    "sub-oak-the-world-how-do-different-people-explain-how-it-started-6-stewardship-and-care-of-the-world": {
+      "oakUnitSlug": "the-world-how-do-different-people-explain-how-it-started",
+      "oakLessonSlug": "6-stewardship-and-care-of-the-world",
+      "zipLessonFolder": "6-stewardship-and-care-of-the-world",
+      "bandHint": [
+        "B",
+        "C",
+        "D"
+      ],
+      "includedForMadrasah": "optional",
+      "madrasahReason": "Multi-faith Oak RE unit; useful for GCSE context, not core madrasah syllabus.",
+      "traditionHeadReview": false
+    }
+  }
+}

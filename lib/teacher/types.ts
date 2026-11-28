@@ -138,6 +138,8 @@ export type Honorific =
   | "may Allah be pleased with him"
   | "may Allah be pleased with her"
 
+export type MadrasahFit = "yes" | "optional" | "exclude"
+
 export type Subtopic = {
   id: string
   topicId: string
@@ -150,6 +152,9 @@ export type Subtopic = {
   tradition: Tradition
   teacherLed: boolean
   honorific: Honorific
+  bandHint?: AgeBand[]
+  madrasahFit?: MadrasahFit
+  madrasahReason?: string
   archived?: boolean
 }
 
@@ -278,7 +283,50 @@ export type Submission = {
   late?: boolean
   feedback: string
   savedForLater: boolean
+  cardKey?: string
   items: SubmissionItem[]
+}
+
+export type XpKind =
+  | "homework"
+  | "exam"
+  | "practice"
+  | "review"
+  | "attendance"
+  | "recitation"
+  | "bandUp"
+  | "personalBest"
+  | "focusResolved"
+  | "todaysThree"
+  | "classGoal"
+  | "helper"
+
+export type XpEntry = {
+  id: string
+  schoolId: string
+  studentId: string
+  classId: string
+  kind: XpKind
+  points: number
+  refId: string
+  earnedAt: string
+  countsOnBoard: boolean
+  dayKey: string
+  weekStart: string
+}
+
+export type StudentStats = {
+  studentId: string
+  schoolId: string
+  totalXp: number
+  level: number
+  weekBoardXp: number
+  currentWeeks: number
+  bestWeeks: number
+  gracePassesLeft: number
+  motion: "Auto" | "Calm" | "Full"
+  sound: boolean
+  isOnBoards: boolean
 }
 
 export type Evidence = {
@@ -310,6 +358,8 @@ export type Progress = {
   exempt?: boolean
   exemptReason?: string
   levelNote?: string
+  bestBand?: Band
+  stars?: number
   evidence: Evidence[]
 }
 
@@ -483,4 +533,6 @@ export type Data = {
   placements: PlacementCell[]
   comments: ReportComment[]
   showOtherTraditions: boolean
+  xpEntries: XpEntry[]
+  studentStats: StudentStats[]
 }

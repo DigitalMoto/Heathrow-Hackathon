@@ -1,0 +1,95 @@
+{
+  "classId": "class-3a",
+  "term": 1,
+  "label": "Oak RE demo — term 1 openings",
+  "scheme": [
+    {
+      "classId": "class-3a",
+      "subtopicId": "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-1-the-childhood-of-prophet-muhammad",
+      "open": true,
+      "openedAt": "2026-11-03",
+      "term": 1,
+      "suggestedWeek": 1
+    },
+    {
+      "classId": "class-3a",
+      "subtopicId": "sub-oak-prophet-muhammad-how-does-he-inspire-muslims-today-2-the-early-life-of-prophet-muhammad",
+      "open": true,
+      "openedAt": "2026-11-03",
+      "term": 1,
+      "suggestedWeek": 2
+    },
+    {
+      "classId": "class-3a",
+      "subtopicId": "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-1-muhammad-the-quran-and-the-rise-of-islam",
+      "open": true,
+      "openedAt": "2026-11-03",
+      "term": 1,
+      "suggestedWeek": 3
+    },
+    {
+      "classId": "class-3a",
+      "subtopicId": "sub-oak-early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace-2-the-early-success-of-islam",
+      "open": true,
+      "openedAt": "2026-11-03",
+      "term": 1,
+      "suggestedWeek": 4
+    },
+    {
+      "classId": "class-3a",
+      "subtopicId": "sub-oak-muslim-beliefs-1-the-six-beliefs-of-sunni-islam",
+      "open": true,
+      "openedAt": "2026-11-03",
+      "term": 1,
+      "suggestedWeek": 5
+    },
+    {
+      "classId": "class-3a",
+      "subtopicId": "sub-oak-muslim-beliefs-2-allahs-nature",
+      "open": true,
+      "openedAt": "2026-11-03",
+      "term": 1,
+      "suggestedWeek": 6
+    },
+    {
+      "classId": "class-3a",
+      "subtopicId": "sub-oak-muslim-beliefs-3-prophethood",
+      "open": true,
+      "openedAt": "2026-11-03",
+      "term": 1,
+      "suggestedWeek": 7
+    },
+    {
+      "classId": "class-3a",
+      "subtopicId": "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-1-allah-and-harmony",
+      "open": true,
+      "openedAt": "2026-11-03",
+      "term": 1,
+      "suggestedWeek": 8
+    },
+    {
+      "classId": "class-3a",
+      "subtopicId": "sub-oak-muslims-how-does-prayer-and-fasting-help-muslims-find-harmony-2-the-shahadah-harmony-through-faith",
+      "open": true,
+      "openedAt": "2026-11-03",
+      "term": 1,
+      "suggestedWeek": 9
+    },
+    {
+      "classId": "class-3a",
+      "subtopicId": "sub-oak-living-the-muslim-life-1-shahadah-as-one-of-the-five-pillars",
+      "open": true,
+      "openedAt": "2026-11-03",
+      "term": 1,
+      "suggestedWeek": 10
+    },
+    {
+      "classId": "class-3a",
+      "subtopicId": "sub-oak-living-the-muslim-life-2-salah-as-one-of-the-five-pillars",
+      "open": true,
+      "openedAt": "2026-11-03",
+      "term": 1,
+      "suggestedWeek": 11
+    }
+  ]
+}

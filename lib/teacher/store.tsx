@@ -2,14 +2,24 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore,
 } from "react"
 
+import {
+  finalizeRecitationMark,
+  finalizeReturnedSubmission,
+} from "@/lib/learning/outcome"
 import { pinError, suggestUsername, todayIso } from "@/lib/teacher/format"
+import { teacherBackendEnabled } from "@/lib/teacher/backend-enabled"
+import { loops } from "@/lib/teacher/loops"
 import { createSeed } from "@/lib/teacher/seed"
+import { uid } from "@/lib/teacher/uid"
 import type {
   Assessment,
   AttendanceStatus,
@@ -127,10 +137,6 @@ type TeacherApi = {
 
 const TeacherContext = createContext<TeacherApi | null>(null)
 
-function uid(prefix: string) {
-  return `${prefix}-${Math.random().toString(36).slice(2, 8)}`
-}
-
 const emptyStored = { session: null as Session | null, classId: "class-3a", notice: null as string | null }
 
 let cachedRaw: string | null = null
@@ -169,10 +175,13 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
   const [sessionOverride, setSession] = useState<Session | null | undefined>(undefined)
   const [classOverride, setSelected] = useState<string | undefined>(undefined)
   const [noticeOverride, setNotice] = useState<string | null | undefined>(undefined)
+  const [hydrated, setHydrated] = useState(!teacherBackendEnabled())
+  const dataVersionRef = useRef(1)
+  const skipPersistRef = useRef(true)
   const session = sessionOverride === undefined ? stored.session : sessionOverride
   const selectedClassId = classOverride ?? stored.classId
   const notice = noticeOverride === undefined ? stored.notice : noticeOverride
-  const ready = true
+  const ready = hydrated
 
   const staff = data.staff.find((item) => item.id === session?.staffId) ?? null
 
@@ -187,10 +196,80 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem(CLASS_KEY, classId)
   }
 
+  useEffect(() => {
+    if (!teacherBackendEnabled()) return
+    let active = true
+    void fetch("/api/teacher/data", { credentials: "include" })
+      .then(async (response) => {
+        if (!response.ok) return
+        return response.json() as Promise<{
+          data?: Data
+          version?: number
+          session?: Session | null
+        }>
+      })
+      .then((payload) => {
+        if (!active || !payload?.data) return
+        skipPersistRef.current = true
+        setData(payload.data)
+        if (payload.version) dataVersionRef.current = payload.version
+        if (payload.session) writeSession(payload.session)
+        skipPersistRef.current = false
+        setHydrated(true)
+      })
+      .catch(() => {
+        if (active) setHydrated(true)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const persistData = useCallback((snapshot: Data) => {
+    if (!teacherBackendEnabled() || skipPersistRef.current) return
+    const version = dataVersionRef.current
+    void fetch("/api/teacher/data", {
+      method: "PUT",
+      credentials: "include",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ data: snapshot, version }),
+    })
+      .then(async (response) => {
+        const json = (await response.json()) as {
+          version?: number
+          data?: Data
+          error?: string
+        }
+        if (response.ok && json.version) {
+          dataVersionRef.current = json.version
+          return
+        }
+        if (response.status === 409 && json.data && json.version) {
+          skipPersistRef.current = true
+          setData(json.data)
+          dataVersionRef.current = json.version
+          setNotice("Someone else changed this. Your view was refreshed.")
+          skipPersistRef.current = false
+        }
+      })
+      .catch(() => undefined)
+  }, [])
+
+  const commit = useCallback(
+    (updater: (current: Data) => Data) => {
+      setData((current) => {
+        const next = updater(current)
+        persistData(next)
+        return next
+      })
+    },
+    [persistData],
+  )
+
   const api = useMemo<TeacherApi>(() => {
     function audit(action: string, extra?: { studentId?: string; subtopicId?: string; reason?: string }) {
       if (!staff) return
-      setData((current) => ({
+      commit((current) => ({
         ...current,
         audit: [
           {
@@ -247,18 +326,33 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         if (!match || match.password !== password) {
           return { ok: false, error: "Check your email and password." }
         }
-        writeSession({ staffId: match.id, signedInAt: Date.now() })
+        const nextSession = { staffId: match.id, signedInAt: Date.now() }
+        writeSession(nextSession)
         setNotice(null)
+        if (teacherBackendEnabled()) {
+          void fetch("/api/auth/staff-login", {
+            method: "POST",
+            credentials: "include",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ email, password }),
+          }).catch(() => undefined)
+        }
         return { ok: true }
       },
       signOut() {
         writeSession(null)
+        if (teacherBackendEnabled()) {
+          void fetch("/api/auth/staff-logout", {
+            method: "POST",
+            credentials: "include",
+          }).catch(() => undefined)
+        }
       },
       acceptInvite(token, password) {
         const match = data.staff.find((item) => item.inviteToken === token)
         if (!match) return { ok: false, error: "This invite is no longer valid." }
         if (password.length < 8) return { ok: false, error: "Use at least 8 characters." }
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           staff: current.staff.map((item) =>
             item.id === match.id
@@ -290,7 +384,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         }
         const nextSchool = uid("school")
         const headId = uid("staff")
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           schools: [
             ...current.schools,
@@ -345,7 +439,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         if (weak) return { ok: false, error: weak }
         const id = uid("stu")
         const room = data.classes.find((item) => item.id === input.classId)
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           students: [
             ...current.students,
@@ -383,7 +477,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         const weak = pinError(pin)
         if (weak) return { ok: false, error: weak }
         const student = data.students.find((item) => item.id === studentId)
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           students: current.students.map((item) =>
             item.id === studentId ? { ...item, pin, status: "Active" } : item,
@@ -408,7 +502,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         if (displayName.trim().length < 2 || displayName.trim().length > 20) {
           return { ok: false, error: "Display name is 2 to 20 characters." }
         }
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           students: current.students.map((item) =>
             item.id === studentId ? { ...item, displayName: displayName.trim(), ageBand } : item,
@@ -417,7 +511,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         return { ok: true }
       },
       moveStudent(studentId, classId) {
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           students: current.students.map((item) =>
             item.id === studentId ? { ...item, classId } : item,
@@ -427,7 +521,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         return { ok: true }
       },
       archiveStudent(studentId) {
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           students: current.students.map((item) =>
             item.id === studentId
@@ -440,7 +534,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
       },
       saveSchool(patch) {
         if (!staff) return { ok: false, error: "Sign in again." }
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           schools: current.schools.map((item) =>
             item.id === staff.schoolId ? { ...item, ...patch, code: item.code } : item,
@@ -454,7 +548,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
           (term) => term.schoolId === staff.schoolId && start <= term.end && end >= term.start,
         )
         if (overlap) return { ok: false, error: "Terms cannot overlap." }
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           terms: [...current.terms, { id: uid("term"), schoolId: staff.schoolId, name, start, end, breaks: [] }],
         }))
@@ -465,7 +559,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         if (!term || monday < term.start || monday > term.end) {
           return { ok: false, error: "Break weeks lie inside a term." }
         }
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           terms: current.terms.map((item) =>
             item.id === termId
@@ -481,7 +575,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
           return { ok: false, error: "That email is already in use." }
         }
         const token = uid("invite")
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           staff: [
             ...current.staff,
@@ -502,7 +596,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
       },
       resendInvite(staffId) {
         const token = uid("invite")
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           staff: current.staff.map((item) =>
             item.id === staffId ? { ...item, inviteToken: token, status: "Invited" } : item,
@@ -513,7 +607,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
       addClass(input) {
         if (!staff) return { ok: false, error: "Sign in again." }
         const id = uid("class")
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           classes: [...current.classes, { ...input, id, schoolId: staff.schoolId }],
           scheme: [
@@ -550,7 +644,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
       },
       saveSubtopicOpen(classId, subtopicId, open, also = []) {
         const ids = [subtopicId, ...also]
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           scheme: current.scheme.map((row) =>
             row.classId === classId && ids.includes(row.subtopicId)
@@ -562,7 +656,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         return { ok: true }
       },
       setException(studentId, subtopicId, mode) {
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           exceptions:
             mode === "follow"
@@ -595,7 +689,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
             ? { ...question.review, status: "Draft" as const, reviewedBy: undefined, approvedBy: undefined }
             : question.review,
         }
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           questions: existing
             ? current.questions.map((item) => (item.id === question.id ? next : item))
@@ -617,11 +711,11 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
           review: { status: "Draft" as const, authorId: staff.id },
           updatedAt: todayIso(),
         }
-        setData((current) => ({ ...current, questions: [...current.questions, copy] }))
+        commit((current) => ({ ...current, questions: [...current.questions, copy] }))
         return { ok: true, message: copy.id }
       },
       archiveQuestion(questionId) {
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           questions: current.questions.map((item) =>
             item.id === questionId ? { ...item, archived: true } : item,
@@ -632,7 +726,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
       deleteQuestion(questionId) {
         const source = data.questions.find((item) => item.id === questionId)
         if (source?.used) return { ok: false, error: "A used question can only be archived." }
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           questions: current.questions.filter((item) => item.id !== questionId),
         }))
@@ -647,7 +741,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
           return { ok: false, error: "You wrote this, so someone else marks it reviewed." }
         }
         const patch = { ...item.review, status: "Reviewed" as const, reviewedBy: staff.id, reviewedAt: todayIso() }
-        setData((current) =>
+        commit((current) =>
           kind === "question"
             ? { ...current, questions: current.questions.map((entry) => (entry.id === id ? { ...entry, review: patch } : entry)) }
             : { ...current, lessons: current.lessons.map((entry) => (entry.id === id ? { ...entry, review: patch } : entry)) },
@@ -663,7 +757,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
           approvedBy: staff.id,
           approvedAt: todayIso(),
         }
-        setData((current) =>
+        commit((current) =>
           kind === "question"
             ? {
                 ...current,
@@ -689,7 +783,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         lesson = { ...lesson, id }
         const existing = data.lessons.find((item) => item.id === lesson.id)
         if (existing?.used) return { ok: false, error: "This lesson is used. Make a copy." }
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           lessons: existing
             ? current.lessons.map((item) => (item.id === lesson.id ? { ...lesson, updatedAt: todayIso() } : item))
@@ -701,11 +795,11 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         const source = data.lessons.find((item) => item.id === lessonId)
         if (!source || !staff) return { ok: false, error: "Lesson not found." }
         const copy = { ...source, id: uid("lesson"), used: false, title: `${source.title} (copy)`, review: { status: "Draft" as const, authorId: staff.id } }
-        setData((current) => ({ ...current, lessons: [...current.lessons, copy] }))
+        commit((current) => ({ ...current, lessons: [...current.lessons, copy] }))
         return { ok: true, message: copy.id }
       },
       archiveLesson(lessonId) {
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           lessons: current.lessons.map((item) => (item.id === lessonId ? { ...item, archived: true } : item)),
         }))
@@ -714,7 +808,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
       deleteLesson(lessonId) {
         const source = data.lessons.find((item) => item.id === lessonId)
         if (source?.used) return { ok: false, error: "A used lesson can only be archived." }
-        setData((current) => ({ ...current, lessons: current.lessons.filter((item) => item.id !== lessonId) }))
+        commit((current) => ({ ...current, lessons: current.lessons.filter((item) => item.id !== lessonId) }))
         return { ok: true }
       },
       saveAssessment(assessment) {
@@ -730,7 +824,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
           return { ok: false, error: `${drafts.length} questions are not approved yet.` }
         }
         const existing = data.assessments.some((item) => item.id === assessment.id)
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           assessments: existing
             ? current.assessments.map((item) => (item.id === assessment.id ? assessment : item))
@@ -742,7 +836,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         const source = data.assessments.find((item) => item.id === assessmentId)
         if (!source) return { ok: false, error: "Assessment not found." }
         const copy = { ...source, id: uid("assess"), used: false, title: `${source.title} (copy)` }
-        setData((current) => ({ ...current, assessments: [...current.assessments, copy] }))
+        commit((current) => ({ ...current, assessments: [...current.assessments, copy] }))
         return { ok: true, message: copy.id }
       },
       setWork(input) {
@@ -750,7 +844,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         const assessment = data.assessments.find((item) => item.id === input.assessmentId)
         if (!assessment) return { ok: false, error: "Choose an assessment." }
         const id = uid("work")
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           assessments: current.assessments.map((item) =>
             item.id === assessment.id ? { ...item, used: true } : item,
@@ -796,7 +890,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         return { ok: true, message: `Work set for Class ${room?.name ?? ""}`.trim() }
       },
       changeDue(assignmentId, dueAt) {
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           assignments: current.assignments.map((item) =>
             item.id === assignmentId ? { ...item, dueAt } : item,
@@ -805,7 +899,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         return { ok: true, message: "Due date changed" }
       },
       closeWork(assignmentId) {
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           assignments: current.assignments.map((item) =>
             item.id === assignmentId ? { ...item, status: "Closed" } : item,
@@ -818,7 +912,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
           (item) => item.assignmentId === assignmentId && item.status !== "Not started",
         )
         if (started) return { ok: false, error: "Remove is only available before anyone starts." }
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           assignments: current.assignments.filter((item) => item.id !== assignmentId),
           submissions: current.submissions.filter((item) => item.assignmentId !== assignmentId),
@@ -826,27 +920,46 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         return { ok: true }
       },
       saveSubmission(submission, returned) {
-        setData((current) => ({
-          ...current,
-          submissions: current.submissions.map((item) =>
-            item.id === submission.id
-              ? { ...submission, status: returned ? "Returned" : "Handed in", savedForLater: !returned }
-              : item,
-          ),
-        }))
+        commit((current) => {
+          const nextSubmission = {
+            ...submission,
+            status: returned ? ("Returned" as const) : ("Handed in" as const),
+            savedForLater: !returned,
+          }
+          let next: Data = {
+            ...current,
+            submissions: current.submissions.map((item) =>
+              item.id === submission.id ? nextSubmission : item,
+            ),
+          }
+          if (returned) {
+            next = finalizeReturnedSubmission(next, submission.id).data
+          }
+          return next
+        })
         return { ok: true, message: returned ? "Returned to student" : "Saved for later" }
       },
       returnAllMarked() {
         let count = 0
-        setData((current) => ({
-          ...current,
-          submissions: current.submissions.map((item) => {
-            const ready = item.status === "Handed in" && item.items.every((entry) => entry.marks != null)
-            if (!ready) return item
-            count += 1
-            return { ...item, status: "Returned" }
-          }),
-        }))
+        const returnedIds: string[] = []
+        commit((current) => {
+          let next: Data = {
+            ...current,
+            submissions: current.submissions.map((item) => {
+              const ready =
+                item.status === "Handed in" &&
+                item.items.every((entry) => entry.marks != null)
+              if (!ready) return item
+              count += 1
+              returnedIds.push(item.id)
+              return { ...item, status: "Returned" as const }
+            }),
+          }
+          for (const id of returnedIds) {
+            next = finalizeReturnedSubmission(next, id).data
+          }
+          return next
+        })
         return { ok: true, message: `Returned ${count}` }
       },
       saveRecitation(mark) {
@@ -857,43 +970,49 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
           at: new Date().toISOString(),
           version: existing ? existing.version + 1 : 1,
         }
-        setData((current) => ({
-          ...current,
-          recitation: existing
-            ? current.recitation.map((item) => (item.id === next.id ? next : item))
-            : [next, ...current.recitation],
-        }))
+        commit((current) => {
+          let nextData: Data = {
+            ...current,
+            recitation: existing
+              ? current.recitation.map((item) => (item.id === next.id ? next : item))
+              : [next, ...current.recitation],
+          }
+          nextData = finalizeRecitationMark(nextData, next).data
+          return nextData
+        })
         const student = data.students.find((item) => item.id === mark.studentId)
         return { ok: true, message: `Saved for ${student?.displayName ?? "student"}` }
       },
       returnRecording(recordingId, rating) {
         const recording = data.recordings.find((item) => item.id === recordingId)
         if (!recording) return { ok: false, error: "Recording not found." }
-        setData((current) => ({
-          ...current,
-          recordings: current.recordings.map((item) =>
-            item.id === recordingId ? { ...item, returned: true } : item,
-          ),
-          recitation: [
-            {
-              id: uid("rec"),
-              studentId: recording.studentId,
-              classId: recording.classId,
-              subtopicIds: ["sub-ikhlas"],
-              portion: recording.label,
-              part: "New lesson (sabaq)",
-              rating,
-              mistakes: { jali: 0, khafi: 0, stumble: 0, prompt: 0, forgotten: 0 },
-              rubric: { accuracy: rating, articulation: rating, rules: rating, fluency: rating },
-              note: "",
-              memorised: false,
-              source: "Recording",
-              at: new Date().toISOString(),
-              version: 1,
-            },
-            ...current.recitation,
-          ],
-        }))
+        const mark: RecitationMark = {
+          id: uid("rec"),
+          studentId: recording.studentId,
+          classId: recording.classId,
+          subtopicIds: ["sub-ikhlas"],
+          portion: recording.label,
+          part: "New lesson (sabaq)",
+          rating,
+          mistakes: { jali: 0, khafi: 0, stumble: 0, prompt: 0, forgotten: 0 },
+          rubric: { accuracy: rating, articulation: rating, rules: rating, fluency: rating },
+          note: "",
+          memorised: false,
+          source: "Recording",
+          at: new Date().toISOString(),
+          version: 1,
+        }
+        commit((current) => {
+          let next: Data = {
+            ...current,
+            recordings: current.recordings.map((item) =>
+              item.id === recordingId ? { ...item, returned: true } : item,
+            ),
+            recitation: [mark, ...current.recitation],
+          }
+          next = finalizeRecitationMark(next, mark).data
+          return next
+        })
         return { ok: true, message: "Returned to student" }
       },
       addFocus(input) {
@@ -906,7 +1025,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
             item.classId === input.classId,
         )
         if (open) return { ok: false, error: "That focus point is already open. Edit it." }
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           focus: [
             {
@@ -924,14 +1043,14 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         return { ok: true }
       },
       updateFocus(id, patch) {
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           focus: current.focus.map((item) => (item.id === id ? { ...item, ...patch } : item)),
         }))
         return { ok: true }
       },
       saveBoard(classId, patch) {
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           boards: current.boards.map((item) => (item.classId === classId ? { ...item, ...patch } : item)),
         }))
@@ -945,7 +1064,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         if (count >= 2) {
           return { ok: false, error: `${student?.displayName ?? "This student"} has had two Helper awards this week.` }
         }
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           boards: current.boards.map((item) =>
             item.classId === classId
@@ -961,7 +1080,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
       },
       resetWeek(classId, reason) {
         if (reason.trim().length < 3) return { ok: false, error: "Give a reason." }
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           boards: current.boards.map((item) =>
             item.classId === classId ? { ...item, weeklyXp: {}, helperAwards: {} } : item,
@@ -972,7 +1091,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
       },
       saveAttendance(classId, date, sessionLabel, rows) {
         const savedAt = new Date().toISOString()
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           attendance: [
             ...current.attendance.filter(
@@ -992,7 +1111,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         return { ok: true, message: "Attendance saved" }
       },
       savePaperResults(assignmentId, rows) {
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           submissions: [
             ...current.submissions.filter((item) => item.assignmentId !== assignmentId),
@@ -1023,7 +1142,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
           return topic?.subjectId === subjectId
         })
         if (hasEvidence) return { ok: false, error: "This student already has results here, so placement is closed." }
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           placements: [
             ...current.placements.filter(
@@ -1035,7 +1154,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         return { ok: true, message: level === "Beginner" ? "Nothing written for Beginner" : "Placement saved" }
       },
       saveComment(studentId, termId, comment) {
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           comments: [
             ...current.comments.filter(
@@ -1047,7 +1166,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         return { ok: true }
       },
       markNotification(id) {
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           notifications: current.notifications.map((item) =>
             item.id === id ? { ...item, read: true } : item,
@@ -1056,7 +1175,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
       },
       markAllNotifications() {
         if (!staff) return
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           notifications: current.notifications.map((item) =>
             item.staffId === staff.id ? { ...item, read: true } : item,
@@ -1064,7 +1183,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         }))
       },
       setShowOtherTraditions(value) {
-        setData((current) => ({ ...current, showOtherTraditions: value }))
+        commit((current) => ({ ...current, showOtherTraditions: value }))
       },
       saveCurriculum(kind, record) {
         if (kind === "subtopic") {
@@ -1080,7 +1199,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
             }
           }
         }
-        setData((current) => {
+        commit((current) => {
           if (kind === "subject") {
             const id = String(record.id ?? uid("subject"))
             const exists = current.subjects.some((item) => item.id === id)
@@ -1115,7 +1234,7 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         return { ok: true, message: "Saved" }
       },
       archiveSubtopic(subtopicId) {
-        setData((current) => ({
+        commit((current) => ({
           ...current,
           subtopics: current.subtopics.map((item) =>
             item.id === subtopicId ? { ...item, archived: true } : item,
@@ -1128,21 +1247,9 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
         audit("Viewed curriculum", { studentId })
       },
     }
-  }, [data, notice, ready, selectedClassId, session, staff])
+  }, [commit, data, notice, ready, selectedClassId, session, staff])
 
   return <TeacherContext.Provider value={api}>{children}</TeacherContext.Provider>
-}
-
-function loops(data: Data, self: string, prerequisites: string[]) {
-  const seen = new Set<string>()
-  const visit = (id: string): boolean => {
-    if (id === self) return true
-    if (seen.has(id)) return false
-    seen.add(id)
-    const node = data.subtopics.find((item) => item.id === id)
-    return (node?.prerequisiteIds ?? []).some(visit)
-  }
-  return prerequisites.some(visit)
 }
 
 export function useTeacher() {
