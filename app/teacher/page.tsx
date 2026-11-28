@@ -50,7 +50,10 @@ export default function DashboardPage() {
               .filter((item) => item.count > 0)
               .map((item) => (
                 <div key={item.work.id} className="flex items-center justify-between gap-3">
-                  <span className="text-sm">{teacher.data.assessments.find((assessment) => assessment.id === item.work.assessmentId)?.title}</span>
+                  <div>
+                    <p className="font-heading">{teacher.data.assessments.find((assessment) => assessment.id === item.work.assessmentId)?.title}</p>
+                    <p className="text-sm text-muted-foreground">{item.count} to mark</p>
+                  </div>
                   <Button className="h-11" render={<Link href={`/teacher/marking/${item.work.id}`} />} nativeButton={false}>
                     Mark now
                   </Button>
@@ -62,24 +65,30 @@ export default function DashboardPage() {
           <CardHeader>
             <CardTitle>Recordings waiting</CardTitle>
           </CardHeader>
-          <CardContent className="text-sm">
-            {recordings.length === 0 ? "No recordings waiting." : `${recordings.length} waiting. The oldest is deleted in ${recordings[0]?.daysLeft} days.`}
+          <CardContent>
+            {recordings.length === 0 ? <p className="text-sm text-muted-foreground">No recordings waiting.</p> : (
+              <div>
+                <p className="text-xl font-medium tabular-nums">{recordings.length} waiting</p>
+                <p className="text-sm text-muted-foreground">Oldest deleted in {recordings[0]?.daysLeft} days</p>
+              </div>
+            )}
           </CardContent>
         </Card>
         <Card>
           <CardHeader>
             <CardTitle>Due this week</CardTitle>
           </CardHeader>
-          <CardContent className="flex flex-col gap-2 text-sm">
-            {assignments.length === 0 ? <p>No work due this week.</p> : null}
+          <CardContent className="flex flex-col gap-3">
+            {assignments.length === 0 ? <p className="text-sm text-muted-foreground">No work due this week.</p> : null}
             {assignments.map((work) => {
               const handed = teacher.data.submissions.filter((item) => item.assignmentId === work.id && item.status !== "Not started").length
               const total = work.studentIds.length
               const room = teacher.data.classes.find((item) => item.id === work.classId)
               return (
-                <p key={work.id}>
-                  {teacher.data.assessments.find((item) => item.id === work.assessmentId)?.title}, {room?.name}, due {formatDay(work.dueAt)}. {handed} of {total} handed in.
-                </p>
+                <div key={work.id}>
+                  <p className="font-heading">{teacher.data.assessments.find((item) => item.id === work.assessmentId)?.title}</p>
+                  <p className="text-sm text-muted-foreground">{room?.name} · due {formatDay(work.dueAt)} · {handed} of {total} handed in</p>
+                </div>
               )
             })}
           </CardContent>
@@ -88,14 +97,17 @@ export default function DashboardPage() {
           <CardHeader>
             <CardTitle>Focus points</CardTitle>
           </CardHeader>
-          <CardContent className="flex flex-col gap-2 text-sm">
-            {focus.length === 0 ? <p>No open focus points.</p> : null}
+          <CardContent className="flex flex-col gap-3">
+            {focus.length === 0 ? <p className="text-sm text-muted-foreground">No open focus points.</p> : null}
             {focus.map((item) => {
               const path = subtopicPath(teacher.data, item.subtopicId)
               const room = teacher.data.classes.find((entry) => entry.id === item.classId)
               return (
                 <div key={item.id} className="flex items-center justify-between gap-2">
-                  <span>{item.kind === "Class" ? "Reteach?" : item.kind} {path.subtopic?.name} · {room?.name}</span>
+                  <div>
+                    <p className="font-heading">{path.subtopic?.name}</p>
+                    <p className="text-sm text-muted-foreground">{item.kind === "Class" ? "Reteach?" : item.kind} · {room?.name}</p>
+                  </div>
                   <Button variant="outline" className="h-11" render={<Link href={`/teacher/classes/${item.classId}?tab=heatmap`} />} nativeButton={false}>Open</Button>
                 </div>
               )
@@ -115,10 +127,13 @@ export default function DashboardPage() {
               const filled = Math.round((earned / target) * 36)
               return (
                 <div key={room.id} className="flex flex-col gap-2">
-                  <p>{room.name}: {earned} of {target} XP</p>
+                  <div>
+                    <p className="font-heading">{room.name}</p>
+                    <p className="text-sm text-muted-foreground">{earned} of {target} XP</p>
+                  </div>
                   <div className="grid w-fit grid-cols-12 gap-0.5">
                     {Array.from({ length: 36 }, (_, index) => (
-                      <span key={index} className={index < filled ? "size-3 bg-primary" : "size-3 bg-muted"} />
+                      <span key={index} className={index < filled ? "size-3 bg-accent transition-colors duration-200 ease-(--ease-out)" : "size-3 bg-muted transition-colors duration-200 ease-(--ease-out)"} />
                     ))}
                   </div>
                 </div>

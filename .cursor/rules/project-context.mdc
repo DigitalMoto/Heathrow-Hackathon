@@ -44,15 +44,17 @@ In the repo now:
 
 ```
 app/login, app/signup, app/accept-invite, app/teacher   staff UI
+app/student                                             student PWA, in-memory
 lib/teacher/store.tsx                                   in-memory dummy school, not Supabase yet
+lib/student/store.tsx, lib/student/engine.ts            student session, XP, Next up
 components/ui/                                          shadcn (base-lyra)
 lib/supabase/env.ts, server.ts, admin.ts
 spec/ tickets/ research/ product-overview/
 ```
 
-The teacher app reads and writes `TeacherProvider` state only. Supabase clients exist but no screen calls them yet.
+The teacher app reads and writes `TeacherProvider` state only. The student app reads and writes `StudentProvider` state, cloned from the same demo school. Supabase clients exist but no screen calls them yet.
 
-Specified in `spec/06-architecture.md`, not built yet: `app/student`, `app/teacher`, `app/api/v1`, `lib/{db,events,learning,gamification,auth}`, `scripts/{worker,scheduler,seed}.ts`. Browser talks only to Next.js. Live updates are SSE (`GET /api/v1/live`), not Supabase Realtime.
+Specified in `spec/06-architecture.md`, not built yet: `app/api/v1`, `lib/{db,events,learning,gamification,auth}`, `scripts/{worker,scheduler,seed}.ts`. Browser talks only to Next.js. Live updates are SSE (`GET /api/v1/live`), not Supabase Realtime. The student boards and class screen move on a timer in memory until that exists.
 
 ### Data flow
 

@@ -22,10 +22,10 @@ export default function NotificationsPage() {
             <Link
               key={item.id}
               href={item.href}
-              className="flex flex-col gap-1 border p-3 text-sm"
+              className="pressable card-interactive flex flex-col gap-0.5 border border-transparent bg-card p-3 elevation"
               onClick={() => teacher.markNotification(item.id)}
             >
-              <span>{item.text}</span>
+              <span className={item.read ? "text-sm text-muted-foreground" : "text-sm font-medium"}>{item.text}</span>
               <span className="text-xs text-muted-foreground">{formatWhen(item.at)}{item.read ? "" : " · Unread"}{item.email ? " · Email" : ""}</span>
             </Link>
           ))}

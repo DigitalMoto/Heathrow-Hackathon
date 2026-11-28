@@ -304,7 +304,7 @@ function SchemeTab({ classId }: { classId: string }) {
           {subject.topics.map((topic) => (
             <div key={topic.id} className="flex flex-col gap-2 border p-3">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-sm">{topic.name}</p>
+                <p className="font-medium">{topic.name}</p>
                 <Button variant="outline" className="h-11" onClick={() => {
                   topic.subtopics.forEach((item) => teacher.saveSubtopicOpen(classId, item.id, true))
                   toast.success(`Opened ${topic.name}`)

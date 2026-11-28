@@ -71,8 +71,8 @@ export default function StudentPage() {
                     const exception = teacher.data.exceptions.find((entry) => entry.studentId === student.id && entry.subtopicId === item.id)
                     return (
                       <div key={item.id} className="flex flex-wrap items-center gap-2 text-sm">
-                        <span>{item.name}</span>
-                        <span>{row ? `${Math.round(row.mastery)}` : "Not started"}</span>
+                        <span className="font-medium">{item.name}</span>
+                        <span className="text-muted-foreground">{row ? `${Math.round(row.mastery)}` : "Not started"}</span>
                         {row?.struggling ? <Badge>Struggling</Badge> : null}
                         {row?.reviewDue ? <Badge>Review due</Badge> : null}
                         {row?.exempt ? <Badge>Exempt</Badge> : null}
@@ -117,13 +117,11 @@ export default function StudentPage() {
           </FieldGroup>
           <div className="mt-4 flex flex-col gap-2">
             {focus.map((item) => (
-              <div key={item.id} className="flex flex-wrap items-center gap-2 border p-3 text-sm">
-                <span>{teacher.data.subtopics.find((entry) => entry.id === item.subtopicId)?.name}</span>
-                <Badge>{item.kind}</Badge>
-                <span>{staffName(teacher.data, item.madeBy)}</span>
-                <span>{formatDay(item.openedAt)}</span>
-                <span>{item.status}</span>
-                {item.pinned ? <Badge>Pinned</Badge> : null}
+              <div key={item.id} className="flex flex-col gap-3 border p-3">
+                <div>
+                  <p className="font-medium">{teacher.data.subtopics.find((entry) => entry.id === item.subtopicId)?.name}</p>
+                  <p className="text-sm text-muted-foreground">{item.kind} · {staffName(teacher.data, item.madeBy)} · {formatDay(item.openedAt)} · {item.status}{item.pinned ? " · Pinned" : ""}</p>
+                </div>
                 <Button variant="outline" className="h-11" onClick={() => teacher.updateFocus(item.id, { pinned: !item.pinned })}>{item.pinned ? "Unpin" : "Pin"}</Button>
                 <Button variant="outline" className="h-11" onClick={() => teacher.updateFocus(item.id, { status: "Resolved" })}>Resolve</Button>
                 <Button variant="outline" className="h-11" onClick={() => teacher.updateFocus(item.id, { status: "Removed" })}>Remove</Button>
@@ -133,19 +131,27 @@ export default function StudentPage() {
           </div>
         </TabsContent>
         <TabsContent value="work">
-          <div className="flex flex-col gap-2 text-sm">
+          <div className="flex flex-col gap-3">
             {work.map((item) => {
               const submission = teacher.data.submissions.find((entry) => entry.assignmentId === item.id && entry.studentId === student.id)
               const title = teacher.data.assessments.find((entry) => entry.id === item.assessmentId)?.title
-              return <p key={item.id}>{title} · {submission?.status ?? "Not started"}{submission?.late ? " · Late" : ""}</p>
+              return (
+                <div key={item.id}>
+                  <p className="font-medium">{title}</p>
+                  <p className="text-sm text-muted-foreground">{submission?.status ?? "Not started"}{submission?.late ? " · Late" : ""}</p>
+                </div>
+              )
             })}
           </div>
         </TabsContent>
         <TabsContent value="recitation">
-          <div className="flex flex-col gap-2 text-sm">
-            {marks.length === 0 ? <p>No hifz marks yet.</p> : null}
+          <div className="flex flex-col gap-3">
+            {marks.length === 0 ? <p className="text-sm text-muted-foreground">No hifz marks yet.</p> : null}
             {marks.map((item) => (
-              <p key={item.id}>{formatDay(item.at)} · {item.part} · {item.portion} · {ratingWord(item.rating)} · {item.source}</p>
+              <div key={item.id}>
+                <p className="font-medium">{item.part}</p>
+                <p className="text-sm text-muted-foreground">{formatDay(item.at)} · {item.portion} · {ratingWord(item.rating)} · {item.source}</p>
+              </div>
             ))}
             {plan ? <p>Plan: {plan.unit}, new lesson {plan.newLessonSize}, recent {plan.recentWindow}, old {plan.oldCycle}.</p> : null}
           </div>
