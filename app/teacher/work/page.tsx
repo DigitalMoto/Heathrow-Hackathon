@@ -63,14 +63,14 @@ export default function WorkListPage() {
       {rows.length === 0 ? <EmptyState title="No work set yet." action={<Button className="h-11" onClick={() => setOpen(true)}>Set work</Button>} /> : (
         <>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <StatTile label="Live now" value={live} tone="bg-emerald/10 text-emerald" icon={RadioIcon} />
-            <StatTile label="To mark" value={toMark} tone="bg-ruby/10 text-ruby" icon={ClipboardCheckIcon} />
-            <StatTile label="Past due" value={past} tone="bg-gold-soft text-gold-ink" icon={ClockIcon} />
+            <StatTile label="Live now" value={live} tone="bg-cobalt/10 text-cobalt" icon={RadioIcon} />
+            <StatTile label="To mark" value={toMark} tone="bg-coral/10 text-coral" icon={ClipboardCheckIcon} />
+            <StatTile label="Past due" value={past} tone="bg-saffron-soft text-saffron-ink" icon={ClockIcon} />
             <StatTile
               label="Handed in"
               value={`${totalAll ? Math.round((handedAll / totalAll) * 100) : 0}%`}
               detail={`${handedAll} of ${totalAll}`}
-              tone="bg-lapis/10 text-lapis"
+              tone="bg-plum/10 text-plum"
               icon={InboxIcon}
             />
           </div>
@@ -111,7 +111,7 @@ export default function WorkListPage() {
                     <div className="flex items-center gap-3">
                       <KindTile kind={assessment?.kind} />
                       <div className="min-w-0">
-                        <Link className="font-semibold hover:text-emerald" href={`/teacher/work/${work.id}`}>
+                        <Link className="font-semibold hover:text-cobalt" href={`/teacher/work/${work.id}`}>
                           {assessment?.title}
                         </Link>
                         <p className="text-xs text-muted-foreground">
@@ -122,7 +122,7 @@ export default function WorkListPage() {
                   </TableCell>
                   <TableCell>
                     <span className="inline-flex items-center gap-2">
-                      <span className="inline-flex size-7 items-center justify-center rounded-lg bg-secondary text-[11px] font-bold text-emerald">
+                      <span className="inline-flex size-7 items-center justify-center rounded-lg bg-secondary text-[11px] font-bold text-cobalt">
                         {(room?.name ?? "").slice(0, 2)}
                       </span>
                       <span className="text-sm">{whole ? room?.name : `${work.studentIds.length} students`}</span>
@@ -138,7 +138,7 @@ export default function WorkListPage() {
                     <span className="inline-flex flex-wrap items-center gap-1.5">
                       <StatusBadge status={work.status} />
                       {waiting ? (
-                        <span className="inline-flex rounded-full bg-ruby px-2.5 py-1 text-xs font-semibold text-white">{waiting} to mark</span>
+                        <span className="inline-flex rounded-full bg-coral px-2.5 py-1 text-xs font-semibold text-white">{waiting} to mark</span>
                       ) : null}
                     </span>
                   </TableCell>

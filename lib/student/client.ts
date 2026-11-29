@@ -72,10 +72,19 @@ export async function studentLogout() {
   })
 }
 
+/** An API failure that carries the HTTP status, so callers can tell "signed out" (401) from a network blip. */
+export class StudentApiError extends Error {
+  status: number
+  constructor(message: string, status: number) {
+    super(message)
+    this.status = status
+  }
+}
+
 export async function fetchBootstrap(): Promise<StudentBootstrap> {
   const response = await fetch("/api/v1/bootstrap", { credentials: "include" })
   const json = (await response.json()) as { error?: string } & StudentBootstrap
-  if (!response.ok) throw new Error(json.error ?? "Could not load your data.")
+  if (!response.ok) throw new StudentApiError(json.error ?? "Could not load your data.", response.status)
   return json
 }
 

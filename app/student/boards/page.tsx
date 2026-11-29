@@ -186,16 +186,16 @@ function Board({
         const self = row.studentId === selfId
         const medal =
           row.rank === 1
-            ? "bg-gradient-to-br from-[#f3cf5c] to-[#c9921a] text-[#4a3200] shadow-[0_2px_8px_-1px_rgba(217,165,33,0.6)]"
+            ? "bg-saffron text-[#4a3200]"
             : row.rank === 2
-              ? "bg-gradient-to-br from-[#eef1f4] to-[#a9b3bd] text-[#2f3a44]"
+              ? "bg-[#C9D1DC] text-[#2f3a44]"
               : row.rank === 3
-                ? "bg-gradient-to-br from-[#efc29a] to-[#b46e35] text-[#3f2210]"
+                ? "bg-[#E0A275] text-[#3f2210]"
                 : "bg-muted text-muted-foreground"
         return (
           <li
             key={row.studentId}
-            className={`flex min-h-14 items-center justify-between gap-3 rounded-xl border px-4 py-2.5 elevation ${rise ? "student-rise" : ""} ${self ? "border-emerald/40 bg-secondary ring-2 ring-emerald/20" : "border-transparent bg-card"}`}
+            className={`flex min-h-14 items-center justify-between gap-3 rounded-xl border px-4 py-2.5 elevation ${rise ? "student-rise" : ""} ${self ? "border-cobalt/40 bg-secondary ring-2 ring-cobalt/20" : "border-transparent bg-card"}`}
             style={rise ? { animationDelay: `${index * 40}ms` } : undefined}
           >
             <span className="flex min-w-0 items-center gap-3">
@@ -212,13 +212,13 @@ function Board({
                 {row.name}
               </span>
               {self ? (
-                <span className="rounded-full bg-emerald px-2 py-0.5 font-sans text-xs font-semibold text-white">
+                <span className="rounded-full bg-cobalt px-2 py-0.5 font-sans text-xs font-semibold text-white">
                   You
                 </span>
               ) : null}
             </span>
             <span
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-sans text-sm font-semibold tabular-nums ${row.rank <= 3 ? "bg-gold-soft text-gold-ink" : "text-secondary-foreground"}`}
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-sans text-sm font-semibold tabular-nums ${row.rank <= 3 ? "bg-saffron-soft text-saffron-ink" : "text-secondary-foreground"}`}
             >
               <ZapIcon className="size-3.5" aria-hidden />
               {row.xp} XP

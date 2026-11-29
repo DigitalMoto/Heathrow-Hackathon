@@ -27,7 +27,7 @@ const naskh = Noto_Naskh_Arabic({
 
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: "#f7f3ea",
+  themeColor: "#F6F7FB",
 }
 
 export const metadata: Metadata = {

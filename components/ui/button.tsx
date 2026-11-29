@@ -3,18 +3,17 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-xl border border-transparent bg-clip-padding text-sm font-semibold whitespace-nowrap outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-gold/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-xl border border-transparent bg-clip-padding text-sm font-semibold whitespace-nowrap outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-saffron/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default:
-          "bg-gradient-to-b from-[#0f8169] to-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_12px_-4px_rgba(11,107,87,0.6)] hover:-translate-y-px hover:from-primary hover:to-emerald-deep hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_8px_18px_-6px_rgba(11,107,87,0.65)]",
+        default: "bg-primary text-primary-foreground hover:bg-[#1C3A9E]",
         outline:
-          "border-border bg-card text-emerald-deep shadow-xs hover:border-emerald/40 hover:bg-secondary hover:text-emerald aria-expanded:bg-secondary aria-expanded:text-emerald dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+          "border-border bg-card text-cobalt-deep hover:border-cobalt/40 hover:bg-secondary hover:text-cobalt aria-expanded:bg-secondary aria-expanded:text-cobalt dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
-          "bg-secondary text-emerald hover:bg-emerald/15 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "bg-secondary text-cobalt hover:bg-cobalt/15 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:
-          "hover:bg-secondary hover:text-emerald aria-expanded:bg-secondary aria-expanded:text-emerald dark:hover:bg-muted/50",
+          "hover:bg-secondary hover:text-cobalt aria-expanded:bg-secondary aria-expanded:text-cobalt dark:hover:bg-muted/50",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",

@@ -74,10 +74,9 @@ function ClassPage() {
   return (
     <div className="flex flex-col gap-4">
       <section className="relative overflow-hidden rounded-2xl border border-border/70 bg-card p-5 elevation">
-        <div aria-hidden className="pattern-girih-light absolute inset-0" />
         <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-center gap-4">
-            <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-deep font-heading text-lg text-gold">
+            <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-cobalt-deep font-heading text-lg text-saffron">
               {room.name.slice(0, 2)}
             </span>
             <div className="min-w-0">
@@ -332,7 +331,7 @@ function SchemeTab({ classId }: { classId: string }) {
       <section className="flex flex-col gap-4 rounded-2xl border border-border/70 bg-card p-5 elevation">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-emerald/10 text-emerald">
+            <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt">
               <ListChecksIcon className="size-6" aria-hidden />
             </span>
             <div>
@@ -350,11 +349,11 @@ function SchemeTab({ classId }: { classId: string }) {
           </label>
         </div>
         <div className="h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Subtopics open">
-          <div className="h-full rounded-full bg-gradient-to-r from-emerald to-turquoise" style={{ width: `${Math.max(pct, openCount ? 2 : 0)}%` }} />
+          <div className="h-full rounded-full bg-turquoise" style={{ width: `${Math.max(pct, openCount ? 2 : 0)}%` }} />
         </div>
       </section>
       {openCount === 0 ? (
-        <p className="rounded-xl border border-dashed border-gold/60 bg-gold-soft/60 px-4 py-3 text-sm text-gold-ink">
+        <p className="rounded-xl border border-dashed border-saffron/60 bg-saffron-soft/60 px-4 py-3 text-sm text-saffron-ink">
           Nothing is open for Class {room?.name} yet. Open the topics you are teaching so students can practise them.
         </p>
       ) : null}
@@ -373,7 +372,7 @@ function SchemeTab({ classId }: { classId: string }) {
               </span>
               <span className="flex items-center gap-3">
                 <span className="hidden h-2 w-28 overflow-hidden rounded-full bg-muted sm:block" aria-hidden>
-                  <span className="block h-full rounded-full bg-emerald" style={{ width: `${subtopics.length ? (opened / subtopics.length) * 100 : 0}%` }} />
+                  <span className="block h-full rounded-full bg-cobalt" style={{ width: `${subtopics.length ? (opened / subtopics.length) * 100 : 0}%` }} />
                 </span>
                 <span className="text-sm font-semibold tabular-nums">
                   {opened} of {subtopics.length} open
@@ -391,7 +390,7 @@ function SchemeTab({ classId }: { classId: string }) {
                   <div key={topic.id} className="overflow-hidden rounded-xl border border-border/70">
                     <div className="flex items-center justify-between gap-3 bg-secondary/60 px-4 py-3">
                       <div className="min-w-0">
-                        <p className="truncate text-base font-semibold text-emerald-deep">{topic.name}</p>
+                        <p className="truncate text-base font-semibold text-cobalt-deep">{topic.name}</p>
                         <p className="text-xs text-muted-foreground tabular-nums">
                           {topicOpen} of {topic.subtopics.length} open
                         </p>
@@ -414,22 +413,22 @@ function SchemeTab({ classId }: { classId: string }) {
                         const exceptions = teacher.data.exceptions.filter((entry) => entry.subtopicId === item.id && studentsInClass(teacher, classId, entry.studentId))
                         const on = Boolean(row?.open)
                         return (
-                          <li key={item.id} className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5 ${on ? "bg-emerald/[0.04]" : ""}`}>
-                            <span className={`size-2.5 rounded-full ${on ? "bg-emerald ring-3 ring-emerald/15" : "bg-border"}`} aria-hidden />
+                          <li key={item.id} className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5 ${on ? "bg-cobalt/[0.04]" : ""}`}>
+                            <span className={`size-2.5 rounded-full ${on ? "bg-cobalt ring-3 ring-cobalt/15" : "bg-border"}`} aria-hidden />
                             <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
                               <span className={`text-sm ${on ? "font-semibold text-foreground" : "text-secondary-foreground"}`}>{item.name}</span>
                               {item.arabicName ? (
-                                <span lang="ar" dir="rtl" className="font-arabic text-base text-emerald">
+                                <span lang="ar" dir="rtl" className="font-arabic text-base text-cobalt">
                                   {item.arabicName}
                                 </span>
                               ) : null}
                               {on && row?.openedAt ? <span className="text-xs text-muted-foreground">Opened {formatDay(row.openedAt)}</span> : null}
                               {exceptions.length ? (
-                                <span className="rounded-full bg-gold-soft px-2 py-0.5 text-xs font-semibold text-gold-ink">Exceptions ({exceptions.length})</span>
+                                <span className="rounded-full bg-saffron-soft px-2 py-0.5 text-xs font-semibold text-saffron-ink">Exceptions ({exceptions.length})</span>
                               ) : null}
                             </div>
                             <div className="flex items-center gap-2.5">
-                              <span className={`hidden w-12 text-right text-xs font-semibold sm:inline ${on ? "text-emerald" : "text-muted-foreground"}`}>
+                              <span className={`hidden w-12 text-right text-xs font-semibold sm:inline ${on ? "text-cobalt" : "text-muted-foreground"}`}>
                                 {on ? "Open" : "Closed"}
                               </span>
                               <Switch

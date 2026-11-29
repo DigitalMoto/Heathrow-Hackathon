@@ -254,10 +254,10 @@ export function BandPill({ word }: { word: string }) {
       variant={strong ? "default" : muted ? "outline" : "secondary"}
       className={
         strong
-          ? "bg-gold-soft text-gold-ink"
+          ? "bg-saffron-soft text-saffron-ink"
           : muted
             ? "text-muted-foreground"
-            : "bg-emerald/10 text-emerald"
+            : "bg-cobalt/10 text-cobalt"
       }
     >
       {word}
@@ -343,9 +343,9 @@ export function Stars({ count, dim }: { count: number; dim?: boolean }) {
             <path
               d="M8 1.6 9.7 6.2 14.6 6.5 10.9 9.5 12.1 14.4 8 11.8 3.9 14.4 5.1 9.5 1.4 6.5 6.3 6.2 Z"
               fill={
-                lit ? (dim ? "oklch(0.78 0.14 85 / 0.4)" : "#eda100") : "none"
+                lit ? (dim ? "oklch(0.78 0.14 85 / 0.4)" : "#F6B800") : "none"
               }
-              stroke={lit && !dim ? "#8a5d00" : "#898781"}
+              stroke={lit && !dim ? "#9A7400" : "#A3ABBF"}
               strokeWidth="1.5"
             />
           </svg>
@@ -378,7 +378,7 @@ export function LevelRing({
         cx="18"
         cy="18"
         r="15"
-        fill="var(--gold-soft)"
+        fill="var(--saffron-soft)"
         stroke="var(--muted)"
         strokeWidth="3.5"
       />
@@ -388,7 +388,7 @@ export function LevelRing({
         cy="18"
         r="15"
         fill="none"
-        stroke="var(--gold)"
+        stroke="var(--saffron)"
         strokeWidth="3.5"
         pathLength={100}
         strokeDasharray="100"
@@ -400,7 +400,7 @@ export function LevelRing({
         x="18"
         y="21.5"
         textAnchor="middle"
-        className="fill-gold-ink"
+        className="fill-saffron-ink"
         style={{ fontSize: 11, fontWeight: 700 }}
       >
         {level}
@@ -427,29 +427,29 @@ export function EightStar({ className }: { className?: string }) {
 }
 
 const subjectTones: Record<string, string> = {
-  tajweed: "bg-emerald/10 text-emerald",
-  quran: "bg-gold-soft text-gold-ink",
-  "qur'an": "bg-gold-soft text-gold-ink",
-  hifz: "bg-gold-soft text-gold-ink",
-  fiqh: "bg-lapis/10 text-lapis",
-  aqeedah: "bg-ruby/10 text-ruby",
+  tajweed: "bg-cobalt/10 text-cobalt",
+  quran: "bg-saffron-soft text-saffron-ink",
+  "qur'an": "bg-saffron-soft text-saffron-ink",
+  hifz: "bg-saffron-soft text-saffron-ink",
+  fiqh: "bg-plum/10 text-plum",
+  aqeedah: "bg-coral/10 text-coral",
   seerah: "bg-turquoise/15 text-[#0b6f67]",
-  hadith: "bg-ruby/10 text-ruby",
+  hadith: "bg-coral/10 text-coral",
   arabic: "bg-turquoise/15 text-[#0b6f67]",
 }
 
 export function subjectTone(subject: string) {
   return (
-    subjectTones[subject.trim().toLowerCase()] ?? "bg-emerald/10 text-emerald"
+    subjectTones[subject.trim().toLowerCase()] ?? "bg-cobalt/10 text-cobalt"
   )
 }
 
-// Rosette order: the centre lights first in gold, then rings of emerald, turquoise and lapis, like a zellige medallion.
+// Rosette order: the centre lights first in saffron, then rings of cobalt, turquoise and plum, like a zellige medallion.
 const ringColours = [
-  "var(--gold)",
-  "var(--emerald)",
+  "var(--saffron)",
+  "var(--cobalt)",
   "var(--turquoise)",
-  "var(--lapis)",
+  "var(--plum)",
 ]
 
 export function Mosaic({ lit, compact }: { lit: number; compact?: boolean }) {
@@ -563,9 +563,9 @@ export function dueState(dueAt: string, now: number) {
 }
 
 const dueTones = {
-  late: { box: "bg-ruby/[0.07] ring-1 ring-ruby/20", strip: "bg-ruby", text: "text-ruby" },
-  soon: { box: "bg-gold-soft/70 ring-1 ring-gold/30", strip: "bg-gold", text: "text-gold-ink" },
-  calm: { box: "bg-secondary/70 ring-1 ring-emerald/15", strip: "bg-emerald", text: "text-emerald" },
+  late: { box: "bg-coral/[0.07] ring-1 ring-coral/20", strip: "bg-coral", text: "text-coral" },
+  soon: { box: "bg-saffron-soft/70 ring-1 ring-saffron/30", strip: "bg-saffron", text: "text-saffron-ink" },
+  calm: { box: "bg-secondary/70 ring-1 ring-cobalt/15", strip: "bg-cobalt", text: "text-cobalt" },
   done: { box: "bg-muted/60 ring-1 ring-border", strip: "bg-secondary-foreground", text: "text-secondary-foreground" },
 }
 
@@ -580,7 +580,7 @@ export function DueBlock({ dueAt, now, done }: { dueAt: string; now: number; don
   const time = new Intl.DateTimeFormat("en-GB", { timeZone: LONDON, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(due)
   return (
     <div className={cn("flex items-center gap-3 rounded-xl p-2 pe-3", tone.box)}>
-      <span className="flex w-12 shrink-0 flex-col overflow-hidden rounded-lg bg-white text-center shadow-[0_1px_2px_rgba(0,0,0,0.08)] ring-1 ring-black/5" aria-hidden>
+      <span className="flex w-12 shrink-0 flex-col overflow-hidden rounded-lg bg-white text-center ring-1 ring-black/5" aria-hidden>
         <span className={cn("py-0.5 text-[10px] font-bold tracking-wider text-white uppercase", tone.strip)}>{month}</span>
         <span className="py-1 font-heading text-xl leading-none text-foreground tabular-nums">{day}</span>
       </span>
@@ -592,7 +592,7 @@ export function DueBlock({ dueAt, now, done }: { dueAt: string; now: number; don
         </p>
       </div>
       {!done && state.late ? (
-        <span className="ms-auto hidden shrink-0 rounded-full bg-white/85 px-2 py-0.5 text-[11px] font-semibold text-ruby sm:inline">Still counts</span>
+        <span className="ms-auto hidden shrink-0 rounded-full bg-white/85 px-2 py-0.5 text-[11px] font-semibold text-coral sm:inline">Still counts</span>
       ) : null}
     </div>
   )
@@ -633,7 +633,7 @@ export function NextCards({
             key={card.key}
             className={cn(
               "relative flex flex-col gap-8 overflow-hidden p-5",
-              primary && "ring-2 ring-gold/60"
+              primary && "ring-2 ring-saffron/60"
             )}
           >
             {primary ? (
@@ -644,8 +644,8 @@ export function NextCards({
             ) : null}
             <div className="flex flex-col gap-6">
               {primary ? (
-                <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-gold-soft px-2.5 py-1 text-xs font-semibold tracking-wide text-gold-ink uppercase">
-                  <EightStar className="size-3 text-gold" />
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-saffron-soft px-2.5 py-1 text-xs font-semibold tracking-wide text-saffron-ink uppercase">
+                  <EightStar className="size-3 text-saffron" />
                   Up next
                 </span>
               ) : null}

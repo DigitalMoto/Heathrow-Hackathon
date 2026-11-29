@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/student",
     scope: "/student/",
     display: "standalone",
-    background_color: "#f7f7f5",
-    theme_color: "#f7f7f5",
+    background_color: "#F6F7FB",
+    theme_color: "#F6F7FB",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
     ],

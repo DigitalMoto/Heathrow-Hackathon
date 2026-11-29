@@ -15,11 +15,11 @@ export function AuthFrame({
   return (
     <div className="flex min-h-svh flex-col bg-background lg:grid lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
       <ArabicBackdrop />
-      <div className="flex flex-1 items-center justify-center pattern-girih-light">
+      <div className="flex flex-1 items-center justify-center">
         <main className="flex w-full max-w-md flex-col gap-7 px-4 py-10 sm:px-6 lg:py-14">
           <div className="student-rise">
             <Logo href="/" />
-            <h1 className="mt-6 font-heading text-[2rem] leading-none text-emerald-deep">
+            <h1 className="mt-6 font-heading text-[2rem] leading-none text-cobalt-deep">
               {title}
             </h1>
             {subtitle ? (
@@ -27,7 +27,7 @@ export function AuthFrame({
             ) : null}
             <span
               aria-hidden
-              className="mt-4 block h-0.5 w-12 rounded-full bg-gold"
+              className="mt-4 block h-0.5 w-12 rounded-full bg-saffron"
             />
           </div>
           {children}

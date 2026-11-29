@@ -13,6 +13,7 @@ import {
   studentLogin,
   studentLogout,
   type StudentBootstrap,
+  StudentApiError,
 } from "@/lib/student/client"
 import {
   levelOf,
@@ -277,9 +278,11 @@ export function StudentProvider({ children }: { children: React.ReactNode }) {
         applyBootstrap(boot)
         setSynced(true)
       })
-      .catch(() => {
+      .catch((error) => {
         if (cancelled) return
-        writeSession(null)
+        // Only a rejected session signs the student out. A refresh or link opened while this
+        // request is in flight aborts it, and a brief network drop fails it; neither should log out.
+        if (error instanceof StudentApiError && error.status === 401) writeSession(null)
         setSynced(true)
       })
     return () => {

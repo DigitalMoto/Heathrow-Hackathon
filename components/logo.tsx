@@ -9,9 +9,9 @@ const heights = {
 } as const
 
 // The source PNG is brown. We use it as a mask and paint it in the brand jewel
-// colours: a gold mark over an emerald wordmark.
+// colours: a saffron mark over an cobalt wordmark.
 const paint: React.CSSProperties = {
-  background: "linear-gradient(180deg, var(--gold) 0%, #c48d14 46%, var(--emerald) 60%, var(--emerald-deep) 100%)",
+  background: "linear-gradient(180deg, var(--saffron) 0 50%, var(--cobalt-deep) 56% 100%)",
   WebkitMaskImage: "url(/sabaq-logo2.png)",
   maskImage: "url(/sabaq-logo2.png)",
   WebkitMaskSize: "contain",

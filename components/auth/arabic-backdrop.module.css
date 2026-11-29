@@ -79,12 +79,11 @@
 
 .iqra {
   overflow: visible;
-  filter: drop-shadow(0 0 18px rgba(217, 165, 33, 0.35));
 }
 
 .iqraText {
-  fill: rgba(217, 165, 33, 0);
-  stroke: var(--gold);
+  fill: rgba(246, 184, 0, 0);
+  stroke: var(--saffron);
   stroke-width: 1.6;
   stroke-linejoin: round;
   stroke-dasharray: 2400;
@@ -102,7 +101,7 @@
 
 @keyframes fillIn {
   to {
-    fill: var(--gold);
+    fill: var(--saffron);
     stroke-width: 0.6;
   }
 }
@@ -136,7 +135,7 @@
   }
   .iqraText {
     animation: none;
-    fill: var(--gold);
+    fill: var(--saffron);
     stroke-dashoffset: 0;
     stroke-width: 0.6;
   }
