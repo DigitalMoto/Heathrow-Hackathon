@@ -5,9 +5,11 @@ import { useEffect, useMemo, useState } from "react"
 import { cn } from "cn"
 
 import { Pill } from "@/components/meta"
+import { CurriculumCourseMeta } from "@/components/teacher/curriculum-course-meta"
 import { CurriculumSubtopicPanel } from "@/components/teacher/curriculum-subtopic-panel"
 import { LessonBlocks } from "@/components/teacher/lesson-blocks"
 import { Button } from "@/components/ui/button"
+import { topicCurriculumLabel } from "@/lib/teacher/curriculum-labels"
 import { hasContent, subjectTree } from "@/lib/teacher/read"
 import { useTeacher } from "@/lib/teacher/store"
 
@@ -122,23 +124,27 @@ export default function CurriculumPage() {
           {(subject?.topics ?? []).length === 0 ? (
             <p className="text-sm">No topics in this subject yet.</p>
           ) : null}
-          {(subject?.topics ?? []).map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={cn(
-                "min-h-11 rounded-lg px-2 py-2 text-left text-sm transition-colors",
-                item.id === topicId ? "bg-muted font-medium" : "hover:bg-muted/60",
-              )}
-              onClick={() => {
-                setTopicId(item.id)
-                setSubtopicId(item.subtopics[0]?.id ?? "")
-                setPanelOpen(false)
-              }}
-            >
-              {item.name}
-            </button>
-          ))}
+          {(subject?.topics ?? []).map((item) => {
+            const label = topicCurriculumLabel(teacher.data, item.id)
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={cn(
+                  "min-h-11 rounded-lg px-2 py-2 text-left text-sm transition-colors",
+                  item.id === topicId ? "bg-muted font-medium" : "hover:bg-muted/60",
+                )}
+                onClick={() => {
+                  setTopicId(item.id)
+                  setSubtopicId(item.subtopics[0]?.id ?? "")
+                  setPanelOpen(false)
+                }}
+              >
+                <span className="block leading-snug">{item.name}</span>
+                <CurriculumCourseMeta label={label} className="mt-1.5" />
+              </button>
+            )
+          })}
         </Column>
         <Column title="Subtopics">
           {subtopics.map((item) => {

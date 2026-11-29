@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react"
 import { XIcon } from "lucide-react"
 
+import { CurriculumCourseMeta } from "@/components/teacher/curriculum-course-meta"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Field, FieldLabel } from "@/components/ui/field"
@@ -15,6 +16,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover"
+import { topicCurriculumLabel } from "@/lib/teacher/curriculum-labels"
 import { subjectTree, subtopicPath } from "@/lib/teacher/read"
 import { useTeacher } from "@/lib/teacher/store"
 
@@ -36,6 +38,7 @@ export function SubtopicTagField({ value, onChange, max = 3, disabled }: Props) 
       subject.topics.flatMap((topic) =>
         topic.subtopics.map((subtopic) => ({
           id: subtopic.id,
+          topicId: topic.id,
           name: subtopic.name,
           path: `${subject.name} · ${topic.name}`,
         })),
@@ -79,6 +82,7 @@ export function SubtopicTagField({ value, onChange, max = 3, disabled }: Props) 
             const path = subtopicPath(teacher.data, id)
             const name = path.subtopic?.name ?? id
             const crumb = [path.subject?.name, path.topic?.name].filter(Boolean).join(" · ")
+            const audience = path.topic ? topicCurriculumLabel(teacher.data, path.topic.id) : null
             return (
               <Badge
                 key={id}
@@ -88,6 +92,7 @@ export function SubtopicTagField({ value, onChange, max = 3, disabled }: Props) 
                 <span className="flex min-w-0 flex-col gap-0.5">
                   <span className="text-sm leading-snug">{name}</span>
                   {crumb ? <span className="text-xs font-normal text-muted-foreground">{crumb}</span> : null}
+                  <CurriculumCourseMeta label={audience} className="mt-0.5" />
                 </span>
                 {disabled ? null : (
                   <button
@@ -138,6 +143,10 @@ export function SubtopicTagField({ value, onChange, max = 3, disabled }: Props) 
                         >
                           <span className="font-medium">{item.name}</span>
                           <span className="text-xs text-muted-foreground">{item.path}</span>
+                          <CurriculumCourseMeta
+                            label={topicCurriculumLabel(teacher.data, item.topicId)}
+                            className="mt-0.5"
+                          />
                         </button>
                       </li>
                     )
