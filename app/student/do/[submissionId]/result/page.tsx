@@ -4,7 +4,7 @@ import { useParams } from "next/navigation"
 import { useEffect } from "react"
 
 import { Pill } from "@/components/meta"
-import { CardAction, CardFact, CardTitle, CountUp, Stars, Surface } from "@/components/student/bits"
+import { CardAction, CardFact, CardTitle, CountUp, EightStar, Stars, Surface } from "@/components/student/bits"
 import { levelOf, scoreOf, starCount, studentWord } from "@/lib/student/engine"
 import { bandOfMean } from "@/lib/teacher/format"
 import { studentProgress } from "@/lib/teacher/read"
@@ -77,13 +77,31 @@ export default function ResultPage() {
         />
         {submission.late ? <p className="text-sm text-secondary-foreground">This was late. Late work still counts.</p> : null}
       </Surface>
-      <div className="flex flex-col gap-0.5">
-        {total === 0 && student.profile.todayXp >= 150 ? <p className="text-sm text-muted-foreground">Daily XP cap reached. This still counts for your stars.</p> : <CountUp to={total} calm={calm} />}
-        {lines.map((line) => (
-          <p key={line.label} className="font-sans text-sm text-secondary-foreground tabular-nums">{line.label} +{line.amount}</p>
-        ))}
+      <div className="relative flex flex-col items-center gap-1 overflow-hidden rounded-2xl bg-gold-soft px-5 py-6 text-center elevation">
+        {total > 0 && !calm ? <Burst /> : null}
+        {total === 0 && student.profile.todayXp >= 150 ? (
+          <p className="text-sm text-gold-ink">Daily XP cap reached. This still counts for your stars.</p>
+        ) : (
+          <p className="relative font-heading text-4xl text-gold-ink">
+            <CountUp to={total} calm={calm} />
+          </p>
+        )}
+        {total > 0 ? <p className="relative text-sm font-medium text-gold-ink/80">MashaAllah, well done!</p> : null}
+        <div className="relative mt-2 flex flex-wrap justify-center gap-1.5">
+          {lines.map((line) => (
+            <span key={line.label} className="rounded-full bg-white/80 px-2.5 py-1 font-sans text-xs text-secondary-foreground tabular-nums">
+              {line.label} +{line.amount}
+            </span>
+          ))}
+        </div>
       </div>
-      {rose ? <p>You reached level {levelOf(student.profile.totalXp)}.</p> : null}
+      {rose ? (
+        <div className="relative flex items-center gap-3 overflow-hidden rounded-2xl bg-emerald-deep p-4 text-white elevation">
+          <div aria-hidden className="pattern-girih absolute inset-0" />
+          <EightStar className="relative size-10 shrink-0 text-gold" />
+          <p className="relative font-heading text-xl">You reached level {levelOf(student.profile.totalXp)}!</p>
+        </div>
+      ) : null}
       {reveal ? (
         <Surface className="px-4">
           {submission.items.map((item) => (
@@ -101,5 +119,22 @@ export default function ResultPage() {
       {submission.feedback ? <p>{submission.feedback}</p> : null}
       <CardAction href="/student">Back home</CardAction>
     </section>
+  )
+}
+
+function Burst() {
+  const colours = ["text-gold", "text-emerald", "text-turquoise", "text-lapis"]
+  return (
+    <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2">
+      {Array.from({ length: 14 }, (_, index) => (
+        <span
+          key={index}
+          className="burst-piece absolute -top-2 -left-2"
+          style={{ "--a": `${index * (360 / 14)}deg`, "--d": `${(index % 4) * 70}ms` } as React.CSSProperties}
+        >
+          <EightStar className={`size-4 ${colours[index % colours.length]}`} />
+        </span>
+      ))}
+    </div>
   )
 }

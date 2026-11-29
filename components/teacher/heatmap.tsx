@@ -2,8 +2,8 @@
 
 import Link from "next/link"
 import { useState } from "react"
+import { ArrowDownAZIcon, ArrowDownWideNarrowIcon, FlameIcon, RotateCcwIcon } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -23,6 +23,58 @@ import { useTeacher } from "@/lib/teacher/store"
 import type { Band } from "@/lib/teacher/types"
 
 type Column = { id: string; label: string; subtopicIds: string[]; drill?: string }
+
+const bands: Band[] = ["Not started", "Learning", "Practising", "Secure", "Mastered"]
+
+const HATCH = "repeating-linear-gradient(45deg, #ffffff, #ffffff 4px, #d8d0bd 4px, #d8d0bd 5px)"
+
+const avatarTones = [
+  "bg-emerald/10 text-emerald",
+  "bg-lapis/10 text-lapis",
+  "bg-gold-soft text-gold-ink",
+  "bg-turquoise/15 text-[#0b6f67]",
+  "bg-ruby/10 text-ruby",
+]
+
+function initials(name: string) {
+  const parts = name.trim().split(/\s+/)
+  return `${parts[0]?.[0] ?? ""}${parts[1]?.[0] ?? ""}`.toUpperCase()
+}
+
+/** Colour key for the band scale, plus the extra marks used on the heatmaps. */
+export function HeatLegend({ extras = true }: { extras?: boolean }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-secondary-foreground">
+      {bands.map((band) => (
+        <span key={band} className="inline-flex items-center gap-1.5">
+          <span
+            className="inline-block size-3.5 rounded-[4px]"
+            style={{ background: bandFill[band].fill, border: `1px solid ${bandFill[band].border ?? bandFill[band].fill}` }}
+          />
+          {band}
+        </span>
+      ))}
+      <span className="inline-flex items-center gap-1.5">
+        <span className="inline-flex items-center rounded-full bg-ruby px-1 py-0.5 text-white">
+          <RotateCcwIcon className="size-2.5" aria-hidden />
+        </span>
+        Reteach?
+      </span>
+      {extras ? (
+        <>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block size-2.5 rounded-full bg-ruby ring-2 ring-ruby/20" />
+            Struggling
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block size-3.5 rounded-[4px] border border-border" style={{ background: HATCH }} />
+            No content yet
+          </span>
+        </>
+      ) : null}
+    </div>
+  )
+}
 
 export function Heatmap({
   classId,
@@ -59,72 +111,102 @@ export function Heatmap({
   if (!columns.length) return <p className="text-sm">Nothing is open here yet. Open subtopics in the Scheme tab.</p>
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
         {breadcrumb}
-        <Button variant="outline" className="h-11" onClick={() => setSort(sort === "name" ? "low" : "name")}>
-          {sort === "name" ? "Sort: Name" : "Sort: Lowest first"}
-        </Button>
-        <Button variant="outline" className="h-11" onClick={() => setStrugglingOnly((value) => !value)}>
-          {strugglingOnly ? "Showing struggling" : "Show struggling only"}
-        </Button>
+        <div className="ms-auto flex flex-wrap gap-2">
+          <Button variant="outline" className="h-10" onClick={() => setSort(sort === "name" ? "low" : "name")}>
+            {sort === "name" ? <ArrowDownAZIcon data-icon="inline-start" /> : <ArrowDownWideNarrowIcon data-icon="inline-start" />}
+            {sort === "name" ? "Sort: Name" : "Sort: Lowest first"}
+          </Button>
+          <Button
+            variant={strugglingOnly ? "default" : "outline"}
+            className="h-10"
+            aria-pressed={strugglingOnly}
+            onClick={() => setStrugglingOnly((value) => !value)}
+          >
+            <FlameIcon data-icon="inline-start" />
+            {strugglingOnly ? "Showing struggling" : "Show struggling only"}
+          </Button>
+        </div>
       </div>
-      <div className="flex flex-wrap gap-2 text-xs">
-        {(["Not started", "Learning", "Practising", "Secure", "Mastered"] as Band[]).map((band) => (
-          <span key={band} className="inline-flex items-center gap-1">
-            <span className="inline-block size-4 rounded-sm border" style={{ background: bandFill[band].fill, borderColor: bandFill[band].border ?? bandFill[band].fill }} />
-            {band}
-          </span>
-        ))}
-      </div>
-      <div className="max-w-full overflow-auto rounded-xl border">
-        <div
-          className="grid w-max gap-0.5 p-2"
-          style={{ gridTemplateColumns: `160px repeat(${columns.length}, 44px)` }}
-        >
-          <div className="sticky left-0 z-10 bg-background" />
-          {columns.map((column) => {
-            const count = column.subtopicIds.length === 1 ? reteachCount(teacher.data, classId, column.subtopicIds[0]) : null
-            const nested = column.subtopicIds.filter((id) => reteachCount(teacher.data, classId, id).open).length
-            return (
-              <button
-                key={column.id}
-                type="button"
-                className="sticky top-0 z-10 flex h-16 flex-col items-center justify-end bg-background text-[10px]"
-                onClick={() => column.drill && onDrill(column.drill)}
-              >
-                <span className="max-w-11 truncate">{column.label}</span>
-                {count?.open ? <Badge>Reteach?</Badge> : null}
-                {!count && nested > 0 ? <Badge>Reteach? {nested}</Badge> : null}
-              </button>
-            )
-          })}
-          <div className="sticky left-0 bg-background text-xs">Class</div>
-          {columns.map((column) => {
-            const mean = classMean(teacher.data, classId, column.subtopicIds)
-            return <Cell key={`class-${column.id}`} band={mean == null ? "Not started" : mean >= 90 ? "Mastered" : mean >= 70 ? "Secure" : mean >= 40 ? "Practising" : "Learning"} mastery={mean} />
-          })}
-          {visible.map((student) => (
-            <div key={student.id} className="contents">
-              <div className="sticky left-0 flex items-center bg-background text-xs">{student.displayName}</div>
-              {columns.map((column) => {
-                const cell = cellBand(teacher.data, student.id, column.subtopicIds)
-                const missing = column.subtopicIds.every((id) => !hasContent(teacher.data, id))
-                return (
-                  <Cell
-                    key={`${student.id}-${column.id}`}
-                    band={cell.band}
-                    mastery={cell.mastery}
-                    struggling={cell.struggling}
-                    hatch={missing}
-                    exempt={cell.exempt}
-                    label={`${student.displayName}, ${column.label}, ${cell.band}${cell.mastery == null ? "" : `, ${cell.mastery}`}`}
-                    onOpen={() => setTrace({ studentId: student.id, column })}
-                  />
-                )
-              })}
+      <HeatLegend />
+      <div className="overflow-hidden rounded-2xl border border-border/70 bg-card elevation">
+        <div className="max-w-full overflow-auto">
+          <div
+            className="grid w-max gap-1 p-3"
+            style={{ gridTemplateColumns: `200px repeat(${columns.length}, 48px)` }}
+          >
+            <div className="sticky top-0 left-0 z-30 bg-card" />
+            {columns.map((column) => {
+              const count = column.subtopicIds.length === 1 ? reteachCount(teacher.data, classId, column.subtopicIds[0]) : null
+              const nested = column.subtopicIds.filter((id) => reteachCount(teacher.data, classId, id).open).length
+              const reteach = count?.open ? "" : !count && nested > 0 ? String(nested) : null
+              return (
+                <button
+                  key={column.id}
+                  type="button"
+                  title={column.label}
+                  className={`group sticky top-0 z-20 flex h-44 flex-col items-center justify-end gap-1.5 rounded-t-lg bg-card pb-1.5 ${column.drill ? "hover:bg-secondary" : "cursor-default"}`}
+                  onClick={() => column.drill && onDrill(column.drill)}
+                >
+                  <span className="max-h-36 rotate-180 truncate text-[11px] font-semibold text-secondary-foreground [writing-mode:vertical-rl] group-hover:text-emerald">
+                    {column.label}
+                  </span>
+                  {reteach !== null ? (
+                    <span className="inline-flex items-center gap-0.5 rounded-full bg-ruby px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                      <RotateCcwIcon className="size-2.5" aria-hidden />
+                      {reteach}
+                      <span className="sr-only">Reteach?</span>
+                    </span>
+                  ) : null}
+                </button>
+              )
+            })}
+            <div className="sticky left-0 z-10 flex items-center gap-2.5 rounded-lg bg-secondary px-2.5 text-xs font-semibold text-emerald">
+              <span className="inline-flex size-8 items-center justify-center rounded-full bg-emerald text-[11px] font-bold text-white">All</span>
+              Class average
             </div>
-          ))}
+            {columns.map((column) => {
+              const mean = classMean(teacher.data, classId, column.subtopicIds)
+              return (
+                <Cell
+                  key={`class-${column.id}`}
+                  band={mean == null ? "Not started" : mean >= 90 ? "Mastered" : mean >= 70 ? "Secure" : mean >= 40 ? "Practising" : "Learning"}
+                  mastery={mean}
+                  label={`Class average, ${column.label}${mean == null ? "" : `, ${mean}`}`}
+                  emphasis
+                />
+              )
+            })}
+            <div className="col-span-full h-1" aria-hidden />
+            {visible.map((student, index) => (
+              <div key={student.id} className="contents">
+                <div className="sticky left-0 z-10 flex min-w-0 items-center gap-2.5 bg-card pr-2 text-sm">
+                  <span className={`inline-flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${avatarTones[index % avatarTones.length]}`}>
+                    {initials(student.displayName)}
+                  </span>
+                  <span className="truncate">{student.displayName}</span>
+                </div>
+                {columns.map((column) => {
+                  const cell = cellBand(teacher.data, student.id, column.subtopicIds)
+                  const missing = column.subtopicIds.every((id) => !hasContent(teacher.data, id))
+                  return (
+                    <Cell
+                      key={`${student.id}-${column.id}`}
+                      band={cell.band}
+                      mastery={cell.mastery}
+                      struggling={cell.struggling}
+                      hatch={missing}
+                      exempt={cell.exempt}
+                      label={`${student.displayName}, ${column.label}, ${cell.band}${cell.mastery == null ? "" : `, ${cell.mastery}`}${cell.struggling ? ", struggling" : ""}`}
+                      onOpen={() => setTrace({ studentId: student.id, column })}
+                    />
+                  )
+                })}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
       <Sheet open={!!trace} onOpenChange={(open) => !open && setTrace(null)}>
@@ -146,6 +228,7 @@ function Cell({
   hatch,
   exempt,
   label,
+  emphasis,
   onOpen,
 }: {
   band: Band
@@ -154,28 +237,26 @@ function Cell({
   hatch?: boolean
   exempt?: boolean
   label?: string
+  emphasis?: boolean
   onOpen?: () => void
 }) {
   const palette = bandFill[band]
   return (
     <button
       type="button"
-      className="relative size-11 rounded-md text-xs"
+      className={`relative size-12 rounded-lg text-xs font-semibold tabular-nums outline-none transition-[scale,box-shadow] duration-150 ease-out focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-gold/60 ${onOpen ? "hover:z-10 hover:scale-110 hover:shadow-[0_8px_18px_-6px_rgba(7,70,58,0.5)]" : "cursor-default"} ${emphasis ? "ring-2 ring-emerald/15" : ""}`}
       style={{
-        background: hatch
-          ? "repeating-linear-gradient(45deg, #ffffff, #ffffff 4px, #c3c2b7 4px, #c3c2b7 5px)"
-          : exempt
-            ? "#ffffff"
-            : palette.fill,
+        background: hatch ? HATCH : exempt ? "#ffffff" : palette.fill,
         color: palette.ink,
-        border: exempt ? "1px dashed #898781" : `1px solid ${palette.border ?? palette.fill}`,
+        border: exempt ? "1px dashed #8a958f" : `1px solid ${palette.border ?? palette.fill}`,
       }}
       title={label}
+      aria-label={label}
       onClick={onOpen}
     >
       {mastery == null || band === "Not started" || hatch || exempt ? "" : mastery}
       {struggling ? (
-        <span className="absolute top-0.5 right-0.5 size-0 border-x-[7px] border-t-[14px] border-x-transparent border-t-[#0b0b0b]" />
+        <span className="absolute -top-1 -right-1 size-3 rounded-full bg-ruby ring-2 ring-card" aria-hidden />
       ) : null}
     </button>
   )

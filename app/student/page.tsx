@@ -148,7 +148,7 @@ export default function HomePage() {
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-sm text-white tabular-nums ring-1 ring-white/20">
                 <SparklesIcon className="size-4 text-gold" aria-hidden />
-                +20 XP
+                +{student.weekly[person.id] ?? 0} XP this week
               </span>
             </div>
           </div>

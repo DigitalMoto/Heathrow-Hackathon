@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-fraunces), Georgia, serif;
+    --font-heading: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     --font-sans: var(--font-sans);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
@@ -126,8 +126,9 @@
   h1,
   h2:not(.text-sm):not(.text-xs),
   .font-heading {
-    font-family: var(--font-fraunces), Georgia, serif;
-    font-weight: 500;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
   .font-arabic {
     font-family: var(--font-arabic), serif;
@@ -259,4 +260,16 @@
 [data-sonner-toast] {
   border: 1px solid transparent;
   box-shadow: var(--shadow-border);
+}
+/* Result screen celebration: eight-point stars burst out from the XP total. */
+.burst-piece {
+  animation: star-burst 1100ms var(--ease-out) var(--d, 0ms) both;
+}
+@keyframes star-burst {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(0) scale(0.3); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-110px) scale(1) rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .burst-piece { display: none; }
 }

@@ -1,0 +1,147 @@
+/* Decorative Arabic-letter backdrop for the sign-in screens. */
+
+.panel {
+  --travel: 240px;
+  --scale: 0.62;
+  height: 240px;
+}
+
+@media (min-width: 1024px) {
+  .panel {
+    --travel: 100svh;
+    --scale: 1;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+
+.letter {
+  position: absolute;
+  top: 100%;
+  left: var(--x);
+  font-family: var(--font-arabic), var(--font-quran), serif;
+  font-size: calc(var(--s) * var(--scale));
+  line-height: 1;
+  color: var(--c);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: drift var(--d) linear var(--delay) infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+.desktopOnly {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .desktopOnly {
+    display: block;
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--r0));
+    opacity: 0;
+  }
+  14% {
+    opacity: var(--o);
+  }
+  50% {
+    transform: translate3d(var(--sway), calc(-0.5 * (var(--travel) + 100%)), 0) rotate(0deg);
+  }
+  84% {
+    opacity: var(--o);
+  }
+  100% {
+    transform: translate3d(0, calc(-1 * (var(--travel) + 100%)), 0) rotate(var(--r1));
+    opacity: 0;
+  }
+}
+
+.star {
+  animation: spin 90s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+.starReverse {
+  animation: spin 140s linear infinite reverse;
+  transform-origin: 50% 50%;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.iqra {
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgba(217, 165, 33, 0.35));
+}
+
+.iqraText {
+  fill: rgba(217, 165, 33, 0);
+  stroke: var(--gold);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-dasharray: 2400;
+  stroke-dashoffset: 2400;
+  animation:
+    draw 3.4s cubic-bezier(0.23, 1, 0.32, 1) 0.25s forwards,
+    fillIn 1.4s ease 2.2s forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fillIn {
+  to {
+    fill: var(--gold);
+    stroke-width: 0.6;
+  }
+}
+
+.rise {
+  opacity: 0;
+  animation: rise 900ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    top: var(--y);
+    opacity: var(--o);
+    animation: none;
+    transform: rotate(var(--r0));
+  }
+  .star,
+  .starReverse {
+    animation: none;
+  }
+  .iqraText {
+    animation: none;
+    fill: var(--gold);
+    stroke-dashoffset: 0;
+    stroke-width: 0.6;
+  }
+  .rise {
+    animation: none;
+    opacity: 1;
+  }
+}

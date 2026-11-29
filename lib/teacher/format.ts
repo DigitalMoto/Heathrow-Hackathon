@@ -52,11 +52,12 @@ export const bandFill: Record<
   "Not started" | "Learning" | "Practising" | "Secure" | "Mastered",
   { fill: string; ink: string; border?: string }
 > = {
-  "Not started": { fill: "#f0efec", ink: "#0b0b0b", border: "#e1e0d9" },
-  Learning: { fill: "#86b6ef", ink: "#0b0b0b" },
-  Practising: { fill: "#256abf", ink: "#ffffff" },
-  Secure: { fill: "#184f95", ink: "#ffffff" },
-  Mastered: { fill: "#0d366b", ink: "#ffffff" },
+  // Jewel ramp, light to dark so it still reads in greyscale: parchment, light gold, gold, emerald, deep emerald.
+  "Not started": { fill: "#f3efe6", ink: "#5d6d67", border: "#e1d9c6" },
+  Learning: { fill: "#fbe7b0", ink: "#5c4204", border: "#f1d27d" },
+  Practising: { fill: "#e9b949", ink: "#3f2d00" },
+  Secure: { fill: "#1b8069", ink: "#ffffff" },
+  Mastered: { fill: "#07463a", ink: "#ffffff", border: "#d9a521" },
 }
 
 export function suggestUsername(displayName: string) {
