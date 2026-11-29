@@ -46,6 +46,13 @@
     --color-turquoise: var(--turquoise);
     --color-lapis: var(--lapis);
     --color-ruby: var(--ruby);
+    --color-cobalt: var(--cobalt);
+    --color-cobalt-deep: var(--cobalt-deep);
+    --color-saffron: var(--saffron);
+    --color-saffron-ink: var(--saffron-ink);
+    --color-saffron-soft: var(--saffron-soft);
+    --color-coral: var(--coral);
+    --color-plum: var(--plum);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -57,57 +64,59 @@
 
 :root {
     --radius: 0.75rem;
-    /* Islamic jewel palette: ivory parchment, mosque-tile emerald, illuminated gold, Iznik turquoise, lapis, pomegranate */
-    --background: #f7f3ea;
-    --foreground: #13312b;
-    --card: #ffffff;
-    --card-foreground: #13312b;
-    --popover: #ffffff;
-    --popover-foreground: #13312b;
-    --primary: #0b6b57;
-    --primary-foreground: #ffffff;
-    --secondary: #e6f2ed;
-    --secondary-foreground: #2c5148;
-    --muted: #efe9dc;
-    --muted-foreground: #5d6d67;
-    --accent: #0b6b57;
-    --accent-foreground: #ffffff;
-    --destructive: #b42d3c;
-    --border: #e4dccb;
-    --input: #dcd3c0;
-    --ring: #0b6b57;
-    --emerald: #0b6b57;
-    --emerald-deep: #07463a;
-    --gold: #d9a521;
-    --gold-ink: #7f5b06;
-    --gold-soft: #fbf0cf;
-    --turquoise: #17a398;
-    --lapis: #1f4e9c;
-    --ruby: #b42d3c;
-    --chart-1: #0b6b57;
-    --chart-2: #d9a521;
-    --chart-3: #1f4e9c;
-    --chart-4: #17a398;
-    --chart-5: #b42d3c;
-    --sidebar: #fbf8f1;
-    --sidebar-foreground: #13312b;
-    --sidebar-primary: #0b6b57;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #e6f2ed;
-    --sidebar-accent-foreground: #0b6b57;
-    --sidebar-border: #e4dccb;
-    --sidebar-ring: #0b6b57;
+    /* Iznik palette: porcelain white, cobalt, saffron, turquoise, coral and manganese plum (Ottoman Iznik tiles). Flat: no gradients, no shadows. */
+    --background: #F6F7FB;
+    --foreground: #13203F;
+    --card: #FFFFFF;
+    --card-foreground: #13203F;
+    --popover: #FFFFFF;
+    --popover-foreground: #13203F;
+    --primary: #2347C6;
+    --primary-foreground: #FFFFFF;
+    --secondary: #E8EDFB;
+    --secondary-foreground: #2A3B78;
+    --muted: #EEF1F7;
+    --muted-foreground: #55607A;
+    --accent: #2347C6;
+    --accent-foreground: #FFFFFF;
+    --destructive: #D3412B;
+    --border: #DDE2EE;
+    --input: #D3D9E6;
+    --ring: #2347C6;
+    --cobalt: #2347C6;
+    --cobalt-deep: #1A2E7C;
+    --saffron: #F6B800;
+    --saffron-ink: #6B4E00;
+    --saffron-soft: #FFF3CC;
+    --turquoise: #0E9F9A;
+    --coral: #D3412B;
+    --plum: #7A3E9D;
+    /* Names from the first palette, kept as aliases so any class that was missed still resolves. */
+    --emerald: var(--cobalt);
+    --emerald-deep: var(--cobalt-deep);
+    --gold: var(--saffron);
+    --gold-ink: var(--saffron-ink);
+    --gold-soft: var(--saffron-soft);
+    --lapis: var(--plum);
+    --ruby: var(--coral);
+    --chart-1: #2347C6;
+    --chart-2: #F6B800;
+    --chart-3: #0E9F9A;
+    --chart-4: #D3412B;
+    --chart-5: #7A3E9D;
+    --sidebar: #FBFCFE;
+    --sidebar-foreground: #13203F;
+    --sidebar-primary: #2347C6;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #E8EDFB;
+    --sidebar-accent-foreground: #2347C6;
+    --sidebar-border: #DDE2EE;
+    --sidebar-ring: #2347C6;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-    --shadow-border:
-        0px 0px 0px 1px oklch(0 0 0 / 0.06),
-        0px 1px 2px -1px oklch(0 0 0 / 0.06),
-        0px 2px 4px 0px oklch(0 0 0 / 0.04);
-    --shadow-border-hover:
-        0px 0px 0px 1px oklch(0 0 0 / 0.08),
-        0px 1px 2px -1px oklch(0 0 0 / 0.08),
-        0px 2px 4px 0px oklch(0 0 0 / 0.06);
+    --shadow-border: 0 0 0 1px var(--border);
+    --shadow-border-hover: 0 0 0 1px #C3CBE0;
 }
 
 @layer base {
@@ -154,21 +163,21 @@
   box-shadow: var(--shadow-border);
 }
 
-/* Eight-point star (khatam) lattice. Light lines for dark emerald surfaces. */
+/* Eight-point star (khatam) lattice. Light lines for deep cobalt banners. */
 @utility pattern-girih {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><g fill='none' stroke='white' stroke-opacity='0.16' stroke-width='1.2'><rect x='17' y='17' width='22' height='22'/><rect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/><path d='M0 0L17 17M56 0L39 17M0 56L17 39M56 56L39 39'/><circle cx='28' cy='28' r='5'/></g></svg>");
   background-size: 56px 56px;
 }
 
-/* Same lattice in faint emerald for parchment backgrounds. */
+/* Same lattice in faint cobalt for light backgrounds. */
 @utility pattern-girih-light {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><g fill='none' stroke='rgb(11,107,87)' stroke-opacity='0.08' stroke-width='1.2'><rect x='17' y='17' width='22' height='22'/><rect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/><path d='M0 0L17 17M56 0L39 17M0 56L17 39M56 56L39 39'/><circle cx='28' cy='28' r='5'/></g></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><g fill='none' stroke='rgb(35,71,198)' stroke-opacity='0.07' stroke-width='1.2'><rect x='17' y='17' width='22' height='22'/><rect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/><path d='M0 0L17 17M56 0L39 17M0 56L17 39M56 56L39 39'/><circle cx='28' cy='28' r='5'/></g></svg>");
   background-size: 56px 56px;
 }
 
-/* Illuminated-manuscript border stripe */
+/* Flat tile stripe: four solid Iznik colours */
 @utility illumination {
-  background-image: linear-gradient(90deg, var(--emerald) 0%, var(--turquoise) 35%, var(--gold) 65%, var(--lapis) 100%);
+  background-image: linear-gradient(90deg, var(--cobalt) 0 25%, var(--turquoise) 25% 50%, var(--saffron) 50% 75%, var(--coral) 75% 100%);
 }
 
 [data-slot="button"],

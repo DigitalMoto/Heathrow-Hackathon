@@ -77,16 +77,16 @@ export default function ResultPage() {
         />
         {submission.late ? <p className="text-sm text-secondary-foreground">This was late. Late work still counts.</p> : null}
       </Surface>
-      <div className="relative flex flex-col items-center gap-1 overflow-hidden rounded-2xl bg-gold-soft px-5 py-6 text-center elevation">
+      <div className="relative flex flex-col items-center gap-1 overflow-hidden rounded-2xl bg-saffron-soft px-5 py-6 text-center elevation">
         {total > 0 && !calm ? <Burst /> : null}
         {total === 0 && student.profile.todayXp >= 150 ? (
-          <p className="text-sm text-gold-ink">Daily XP cap reached. This still counts for your stars.</p>
+          <p className="text-sm text-saffron-ink">Daily XP cap reached. This still counts for your stars.</p>
         ) : (
-          <p className="relative font-heading text-4xl text-gold-ink">
+          <p className="relative font-heading text-4xl text-saffron-ink">
             <CountUp to={total} calm={calm} />
           </p>
         )}
-        {total > 0 ? <p className="relative text-sm font-medium text-gold-ink/80">MashaAllah, well done!</p> : null}
+        {total > 0 ? <p className="relative text-sm font-medium text-saffron-ink/80">MashaAllah, well done!</p> : null}
         <div className="relative mt-2 flex flex-wrap justify-center gap-1.5">
           {lines.map((line) => (
             <span key={line.label} className="rounded-full bg-white/80 px-2.5 py-1 font-sans text-xs text-secondary-foreground tabular-nums">
@@ -96,9 +96,9 @@ export default function ResultPage() {
         </div>
       </div>
       {rose ? (
-        <div className="relative flex items-center gap-3 overflow-hidden rounded-2xl bg-emerald-deep p-4 text-white elevation">
+        <div className="relative flex items-center gap-3 overflow-hidden rounded-2xl bg-cobalt-deep p-4 text-white elevation">
           <div aria-hidden className="pattern-girih absolute inset-0" />
-          <EightStar className="relative size-10 shrink-0 text-gold" />
+          <EightStar className="relative size-10 shrink-0 text-saffron" />
           <p className="relative font-heading text-xl">You reached level {levelOf(student.profile.totalXp)}!</p>
         </div>
       ) : null}
@@ -123,7 +123,7 @@ export default function ResultPage() {
 }
 
 function Burst() {
-  const colours = ["text-gold", "text-emerald", "text-turquoise", "text-lapis"]
+  const colours = ["text-saffron", "text-cobalt", "text-turquoise", "text-plum"]
   return (
     <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2">
       {Array.from({ length: 14 }, (_, index) => (

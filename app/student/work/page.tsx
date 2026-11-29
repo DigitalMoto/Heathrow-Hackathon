@@ -26,7 +26,7 @@ import type { Assignment, Assessment } from "@/lib/teacher/types"
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const
 
 const triggerClass =
-  "h-10! flex-1 rounded-full! px-4 text-sm! font-semibold text-secondary-foreground data-active:bg-emerald! data-active:text-white! data-active:shadow-[0_4px_12px_-4px_rgba(11,107,87,0.6)]"
+  "h-10! flex-1 rounded-full! px-4 text-sm! font-semibold text-secondary-foreground data-active:bg-cobalt! data-active:text-white!"
 
 export default function WorkPage() {
   const student = useStudent()
@@ -36,7 +36,11 @@ export default function WorkPage() {
   const [now] = useState(() => Date.now())
   if (!person) return null
   const studentId = person.id
-  const mine = student.data.assignments.filter((work) => work.studentIds.includes(studentId))
+  // The Oak homework import can create two assignments with the same id. Lookups by id always
+  // return the first, so show each id once rather than a duplicate card.
+  const mine = student.data.assignments.filter(
+    (work, position, all) => work.studentIds.includes(studentId) && all.findIndex((item) => item.id === work.id) === position,
+  )
   // Rolling seven days, so on a Sunday the next week's work still counts as this week (matches the Work badge).
   const end = now + 7 * 24 * 60 * 60 * 1000
 
@@ -67,20 +71,20 @@ export default function WorkPage() {
     return (
       <article
         key={work.id}
-        className={`student-rise relative flex flex-col gap-5 overflow-hidden rounded-2xl border bg-card p-5 ps-6 elevation ${due.tone === "late" ? "border-ruby/30" : "border-border/70"}`}
+        className={`student-rise relative flex flex-col gap-5 overflow-hidden rounded-2xl border bg-card p-5 ps-6 elevation ${due.tone === "late" ? "border-coral/30" : "border-border/70"}`}
       >
-        <span aria-hidden className={`absolute inset-y-0 left-0 w-1.5 ${due.tone === "late" ? "bg-ruby" : due.tone === "soon" ? "bg-gold" : "bg-emerald"}`} />
+        <span aria-hidden className={`absolute inset-y-0 left-0 w-1.5 ${due.tone === "late" ? "bg-coral" : due.tone === "soon" ? "bg-saffron" : "bg-cobalt"}`} />
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             {subject ? <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${subjectTone(subject)}`}>{subject}</span> : null}
             <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-secondary-foreground">{assessment.kind}</span>
             {paper ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-gold-soft px-2.5 py-1 text-xs font-semibold text-gold-ink">
+              <span className="inline-flex items-center gap-1 rounded-full bg-saffron-soft px-2.5 py-1 text-xs font-semibold text-saffron-ink">
                 <FileTextIcon className="size-3" aria-hidden />
                 On paper
               </span>
             ) : null}
-            {started ? <span className="rounded-full bg-lapis/10 px-2.5 py-1 text-xs font-semibold text-lapis">In progress</span> : null}
+            {started ? <span className="rounded-full bg-plum/10 px-2.5 py-1 text-xs font-semibold text-plum">In progress</span> : null}
           </div>
           <Stars count={starCount(band)} />
         </div>
@@ -163,17 +167,17 @@ export default function WorkPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <section className="relative overflow-hidden rounded-2xl bg-emerald-deep p-5 text-white elevation">
+      <section className="relative overflow-hidden rounded-2xl bg-cobalt-deep p-5 text-white elevation">
         <div aria-hidden className="pattern-girih absolute inset-0" />
-        <EightStar className="absolute -top-10 -right-10 size-36 text-gold/25" />
+        <EightStar className="absolute -top-10 -right-10 size-36 text-white/10" />
         <div className="relative flex flex-col gap-4">
           <div>
             <p className="font-heading text-2xl leading-tight">{headline}</p>
             <p className="mt-1 text-sm text-white/80">{subline}</p>
           </div>
           <div className="grid grid-cols-3 gap-2">
-            <Counter label="Late" value={late.length} tone="bg-ruby text-white" onClick={() => setTab("todo")} />
-            <Counter label="This week" value={due.length} tone="bg-gold text-emerald-deep" onClick={() => setTab("todo")} />
+            <Counter label="Late" value={late.length} tone="bg-coral text-white" onClick={() => setTab("todo")} />
+            <Counter label="This week" value={due.length} tone="bg-saffron text-cobalt-deep" onClick={() => setTab("todo")} />
             <Counter label="Done" value={done.length} tone="bg-white/15 text-white ring-1 ring-white/25" onClick={() => setTab("done")} />
           </div>
         </div>
@@ -199,20 +203,20 @@ export default function WorkPage() {
 
         <TabsContent value="todo" className="flex flex-col gap-6 pt-4 text-base">
           {openWork.length === 0 ? (
-            <Empty icon={<EightStar className="size-10 text-gold" />} title="Nothing to do right now" text="Try the Learn tab for extra practice." />
+            <Empty icon={<EightStar className="size-10 text-saffron" />} title="Nothing to do right now" text="Try the Learn tab for extra practice." />
           ) : null}
           {late.length ? (
-            <Group title="Late" count={late.length} icon={AlarmClockIcon} tone="bg-ruby/10 text-ruby">
+            <Group title="Late" count={late.length} icon={AlarmClockIcon} tone="bg-coral/10 text-coral">
               {late.map(({ work, assessment }) => card(work, assessment))}
             </Group>
           ) : null}
           {due.length ? (
-            <Group title="Due this week" count={due.length} icon={ClockIcon} tone="bg-gold-soft text-gold-ink">
+            <Group title="Due this week" count={due.length} icon={ClockIcon} tone="bg-saffron-soft text-saffron-ink">
               {due.map(({ work, assessment }) => card(work, assessment))}
             </Group>
           ) : null}
           {later.length ? (
-            <Group title="Later" count={later.length} icon={CalendarDaysIcon} tone="bg-lapis/10 text-lapis">
+            <Group title="Later" count={later.length} icon={CalendarDaysIcon} tone="bg-plum/10 text-plum">
               {later.map(({ work, assessment }) => card(work, assessment))}
             </Group>
           ) : null}
@@ -220,7 +224,7 @@ export default function WorkPage() {
 
         <TabsContent value="done" className="flex flex-col gap-4 pt-4 text-base">
           {done.length === 0 ? (
-            <Empty icon={<CircleCheckIcon className="size-10 text-emerald" />} title="Nothing handed in yet" text="Finished work shows up here with your results." />
+            <Empty icon={<CircleCheckIcon className="size-10 text-cobalt" />} title="Nothing handed in yet" text="Finished work shows up here with your results." />
           ) : (
             <div className="grid gap-3 lg:grid-cols-2">
               {done.map(({ work, assessment }) => {
@@ -230,7 +234,7 @@ export default function WorkPage() {
                 return (
                   <article key={work.id} className="student-rise flex flex-col gap-4 rounded-2xl border border-border/70 bg-card p-5 elevation">
                     <div className="flex items-start gap-3">
-                      <span className={`inline-flex size-11 shrink-0 items-center justify-center rounded-full ${returned ? "bg-gold text-emerald-deep" : "bg-emerald text-white"}`}>
+                      <span className={`inline-flex size-11 shrink-0 items-center justify-center rounded-full ${returned ? "bg-saffron text-cobalt-deep" : "bg-cobalt text-white"}`}>
                         {returned ? <EightStar className="size-6" /> : <CircleCheckIcon className="size-6" aria-hidden />}
                       </span>
                       <div className="min-w-0">
@@ -242,7 +246,7 @@ export default function WorkPage() {
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`rounded-full px-3 py-1.5 text-sm font-semibold ${returned ? "bg-emerald/10 text-emerald" : "bg-gold-soft text-gold-ink"}`}>
+                      <span className={`rounded-full px-3 py-1.5 text-sm font-semibold ${returned ? "bg-cobalt/10 text-cobalt" : "bg-saffron-soft text-saffron-ink"}`}>
                         {returned ? "Returned" : "Waiting for your teacher"}
                       </span>
                     </div>
@@ -264,13 +268,13 @@ export default function WorkPage() {
             {agenda.map((day) => (
               <div
                 key={day.iso}
-                className={`flex flex-col items-center gap-1 rounded-xl py-2 ${day.today ? "bg-emerald text-white shadow-[0_4px_12px_-4px_rgba(11,107,87,0.6)]" : ""}`}
+                className={`flex flex-col items-center gap-1 rounded-xl py-2 ${day.today ? "bg-cobalt text-white" : ""}`}
               >
                 <span className={`text-[11px] font-semibold uppercase ${day.today ? "text-white/85" : "text-muted-foreground"}`}>{day.day}</span>
                 <span className="font-heading text-lg leading-none tabular-nums">{day.date}</span>
                 <span className="flex h-1.5 gap-0.5" aria-hidden>
                   {day.items.slice(0, 3).map(({ work }) => (
-                    <span key={work.id} className={`size-1.5 rounded-full ${day.today ? "bg-gold" : "bg-emerald"}`} />
+                    <span key={work.id} className={`size-1.5 rounded-full ${day.today ? "bg-saffron" : "bg-cobalt"}`} />
                   ))}
                 </span>
               </div>
@@ -279,18 +283,18 @@ export default function WorkPage() {
           <ol className="flex flex-col gap-3">
             {agenda.map((day) => (
               <li key={day.iso} className="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-3">
-                <div className={`flex h-14 flex-col items-center justify-center rounded-xl ${day.today ? "bg-emerald text-white" : "bg-card text-foreground elevation"}`}>
+                <div className={`flex h-14 flex-col items-center justify-center rounded-xl ${day.today ? "bg-cobalt text-white" : "bg-card text-foreground elevation"}`}>
                   <span className={`text-[10px] font-semibold uppercase ${day.today ? "text-white/85" : "text-muted-foreground"}`}>{day.day}</span>
                   <span className="font-heading text-lg leading-none tabular-nums">{day.date}</span>
                 </div>
                 <div className="flex min-w-0 flex-col gap-2">
                   <p className="flex items-center gap-2 pt-1 text-sm font-semibold">
                     {day.label}
-                    {day.today ? <span className="rounded-full bg-gold-soft px-2 py-0.5 text-[11px] font-semibold text-gold-ink">Today</span> : null}
+                    {day.today ? <span className="rounded-full bg-saffron-soft px-2 py-0.5 text-[11px] font-semibold text-saffron-ink">Today</span> : null}
                   </p>
                   {day.items.length === 0 ? (
                     <p className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                      <MoonStarIcon className="size-4 text-gold" aria-hidden />
+                      <MoonStarIcon className="size-4 text-saffron" aria-hidden />
                       Free day
                     </p>
                   ) : (
@@ -299,7 +303,7 @@ export default function WorkPage() {
                       return (
                         <div key={work.id} className="flex items-center justify-between gap-3 rounded-xl border border-border/70 bg-card p-3 elevation">
                           <div className="flex min-w-0 items-center gap-3">
-                            <span className={`inline-flex size-9 shrink-0 items-center justify-center rounded-lg ${subject ? subjectTone(subject) : "bg-emerald/10 text-emerald"}`}>
+                            <span className={`inline-flex size-9 shrink-0 items-center justify-center rounded-lg ${subject ? subjectTone(subject) : "bg-cobalt/10 text-cobalt"}`}>
                               <ListTodoIcon className="size-4" aria-hidden />
                             </span>
                             <div className="min-w-0">

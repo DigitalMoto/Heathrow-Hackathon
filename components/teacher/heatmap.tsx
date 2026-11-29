@@ -28,14 +28,14 @@ type Column = { id: string; label: string; subtopicIds: string[]; drill?: string
 
 const bands: Band[] = ["Not started", "Learning", "Practising", "Secure", "Mastered"]
 
-const HATCH = "repeating-linear-gradient(45deg, #ffffff, #ffffff 4px, #d8d0bd 4px, #d8d0bd 5px)"
+const HATCH = "repeating-linear-gradient(45deg, #ffffff, #ffffff 4px, #D3D9E6 4px, #D3D9E6 5px)"
 
 const avatarTones = [
-  "bg-emerald/10 text-emerald",
-  "bg-lapis/10 text-lapis",
-  "bg-gold-soft text-gold-ink",
+  "bg-cobalt/10 text-cobalt",
+  "bg-plum/10 text-plum",
+  "bg-saffron-soft text-saffron-ink",
   "bg-turquoise/15 text-[#0b6f67]",
-  "bg-ruby/10 text-ruby",
+  "bg-coral/10 text-coral",
 ]
 
 function initials(name: string) {
@@ -57,7 +57,7 @@ export function HeatLegend({ extras = true }: { extras?: boolean }) {
         </span>
       ))}
       <span className="inline-flex items-center gap-1.5">
-        <span className="inline-flex items-center rounded-full bg-ruby px-1 py-0.5 text-white">
+        <span className="inline-flex items-center rounded-full bg-coral px-1 py-0.5 text-white">
           <RotateCcwIcon className="size-2.5" aria-hidden />
         </span>
         Reteach?
@@ -65,7 +65,7 @@ export function HeatLegend({ extras = true }: { extras?: boolean }) {
       {extras ? (
         <>
           <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block size-2.5 rounded-full bg-ruby ring-2 ring-ruby/20" />
+            <span className="inline-block size-2.5 rounded-full bg-coral ring-2 ring-coral/20" />
             Struggling
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -191,11 +191,11 @@ export function Heatmap({
                   className={`group sticky top-0 z-20 flex h-44 flex-col items-center justify-end gap-1.5 rounded-t-lg bg-card pb-1.5 ${column.drill ? "hover:bg-secondary" : "cursor-default"}`}
                   onClick={() => column.drill && onDrill(column.drill)}
                 >
-                  <span className="max-h-36 rotate-180 truncate text-[11px] font-semibold text-secondary-foreground [writing-mode:vertical-rl] group-hover:text-emerald">
+                  <span className="max-h-36 rotate-180 truncate text-[11px] font-semibold text-secondary-foreground [writing-mode:vertical-rl] group-hover:text-cobalt">
                     {column.label}
                   </span>
                   {reteach !== null ? (
-                    <span className="inline-flex items-center gap-0.5 rounded-full bg-ruby px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                    <span className="inline-flex items-center gap-0.5 rounded-full bg-coral px-1.5 py-0.5 text-[10px] font-semibold text-white">
                       <RotateCcwIcon className="size-2.5" aria-hidden />
                       {reteach}
                       <span className="sr-only">Reteach?</span>
@@ -204,8 +204,8 @@ export function Heatmap({
                 </button>
               )
             })}
-            <div className="sticky left-0 z-10 flex items-center gap-2.5 rounded-lg bg-secondary px-2.5 text-xs font-semibold text-emerald">
-              <span className="inline-flex size-8 items-center justify-center rounded-full bg-emerald text-[11px] font-bold text-white">All</span>
+            <div className="sticky left-0 z-10 flex items-center gap-2.5 rounded-lg bg-secondary px-2.5 text-xs font-semibold text-cobalt">
+              <span className="inline-flex size-8 items-center justify-center rounded-full bg-cobalt text-[11px] font-bold text-white">All</span>
               Class average
             </div>
             {columns.map((column) => {
@@ -285,11 +285,11 @@ function Cell({
   return (
     <button
       type="button"
-      className={`relative size-12 rounded-lg text-xs font-semibold tabular-nums outline-none transition-[scale,box-shadow] duration-150 ease-out focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-gold/60 ${onOpen ? "hover:z-10 hover:scale-110 hover:shadow-[0_8px_18px_-6px_rgba(7,70,58,0.5)]" : "cursor-default"} ${emphasis ? "ring-2 ring-emerald/15" : ""}`}
+      className={`relative size-12 rounded-lg text-xs font-semibold tabular-nums outline-none transition-[scale,box-shadow] duration-150 ease-out focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-saffron/60 ${onOpen ? "hover:z-10 hover:scale-110" : "cursor-default"} ${emphasis ? "ring-2 ring-cobalt/15" : ""}`}
       style={{
         background: hatch ? HATCH : exempt ? "#ffffff" : palette.fill,
         color: palette.ink,
-        border: exempt ? "1px dashed #8a958f" : `1px solid ${palette.border ?? palette.fill}`,
+        border: exempt ? "1px dashed #8A93A8" : `1px solid ${palette.border ?? palette.fill}`,
       }}
       title={label}
       aria-label={label}
@@ -297,7 +297,7 @@ function Cell({
     >
       {mastery == null || band === "Not started" || hatch || exempt ? "" : mastery}
       {struggling ? (
-        <span className="absolute -top-1 -right-1 size-3 rounded-full bg-ruby ring-2 ring-card" aria-hidden />
+        <span className="absolute -top-1 -right-1 size-3 rounded-full bg-coral ring-2 ring-card" aria-hidden />
       ) : null}
     </button>
   )

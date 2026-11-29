@@ -55,7 +55,7 @@ export default function ClassesHeatmapPage() {
                 key={column.id}
                 type="button"
                 title={subject ? "Back to all subjects" : `See topics in ${column.label}`}
-                className="flex h-12 items-end justify-center rounded-lg px-1.5 pb-1.5 text-center text-xs leading-tight font-semibold text-secondary-foreground transition-colors hover:bg-secondary hover:text-emerald"
+                className="flex h-12 items-end justify-center rounded-lg px-1.5 pb-1.5 text-center text-xs leading-tight font-semibold text-secondary-foreground transition-colors hover:bg-secondary hover:text-cobalt"
                 onClick={() => setSubjectId(subjectId ? null : column.id)}
               >
                 <span className="line-clamp-2">{column.label}</span>
@@ -66,7 +66,7 @@ export default function ClassesHeatmapPage() {
               return (
                 <div key={room.id} className="contents">
                   <div className="flex min-w-0 items-center gap-2.5 pr-2">
-                    <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-xs font-bold text-emerald">
+                    <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-xs font-bold text-cobalt">
                       {room.name.slice(0, 2)}
                     </span>
                     <span className="min-w-0">
@@ -91,7 +91,7 @@ export default function ClassesHeatmapPage() {
                       <button
                         key={column.id}
                         type="button"
-                        className="relative h-14 rounded-lg text-sm font-bold tabular-nums outline-none transition-[scale,box-shadow] duration-150 ease-out hover:z-10 hover:scale-105 hover:shadow-[0_8px_18px_-6px_rgba(7,70,58,0.5)] focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-gold/60"
+                        className="relative h-14 rounded-lg text-sm font-bold tabular-nums outline-none transition-[scale,box-shadow] duration-150 ease-out hover:z-10 hover:scale-105 focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-saffron/60"
                         style={{
                           background: bandFill[band].fill,
                           color: bandFill[band].ink,
@@ -102,7 +102,7 @@ export default function ClassesHeatmapPage() {
                       >
                         {mean ?? ""}
                         {reteach > 0 ? (
-                          <span className="absolute -top-1.5 -right-1.5 inline-flex items-center gap-0.5 rounded-full bg-ruby px-1.5 py-0.5 text-[10px] font-semibold text-white ring-2 ring-card">
+                          <span className="absolute -top-1.5 -right-1.5 inline-flex items-center gap-0.5 rounded-full bg-coral px-1.5 py-0.5 text-[10px] font-semibold text-white ring-2 ring-card">
                             <RotateCcwIcon className="size-2.5" aria-hidden />
                             {reteach}
                             <span className="sr-only">Reteach?</span>

@@ -26,7 +26,7 @@ const tabs = [
 
 function Count({ count }: { count: number }) {
   return (
-    <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-semibold text-emerald-deep tabular-nums ring-2 ring-card">
+    <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-saffron px-1 text-[10px] font-semibold text-cobalt-deep tabular-nums ring-2 ring-card">
       {count}
       <span className="sr-only"> due</span>
     </span>
@@ -174,7 +174,7 @@ export function StudentFrame({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className={`student-app min-h-svh bg-background pattern-girih-light ${young ? "text-lg" : "text-base"}`}
+      className={`student-app min-h-svh bg-background ${young ? "text-lg" : "text-base"}`}
       data-motion={student.profile.motion.toLowerCase()}
       data-young={young ? "true" : "false"}
     >
@@ -184,17 +184,17 @@ export function StudentFrame({ children }: { children: React.ReactNode }) {
             aria-hidden
             className="absolute inset-x-0 top-0 h-1 illumination"
           />
-          <h1 className="min-w-0 flex-1 truncate text-lg font-medium text-emerald-deep">
+          <h1 className="min-w-0 flex-1 truncate text-lg font-medium text-cobalt-deep">
             {titleFor(pathname, person.displayName)}
           </h1>
           <Link
             href="/student/notifications"
-            className="relative inline-flex size-12 items-center justify-center rounded-full text-emerald-deep hover:bg-secondary"
+            className="relative inline-flex size-12 items-center justify-center rounded-full text-cobalt-deep hover:bg-secondary"
             aria-label="Notifications"
           >
             <BellIcon className="size-5" />
             {unread > 0 ? (
-              <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-ruby px-1 text-[10px] font-semibold text-white tabular-nums ring-2 ring-background">
+              <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-coral px-1 text-[10px] font-semibold text-white tabular-nums ring-2 ring-background">
                 {unread}
               </span>
             ) : null}
@@ -209,7 +209,7 @@ export function StudentFrame({ children }: { children: React.ReactNode }) {
               {activeTab >= 0 ? (
                 <span
                   aria-hidden
-                  className="dock-indicator pointer-events-none absolute top-1/2 left-0 size-11 rounded-full bg-primary shadow-[0_4px_12px_-2px_rgba(11,107,87,0.45)]"
+                  className="dock-indicator pointer-events-none absolute top-1/2 left-0 size-11 rounded-full bg-primary"
                   style={{
                     transform: `translate3d(calc((100cqw / ${tabs.length}) * ${activeTab} + (100cqw / ${tabs.length} / 2) - 50%), -50%, 0)`,
                   }}
@@ -251,10 +251,10 @@ export function StudentFrame({ children }: { children: React.ReactNode }) {
                   count > 0 ? `${tab.label}, ${count} due` : tab.label
                 }
                 data-active={active ? "true" : undefined}
-                className={`student-press flex h-16 w-full flex-col items-center justify-center gap-1 rounded-xl text-[11px] leading-none hover:bg-secondary hover:text-emerald ${active ? "bg-secondary font-semibold text-emerald" : "text-secondary-foreground"}`}
+                className={`student-press flex h-16 w-full flex-col items-center justify-center gap-1 rounded-xl text-[11px] leading-none hover:bg-secondary hover:text-cobalt ${active ? "bg-secondary font-semibold text-cobalt" : "text-secondary-foreground"}`}
               >
                 <span className="relative inline-flex size-5 items-center justify-center">
-                  <Icon className={`size-5 ${active ? "text-emerald" : ""}`} />
+                  <Icon className={`size-5 ${active ? "text-cobalt" : ""}`} />
                   {count > 0 ? (
                     <span className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2">
                       <Count count={count} />

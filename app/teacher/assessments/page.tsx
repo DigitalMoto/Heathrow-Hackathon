@@ -38,9 +38,9 @@ export default function AssessmentsPage() {
         </Button>
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
-        <StatTile label="Assessments" value={rows.length} tone="bg-emerald/10 text-emerald" icon={ClipboardListIcon} />
-        <StatTile label="Questions in use" value={questions} tone="bg-gold-soft text-gold-ink" icon={ListChecksIcon} />
-        <StatTile label="Times set to classes" value={timesSet} tone="bg-lapis/10 text-lapis" icon={RepeatIcon} />
+        <StatTile label="Assessments" value={rows.length} tone="bg-cobalt/10 text-cobalt" icon={ClipboardListIcon} />
+        <StatTile label="Questions in use" value={questions} tone="bg-saffron-soft text-saffron-ink" icon={ListChecksIcon} />
+        <StatTile label="Times set to classes" value={timesSet} tone="bg-plum/10 text-plum" icon={RepeatIcon} />
       </div>
       <FilterChips
         value={kind}
@@ -79,7 +79,7 @@ export default function AssessmentsPage() {
                   <div className="flex items-center gap-3">
                     <KindTile kind={item.kind} />
                     <div className="min-w-0">
-                      <Link className="font-semibold hover:text-emerald" href={`/teacher/assessments/${item.id}`}>
+                      <Link className="font-semibold hover:text-cobalt" href={`/teacher/assessments/${item.id}`}>
                         {item.title}
                       </Link>
                       <p className="text-xs text-muted-foreground">
@@ -93,13 +93,13 @@ export default function AssessmentsPage() {
                 </TableCell>
                 <TableCell>
                   {item.paper ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-soft px-2.5 py-1 text-xs font-semibold text-gold-ink">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-saffron-soft px-2.5 py-1 text-xs font-semibold text-saffron-ink">
                       <FileTextIcon className="size-3.5" aria-hidden />
                       On paper
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 text-sm font-semibold tabular-nums">
-                      <ListChecksIcon className="size-4 text-emerald" aria-hidden />
+                      <ListChecksIcon className="size-4 text-cobalt" aria-hidden />
                       {item.questionIds.length}
                     </span>
                   )}

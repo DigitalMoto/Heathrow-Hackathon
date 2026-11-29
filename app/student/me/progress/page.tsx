@@ -34,15 +34,14 @@ export default function ProgressPage() {
   return (
     <div className="flex flex-col gap-7">
       <section className="relative overflow-hidden rounded-2xl border border-border/70 bg-card p-5 elevation">
-        <div aria-hidden className="pattern-girih-light absolute inset-0" />
-        <EightStar className="absolute -top-10 -right-10 size-36 text-gold/20" />
+        <EightStar className="absolute -top-10 -right-10 size-36 text-saffron/20" />
         <div className="relative flex flex-col gap-4">
           <div>
-            <p className="text-sm font-medium text-emerald">Your skills map</p>
+            <p className="text-sm font-medium text-cobalt">Your skills map</p>
             <p className="font-heading text-3xl leading-tight tabular-nums">
               {strong} of {planned.length} skills strong
             </p>
-            <p className="mt-1 text-sm text-muted-foreground">Every tile is a skill. Practise to turn it from gold to deep green.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Every tile is a skill. Practise to turn it a deeper blue.</p>
           </div>
           <div
             className="flex h-3.5 gap-0.5 overflow-hidden rounded-full bg-muted"
@@ -101,14 +100,14 @@ export default function ProgressPage() {
                     <Link
                       key={tile.id}
                       href={`/student/subtopics/${tile.id}`}
-                      className="student-press relative flex min-h-24 flex-col justify-between gap-3 overflow-hidden rounded-xl p-3 transition-shadow hover:shadow-[0_10px_22px_-10px_rgba(7,70,58,0.55)]"
+                      className="student-press relative flex min-h-24 flex-col justify-between gap-3 overflow-hidden rounded-xl p-3 transition-shadow"
                       style={{
                         background: tile.exempt ? "#ffffff" : palette.fill,
                         color: tile.exempt ? "var(--muted-foreground)" : palette.ink,
                         border: `1px ${quiet ? "dashed" : "solid"} ${palette.border ?? palette.fill}`,
                       }}
                     >
-                      {tile.band === "Mastered" && !tile.exempt ? <EightStar className="absolute -right-5 -bottom-5 size-20 text-gold/30" /> : null}
+                      {tile.band === "Mastered" && !tile.exempt ? <EightStar className="absolute -right-5 -bottom-5 size-20 text-white/15" /> : null}
                       <p className="relative text-sm leading-snug font-semibold">{tile.name}</p>
                       <div className="relative flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1 text-xs font-medium">

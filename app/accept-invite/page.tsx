@@ -4,9 +4,9 @@ import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { Suspense, useState } from "react"
 
-import { Logo } from "@/components/logo"
+import { AuthFrame } from "@/components/auth-frame"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { useTeacher } from "@/lib/teacher/store"
@@ -19,12 +19,16 @@ function AcceptForm() {
   const [error, setError] = useState<string | null>(null)
 
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-md flex-col justify-center gap-6 px-4">
-      <Logo href="/" />
+    <AuthFrame
+      title="Set your password"
+      subtitle="Choose a password to finish joining your school on Sabaq."
+      footer={
+        <Link href="/login" className="underline">
+          Sign in
+        </Link>
+      }
+    >
       <Card>
-        <CardHeader>
-          <CardTitle>Set your password</CardTitle>
-        </CardHeader>
         <CardContent>
           <form
             className="flex flex-col gap-5"
@@ -48,11 +52,10 @@ function AcceptForm() {
             </FieldGroup>
             <Button type="submit" className="h-11">Save password</Button>
             {message ? <p className="text-sm">{message}</p> : null}
-            <Link href="/login" className="text-sm underline">Sign in</Link>
           </form>
         </CardContent>
       </Card>
-    </main>
+    </AuthFrame>
   )
 }
 

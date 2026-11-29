@@ -55,21 +55,21 @@ export default function MePage() {
             title: "Progress",
             note: "See how each topic is going",
             icon: TrendingUpIcon,
-            tone: "bg-emerald/10 text-emerald",
+            tone: "bg-cobalt/10 text-cobalt",
           },
           {
             href: "/student/me/achievements",
             title: "Achievements",
             note: "Badges and rungs you have earned",
             icon: AwardIcon,
-            tone: "bg-gold-soft text-gold-ink",
+            tone: "bg-saffron-soft text-saffron-ink",
           },
           {
             href: "/student/me/settings",
             title: "Settings",
             note: "Motion, sound and boards",
             icon: SettingsIcon,
-            tone: "bg-lapis/10 text-lapis",
+            tone: "bg-plum/10 text-plum",
           },
         ].map((item) => (
           <ListLink key={item.href} href={item.href}>

@@ -111,19 +111,15 @@ export default function HomePage() {
             </div>
           </Surface>
         ) : null}
-        <section className="student-rise relative overflow-hidden rounded-2xl bg-emerald-deep text-white elevation">
+        <section className="student-rise relative overflow-hidden rounded-2xl bg-cobalt-deep text-white elevation">
           <div aria-hidden className="absolute inset-0 pattern-girih" />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-[radial-gradient(120%_90%_at_100%_0%,rgba(217,165,33,0.35),transparent_55%)]"
-          />
-          <EightStar className="absolute -top-10 -right-10 size-44 text-gold/25" />
-          <EightStar className="absolute top-6 right-8 size-10 text-gold" />
+          <EightStar className="absolute -top-10 -right-10 size-44 text-white/10" />
+          <EightStar className="absolute top-6 right-8 size-10 text-saffron" />
           <div className="relative flex flex-col gap-4 p-5 sm:p-6">
             <p
               lang="ar"
               dir="rtl"
-              className="font-arabic w-fit text-xl text-gold-soft"
+              className="font-arabic w-fit text-xl text-saffron-soft"
             >
               السَّلَامُ عَلَيْكُمْ
             </p>
@@ -138,16 +134,16 @@ export default function HomePage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1.5 text-sm font-semibold text-emerald-deep tabular-nums">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-saffron px-3 py-1.5 text-sm font-semibold text-cobalt-deep tabular-nums">
                 <TrophyIcon className="size-4" aria-hidden />
                 Level {ring.level}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-sm text-white tabular-nums ring-1 ring-white/20">
-                <MoonStarIcon className="size-4 text-gold" aria-hidden />
+                <MoonStarIcon className="size-4 text-saffron" aria-hidden />
                 {person.streak} week streak
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-sm text-white tabular-nums ring-1 ring-white/20">
-                <SparklesIcon className="size-4 text-gold" aria-hidden />
+                <SparklesIcon className="size-4 text-saffron" aria-hidden />
                 +{student.weekly[person.id] ?? 0} XP this week
               </span>
             </div>
@@ -194,7 +190,7 @@ export default function HomePage() {
                 return (
                   <span
                     key={index}
-                    className={`flex size-7 items-center justify-center rounded-md ${on ? "bg-gold text-emerald-deep" : "bg-muted text-transparent"}`}
+                    className={`flex size-7 items-center justify-center rounded-md ${on ? "bg-saffron text-cobalt-deep" : "bg-muted text-transparent"}`}
                   >
                     <MoonStarIcon className="size-3.5" aria-hidden />
                   </span>

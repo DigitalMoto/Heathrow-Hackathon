@@ -6,10 +6,10 @@ import type { AssessmentKind, AssignmentStatus } from "@/lib/teacher/types"
 const DAY = 24 * 60 * 60 * 1000
 
 export const kindStyle: Record<AssessmentKind, { tone: string; icon: React.ComponentType<{ className?: string }> }> = {
-  Homework: { tone: "bg-emerald/10 text-emerald", icon: BookOpenIcon },
-  Exam: { tone: "bg-ruby/10 text-ruby", icon: GraduationCapIcon },
+  Homework: { tone: "bg-cobalt/10 text-cobalt", icon: BookOpenIcon },
+  Exam: { tone: "bg-coral/10 text-coral", icon: GraduationCapIcon },
   Practice: { tone: "bg-turquoise/15 text-[#0b6f67]", icon: TargetIcon },
-  Diagnostic: { tone: "bg-lapis/10 text-lapis", icon: SearchIcon },
+  Diagnostic: { tone: "bg-plum/10 text-plum", icon: SearchIcon },
 }
 
 function styleOf(kind?: AssessmentKind) {
@@ -31,9 +31,9 @@ export function KindBadge({ kind }: { kind?: AssessmentKind }) {
 }
 
 const statusTone: Record<AssignmentStatus, string> = {
-  Upcoming: "bg-lapis/10 text-lapis",
-  Open: "bg-emerald/10 text-emerald",
-  "Past due": "bg-ruby/10 text-ruby",
+  Upcoming: "bg-plum/10 text-plum",
+  Open: "bg-cobalt/10 text-cobalt",
+  "Past due": "bg-coral/10 text-coral",
   Closed: "bg-muted text-secondary-foreground",
 }
 
@@ -52,7 +52,7 @@ export function DueChip({ dueAt, now, closed }: { dueAt: string; now: number; cl
   const soon = !closed && !overdue && due - now < 3 * DAY
   return (
     <span
-      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums ${overdue ? "bg-ruby/10 text-ruby" : soon ? "bg-gold-soft text-gold-ink" : "bg-muted text-secondary-foreground"}`}
+      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums ${overdue ? "bg-coral/10 text-coral" : soon ? "bg-saffron-soft text-saffron-ink" : "bg-muted text-secondary-foreground"}`}
     >
       {formatDay(dueAt)}
     </span>
@@ -64,7 +64,7 @@ export function HandInBar({ handed, total }: { handed: number; total: number }) 
   return (
     <div className="flex items-center gap-2.5">
       <div className="h-2 w-24 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Handed in">
-        <div className="h-full rounded-full bg-gradient-to-r from-emerald to-turquoise" style={{ width: `${pct}%` }} />
+        <div className="h-full rounded-full bg-turquoise" style={{ width: `${pct}%` }} />
       </div>
       <span className="text-xs font-semibold text-secondary-foreground tabular-nums">
         {handed}/{total}
@@ -121,7 +121,7 @@ export function FilterChips<T extends string>({
             type="button"
             aria-pressed={active}
             onClick={() => onChange(option.value)}
-            className={`inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition-colors ${active ? "border-emerald bg-emerald text-white shadow-[0_4px_12px_-4px_rgba(11,107,87,0.55)]" : "border-border bg-card text-secondary-foreground hover:border-emerald/40 hover:text-emerald"}`}
+            className={`inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition-colors ${active ? "border-cobalt bg-cobalt text-white" : "border-border bg-card text-secondary-foreground hover:border-cobalt/40 hover:text-cobalt"}`}
           >
             {option.label}
             <span className={`rounded-full px-1.5 py-0.5 text-[11px] tabular-nums ${active ? "bg-white/20" : "bg-muted"}`}>{option.count}</span>

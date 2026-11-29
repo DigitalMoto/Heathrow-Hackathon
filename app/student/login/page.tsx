@@ -36,7 +36,7 @@ export default function StudentLoginPage() {
         </Link>
       }
     >
-      <Card className="student-app rounded-2xl border-0 text-base shadow-[0_18px_50px_-20px_rgba(7,70,58,0.35)] ring-1 ring-emerald/10" data-motion="auto">
+      <Card className="student-app rounded-2xl border-0 text-base ring-1 ring-cobalt/10" data-motion="auto">
         <CardContent>
           <form
             className="flex flex-col gap-5"
@@ -102,8 +102,8 @@ export default function StudentLoginPage() {
               )}
             </FieldGroup>
             {error ? <FieldError>{error}</FieldError> : null}
-            <Button type="submit" className="h-12 rounded-xl text-base font-semibold shadow-[0_10px_24px_-10px_rgba(11,107,87,0.8)] focus-visible:ring-4 focus-visible:ring-gold/40">Sign in</Button>
-            <FieldDescription className="rounded-lg bg-gold-soft/60 px-3 py-2 text-sm text-gold-ink">
+            <Button type="submit" className="h-12 rounded-xl text-base font-semibold focus-visible:ring-4 focus-visible:ring-saffron/40">Sign in</Button>
+            <FieldDescription className="rounded-lg bg-saffron-soft/60 px-3 py-2 text-sm text-saffron-ink">
               Demo: DEMO, aminar, PIN 4073. Band A: samia, pictures Star, Lantern, Dome.
             </FieldDescription>
           </form>
