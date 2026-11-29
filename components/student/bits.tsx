@@ -18,23 +18,62 @@ import { Button } from "@/components/ui/button"
 import type { NextCard } from "@/lib/student/engine"
 import { cn } from "cn"
 
-export function Surface({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <section className={cn("rounded-xl border border-transparent bg-card elevation", className)}>{children}</section>
+export function Surface({
+  className,
+  children,
+}: {
+  className?: string
+  children: React.ReactNode
+}) {
+  return (
+    <section
+      className={cn(
+        "rounded-xl border border-transparent bg-card elevation",
+        className
+      )}
+    >
+      {children}
+    </section>
+  )
 }
 
-export function Stack({ className, children }: { className?: string; children: React.ReactNode }) {
+export function Stack({
+  className,
+  children,
+}: {
+  className?: string
+  children: React.ReactNode
+}) {
   return <div className={cn("flex flex-col gap-3", className)}>{children}</div>
 }
 
-export function ListLink({ href, children, onClick }: { href: string; children: React.ReactNode; onClick?: () => void }) {
+export function ListLink({
+  href,
+  children,
+  onClick,
+}: {
+  href: string
+  children: React.ReactNode
+  onClick?: () => void
+}) {
   return (
-    <Link href={href} onClick={onClick} className="student-press card-interactive flex min-h-12 items-center justify-between gap-4 rounded-xl border border-transparent bg-card px-4 py-3 elevation">
+    <Link
+      href={href}
+      onClick={onClick}
+      className="student-press card-interactive flex min-h-12 items-center justify-between gap-4 rounded-xl border border-transparent bg-card px-4 py-3 elevation"
+    >
       {children}
     </Link>
   )
 }
 
-export function CardTitle({ title, trailing }: { title: string; trailing?: React.ReactNode }) {
+export function CardTitle({
+  title,
+  trailing,
+}: {
+  title: string
+  trailing?: React.ReactNode
+}) {
   return (
     <div className="flex items-start justify-between gap-4">
       <h2 className="font-heading text-[1.75rem] leading-none">{title}</h2>
@@ -49,20 +88,40 @@ function factValue(label: string, value: React.ReactNode) {
   return value.replace(new RegExp(`^${escaped}\\s+`, "i"), "")
 }
 
-export function QuranPortion({ surah, from, to }: { surah: number; from: number; to: number }) {
+export function QuranPortion({
+  surah,
+  from,
+  to,
+}: {
+  surah: number
+  from: number
+  to: number
+}) {
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <p className="mt-1 font-heading text-2xl leading-none">Surah {surah}, ayah {from} to {to}</p>
+        <p className="mt-1 font-heading text-2xl leading-none">
+          Surah {surah}, ayah {from} to {to}
+        </p>
       </div>
       <div className="flex flex-col gap-2 rounded-lg bg-background px-4 py-6">
-        <p className="font-heading text-xl leading-none">The ayahs are not on this screen yet</p>
+        <p className="font-heading text-xl leading-none">
+          The ayahs are not on this screen yet
+        </p>
       </div>
     </div>
   )
 }
 
-export function CardFact({ label, value, status }: { label: string; value?: React.ReactNode; status?: React.ReactNode }) {
+export function CardFact({
+  label,
+  value,
+  status,
+}: {
+  label: string
+  value?: React.ReactNode
+  status?: React.ReactNode
+}) {
   const shown = factValue(label, value)
   return (
     <div className="flex items-end justify-between gap-4">
@@ -70,7 +129,11 @@ export function CardFact({ label, value, status }: { label: string; value?: Reac
         <p className="font-sans text-sm text-muted-foreground">{label}</p>
         {shown ? <div className="mt-1 font-sans text-base">{shown}</div> : null}
       </div>
-      {status ? <div className="shrink-0 font-sans text-sm text-secondary-foreground">{status}</div> : null}
+      {status ? (
+        <div className="shrink-0 font-sans text-sm text-secondary-foreground">
+          {status}
+        </div>
+      ) : null}
     </div>
   )
 }
@@ -97,13 +160,24 @@ export function CardAction({
   )
   if (href) {
     return (
-      <Button className={className} variant={variant} disabled={disabled} render={<Link href={href} />} nativeButton={false}>
+      <Button
+        className={className}
+        variant={variant}
+        disabled={disabled}
+        render={<Link href={href} />}
+        nativeButton={false}
+      >
         {inner}
       </Button>
     )
   }
   return (
-    <Button className={className} variant={variant} disabled={disabled} onClick={onClick}>
+    <Button
+      className={className}
+      variant={variant}
+      disabled={disabled}
+      onClick={onClick}
+    >
       {inner}
     </Button>
   )
@@ -131,18 +205,31 @@ export function StudyCard({
   sentence?: boolean
 }) {
   return (
-    <Link href={href} onClick={onClick} className="student-press card-interactive flex flex-col gap-6 rounded-xl border border-transparent bg-card p-5 elevation">
+    <Link
+      href={href}
+      onClick={onClick}
+      className="student-press card-interactive flex flex-col gap-6 rounded-xl border border-transparent bg-card p-5 elevation"
+    >
       {sentence ? (
         <h2 className="font-heading text-2xl leading-snug">{title}</h2>
       ) : (
-        <CardTitle title={title} trailing={stars === undefined ? undefined : <Stars count={stars} dim={dim} />} />
+        <CardTitle
+          title={title}
+          trailing={
+            stars === undefined ? undefined : <Stars count={stars} dim={dim} />
+          }
+        />
       )}
       {label || value ? (
         <div className="flex items-end justify-between gap-4">
           <div className="min-w-0">
-            {label ? <p className="font-sans text-sm text-muted-foreground">{label}</p> : null}
+            {label ? (
+              <p className="font-sans text-sm text-muted-foreground">{label}</p>
+            ) : null}
             {value ? (
-              <p className={cn("font-sans text-base", label && "mt-1")}>{factValue(label ?? "", value)}</p>
+              <p className={cn("font-sans text-base", label && "mt-1")}>
+                {factValue(label ?? "", value)}
+              </p>
             ) : null}
           </div>
           <span className="flex shrink-0 items-center gap-2">
@@ -165,7 +252,13 @@ export function BandPill({ word }: { word: string }) {
   return (
     <Badge
       variant={strong ? "default" : muted ? "outline" : "secondary"}
-      className={strong ? "bg-accent/10 text-accent" : muted ? "text-muted-foreground" : undefined}
+      className={
+        strong
+          ? "bg-gold-soft text-gold-ink"
+          : muted
+            ? "text-muted-foreground"
+            : "bg-emerald/10 text-emerald"
+      }
     >
       {word}
     </Badge>
@@ -185,7 +278,10 @@ export function KindPill({ kind }: { kind: string }) {
             ? RotateCcwIcon
             : BookOpenIcon
   return (
-    <Badge variant={urgent ? "default" : "secondary"} className={urgent ? "bg-accent/10 text-accent" : undefined}>
+    <Badge
+      variant={urgent ? "default" : "secondary"}
+      className={urgent ? "bg-accent/10 text-accent" : undefined}
+    >
       <Icon data-icon="inline-start" />
       {kind}
     </Badge>
@@ -193,18 +289,39 @@ export function KindPill({ kind }: { kind: string }) {
 }
 
 export function Chevron() {
-  return <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground rtl:-scale-x-100" aria-hidden />
+  return (
+    <ChevronRightIcon
+      className="size-4 shrink-0 text-muted-foreground rtl:-scale-x-100"
+      aria-hidden
+    />
+  )
 }
 
 export function joinMeta(parts: Array<string | false | null | undefined>) {
   return parts.filter((part): part is string => Boolean(part)).join(" · ")
 }
 
-export function TitleBlock({ title, meta, trailing, prominent }: { title: string; meta?: string; trailing?: React.ReactNode; prominent?: boolean }) {
+export function TitleBlock({
+  title,
+  meta,
+  trailing,
+  prominent,
+}: {
+  title: string
+  meta?: string
+  trailing?: React.ReactNode
+  prominent?: boolean
+}) {
   return (
     <div className="flex min-w-0 flex-1 items-start justify-between gap-3">
       <div className="min-w-0">
-        <p className={prominent ? "font-heading text-xl" : "font-heading text-base"}>{title}</p>
+        <p
+          className={
+            prominent ? "font-heading text-xl" : "font-heading text-base"
+          }
+        >
+          {title}
+        </p>
         {meta ? <MetaLine meta={meta} /> : null}
       </div>
       {trailing ? <div className="mt-1 shrink-0">{trailing}</div> : null}
@@ -225,7 +342,9 @@ export function Stars({ count, dim }: { count: number; dim?: boolean }) {
           <svg key={star} viewBox="0 0 16 16" className="size-4" aria-hidden>
             <path
               d="M8 1.6 9.7 6.2 14.6 6.5 10.9 9.5 12.1 14.4 8 11.8 3.9 14.4 5.1 9.5 1.4 6.5 6.3 6.2 Z"
-              fill={lit ? (dim ? "oklch(0.78 0.14 85 / 0.4)" : "#eda100") : "none"}
+              fill={
+                lit ? (dim ? "oklch(0.78 0.14 85 / 0.4)" : "#eda100") : "none"
+              }
               stroke={lit && !dim ? "#8a5d00" : "#898781"}
               strokeWidth="1.5"
             />
@@ -236,32 +355,102 @@ export function Stars({ count, dim }: { count: number; dim?: boolean }) {
   )
 }
 
-export function LevelRing({ level, into, span }: { level: number; into: number; span: number }) {
+export function LevelRing({
+  level,
+  into,
+  span,
+  size = "md",
+}: {
+  level: number
+  into: number
+  span: number
+  size?: "md" | "lg"
+}) {
   const progress = span === 0 ? 0 : Math.min(1, into / span)
   const dash = 100 - progress * 100
   return (
-    <svg viewBox="0 0 36 36" className="size-14" aria-label={`Level ${level}`}>
-      <circle cx="18" cy="18" r="15" fill="none" stroke="var(--muted)" strokeWidth="3" />
+    <svg
+      viewBox="0 0 36 36"
+      className={size === "lg" ? "size-20" : "size-14"}
+      aria-label={`Level ${level}`}
+    >
+      <circle
+        cx="18"
+        cy="18"
+        r="15"
+        fill="var(--gold-soft)"
+        stroke="var(--muted)"
+        strokeWidth="3.5"
+      />
       <circle
         className="student-ring"
         cx="18"
         cy="18"
         r="15"
         fill="none"
-        stroke="var(--accent)"
-        strokeWidth="3"
+        stroke="var(--gold)"
+        strokeWidth="3.5"
         pathLength={100}
         strokeDasharray="100"
         strokeDashoffset={dash}
-        strokeLinecap="butt"
+        strokeLinecap="round"
         transform="rotate(-90 18 18)"
       />
-      <text x="18" y="20" textAnchor="middle" className="fill-foreground text-[11px]" style={{ fontSize: 11 }}>
+      <text
+        x="18"
+        y="21.5"
+        textAnchor="middle"
+        className="fill-gold-ink"
+        style={{ fontSize: 11, fontWeight: 700 }}
+      >
         {level}
       </text>
     </svg>
   )
 }
+
+/** Decorative eight-point star (Rub el Hizb shape). */
+export function EightStar({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden>
+      <rect x="20" y="20" width="60" height="60" fill="currentColor" />
+      <rect
+        x="20"
+        y="20"
+        width="60"
+        height="60"
+        fill="currentColor"
+        transform="rotate(45 50 50)"
+      />
+    </svg>
+  )
+}
+
+const subjectTones: Record<string, string> = {
+  tajweed: "bg-emerald/10 text-emerald",
+  quran: "bg-gold-soft text-gold-ink",
+  "qur'an": "bg-gold-soft text-gold-ink",
+  hifz: "bg-gold-soft text-gold-ink",
+  fiqh: "bg-lapis/10 text-lapis",
+  aqeedah: "bg-ruby/10 text-ruby",
+  seerah: "bg-turquoise/15 text-[#0b6f67]",
+  hadith: "bg-ruby/10 text-ruby",
+  arabic: "bg-turquoise/15 text-[#0b6f67]",
+}
+
+export function subjectTone(subject: string) {
+  return (
+    subjectTones[subject.trim().toLowerCase()] ?? "bg-emerald/10 text-emerald"
+  )
+}
+
+// Rosette order: the centre lights first in gold, then rings of emerald, turquoise and lapis, like a zellige medallion.
+const ringColours = [
+  "var(--gold)",
+  "var(--emerald)",
+  "var(--turquoise)",
+  "var(--lapis)",
+]
 
 export function Mosaic({ lit, compact }: { lit: number; compact?: boolean }) {
   const cells = Array.from({ length: 36 }, (_, index) => index)
@@ -273,10 +462,27 @@ export function Mosaic({ lit, compact }: { lit: number; compact?: boolean }) {
     })
     .sort((a, b) => a.distance - b.distance)
   const on = new Set(order.slice(0, lit).map((item) => item.index))
+  const ringOf = new Map(
+    order.map((item) => [item.index, Math.min(3, Math.floor(item.distance))])
+  )
   return (
-    <div className={compact ? "grid w-28 grid-cols-6 gap-0.5" : "grid max-w-xs grid-cols-6 gap-1"}>
+    <div
+      className={
+        compact
+          ? "grid w-28 grid-cols-6 gap-0.5"
+          : "grid max-w-xs grid-cols-6 gap-1"
+      }
+    >
       {cells.map((index) => (
-        <span key={index} className={on.has(index) ? "aspect-square bg-accent transition-colors duration-200 ease-(--ease-out)" : "aspect-square bg-muted transition-colors duration-200 ease-(--ease-out)"} />
+        <span
+          key={index}
+          className="aspect-square rounded-[3px] bg-muted transition-colors duration-200 ease-(--ease-out)"
+          style={
+            on.has(index)
+              ? { background: ringColours[ringOf.get(index) ?? 0] }
+              : undefined
+          }
+        />
       ))}
     </div>
   )
@@ -287,7 +493,10 @@ function easeOut(t: number) {
   let high = 1
   for (let step = 0; step < 12; step += 1) {
     const mid = (low + high) / 2
-    const x = 3 * (1 - mid) * (1 - mid) * mid * 0.23 + 3 * (1 - mid) * mid * mid * 0.32 + mid ** 3
+    const x =
+      3 * (1 - mid) * (1 - mid) * mid * 0.23 +
+      3 * (1 - mid) * mid * mid * 0.32 +
+      mid ** 3
     if (x < t) low = mid
     else high = mid
   }
@@ -315,39 +524,96 @@ export function CountUp({ to, calm }: { to: number; calm: boolean }) {
 function supportLine(card: NextCard, young: boolean) {
   const text = young ? `${card.why.split(". ")[0]}.` : card.why
   if (card.kind !== "Due work") return text
-  const line = text.split(". ").find((part) => part.startsWith("It practises") || part.startsWith("Late work"))
+  const line = text
+    .split(". ")
+    .find(
+      (part) => part.startsWith("It practises") || part.startsWith("Late work")
+    )
   if (!line) return null
   return line.endsWith(".") ? line : `${line}.`
 }
 
-export function NextCards({ cards, young, onOpen }: { cards: NextCard[]; young: boolean; onOpen: (card: NextCard) => void }) {
+export function NextCards({
+  cards,
+  young,
+  onOpen,
+}: {
+  cards: NextCard[]
+  young: boolean
+  onOpen: (card: NextCard) => void
+}) {
   if (!cards.length) return <p className="text-base">All done for now.</p>
   return (
     <div className="flex flex-col gap-3">
       {cards.map((card, index) => {
         const primary = index === 0
         const detail = supportLine(card, young)
-        const eyebrow = card.kind === "Due work" ? "Due" : card.kind === "Focus point" ? "Focus" : card.kind
+        const eyebrow =
+          card.kind === "Due work"
+            ? "Due"
+            : card.kind === "Focus point"
+              ? "Focus"
+              : card.kind
         const overdue = card.due === "Late"
-        const when = !overdue && card.due ? card.due.replace(/^Due /, "") : undefined
+        const when =
+          !overdue && card.due ? card.due.replace(/^Due /, "") : undefined
         const [subject, ...rest] = card.where.split(" · ").filter(Boolean)
         const topic = rest.join(" · ")
         return (
-          <Surface key={card.key} className="flex flex-col gap-8 p-5">
+          <Surface
+            key={card.key}
+            className={cn(
+              "relative flex flex-col gap-8 overflow-hidden p-5",
+              primary && "ring-2 ring-gold/60"
+            )}
+          >
+            {primary ? (
+              <span
+                aria-hidden
+                className="absolute inset-x-0 top-0 h-1.5 illumination"
+              />
+            ) : null}
             <div className="flex flex-col gap-6">
-              <CardTitle title={card.title} trailing={<Stars count={card.stars} dim={card.dim} />} />
+              {primary ? (
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-gold-soft px-2.5 py-1 text-xs font-semibold tracking-wide text-gold-ink uppercase">
+                  <EightStar className="size-3 text-gold" />
+                  Up next
+                </span>
+              ) : null}
+              <CardTitle
+                title={card.title}
+                trailing={<Stars count={card.stars} dim={card.dim} />}
+              />
               <div className="flex flex-col gap-3">
                 {subject || topic ? (
                   <div className="flex flex-wrap items-center gap-2">
-                    {subject ? <Badge variant="secondary" className="bg-accent/10 text-accent">{subject}</Badge> : null}
-                    {topic ? <span className="font-sans text-sm text-secondary-foreground">{topic}</span> : null}
+                    {subject ? (
+                      <Badge
+                        variant="secondary"
+                        className={subjectTone(subject)}
+                      >
+                        {subject}
+                      </Badge>
+                    ) : null}
+                    {topic ? (
+                      <span className="font-sans text-sm text-secondary-foreground">
+                        {topic}
+                      </span>
+                    ) : null}
                   </div>
                 ) : null}
-                <CardFact label={eyebrow} value={when} status={overdue ? <Pill tone="accent">Late</Pill> : undefined} />
+                <CardFact
+                  label={eyebrow}
+                  value={when}
+                  status={overdue ? <Pill tone="accent">Late</Pill> : undefined}
+                />
                 {detail ? <p className="text-sm">{detail}</p> : null}
               </div>
             </div>
-            <CardAction variant={primary ? "default" : "outline"} onClick={() => onOpen(card)}>
+            <CardAction
+              variant={primary ? "default" : "outline"}
+              onClick={() => onOpen(card)}
+            >
               {card.action}
             </CardAction>
           </Surface>
@@ -357,9 +623,18 @@ export function NextCards({ cards, young, onOpen }: { cards: NextCard[]; young: 
   )
 }
 
-export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
+export function TextLink({
+  href,
+  children,
+}: {
+  href: string
+  children: React.ReactNode
+}) {
   return (
-    <Link href={href} className="inline-flex h-12 items-center text-base underline">
+    <Link
+      href={href}
+      className="inline-flex h-12 items-center text-base underline"
+    >
       {children}
     </Link>
   )

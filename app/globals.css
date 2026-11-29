@@ -38,6 +38,14 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
+    --color-emerald: var(--emerald);
+    --color-emerald-deep: var(--emerald-deep);
+    --color-gold: var(--gold);
+    --color-gold-ink: var(--gold-ink);
+    --color-gold-soft: var(--gold-soft);
+    --color-turquoise: var(--turquoise);
+    --color-lapis: var(--lapis);
+    --color-ruby: var(--ruby);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -48,38 +56,47 @@
 }
 
 :root {
-    --radius: 0.625rem;
-    --background: #ede8df;
-    --foreground: #4a3426;
-    --card: #e5dfd5;
-    --card-foreground: #4a3426;
-    --popover: #e5dfd5;
-    --popover-foreground: #4a3426;
-    --primary: #8b5e3c;
-    --primary-foreground: #fbf7f1;
-    --secondary: #eae4da;
-    --secondary-foreground: #6b5d4a;
-    --muted: #eae4da;
-    --muted-foreground: #9d9082;
-    --accent: #8b5e3c;
+    --radius: 0.75rem;
+    /* Islamic jewel palette: ivory parchment, mosque-tile emerald, illuminated gold, Iznik turquoise, lapis, pomegranate */
+    --background: #f7f3ea;
+    --foreground: #13312b;
+    --card: #ffffff;
+    --card-foreground: #13312b;
+    --popover: #ffffff;
+    --popover-foreground: #13312b;
+    --primary: #0b6b57;
+    --primary-foreground: #ffffff;
+    --secondary: #e6f2ed;
+    --secondary-foreground: #2c5148;
+    --muted: #efe9dc;
+    --muted-foreground: #5d6d67;
+    --accent: #0b6b57;
     --accent-foreground: #ffffff;
-    --destructive: #9b3a2a;
-    --border: #d5cebc;
-    --input: #ddd8cc;
-    --ring: #8b5e3c;
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
-    --sidebar: #e5dfd5;
-    --sidebar-foreground: #4a3426;
-    --sidebar-primary: #8b5e3c;
-    --sidebar-primary-foreground: #fbf7f1;
-    --sidebar-accent: #ede8df;
-    --sidebar-accent-foreground: #4a3426;
-    --sidebar-border: #d5cebc;
-    --sidebar-ring: #8b5e3c;
+    --destructive: #b42d3c;
+    --border: #e4dccb;
+    --input: #dcd3c0;
+    --ring: #0b6b57;
+    --emerald: #0b6b57;
+    --emerald-deep: #07463a;
+    --gold: #d9a521;
+    --gold-ink: #7f5b06;
+    --gold-soft: #fbf0cf;
+    --turquoise: #17a398;
+    --lapis: #1f4e9c;
+    --ruby: #b42d3c;
+    --chart-1: #0b6b57;
+    --chart-2: #d9a521;
+    --chart-3: #1f4e9c;
+    --chart-4: #17a398;
+    --chart-5: #b42d3c;
+    --sidebar: #fbf8f1;
+    --sidebar-foreground: #13312b;
+    --sidebar-primary: #0b6b57;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #e6f2ed;
+    --sidebar-accent-foreground: #0b6b57;
+    --sidebar-border: #e4dccb;
+    --sidebar-ring: #0b6b57;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -134,6 +151,23 @@
 
 @utility elevation {
   box-shadow: var(--shadow-border);
+}
+
+/* Eight-point star (khatam) lattice. Light lines for dark emerald surfaces. */
+@utility pattern-girih {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><g fill='none' stroke='white' stroke-opacity='0.16' stroke-width='1.2'><rect x='17' y='17' width='22' height='22'/><rect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/><path d='M0 0L17 17M56 0L39 17M0 56L17 39M56 56L39 39'/><circle cx='28' cy='28' r='5'/></g></svg>");
+  background-size: 56px 56px;
+}
+
+/* Same lattice in faint emerald for parchment backgrounds. */
+@utility pattern-girih-light {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><g fill='none' stroke='rgb(11,107,87)' stroke-opacity='0.08' stroke-width='1.2'><rect x='17' y='17' width='22' height='22'/><rect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/><path d='M0 0L17 17M56 0L39 17M0 56L17 39M56 56L39 39'/><circle cx='28' cy='28' r='5'/></g></svg>");
+  background-size: 56px 56px;
+}
+
+/* Illuminated-manuscript border stripe */
+@utility illumination {
+  background-image: linear-gradient(90deg, var(--emerald) 0%, var(--turquoise) 35%, var(--gold) 65%, var(--lapis) 100%);
 }
 
 [data-slot="button"],
