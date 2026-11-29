@@ -145,7 +145,15 @@ export function StudentFrame({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
-  if (!person || !student.session) return null
+  if (!student.session) return null
+  if (!student.ready) {
+    return (
+      <main className="flex min-h-svh items-center justify-center px-4">
+        <p className="text-muted-foreground">Loading your Sabaq…</p>
+      </main>
+    )
+  }
+  if (!person) return null
   if (!online) {
     return (
       <main className="flex min-h-svh flex-col items-start justify-center gap-4 px-4">

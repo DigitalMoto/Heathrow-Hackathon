@@ -30,7 +30,13 @@ export default function SubtopicPage() {
         {subtopic.teacherLed ? (
           <CardAction onClick={() => router.push(`/student/do/record-${subtopic.id}`)}>Record</CardAction>
         ) : (
-          <CardAction onClick={() => router.push(`/student/do/${student.beginPractice(subtopic.id)}`)}>Practise</CardAction>
+          <CardAction
+            onClick={() => {
+              void student.beginPractice(subtopic.id).then((id) => router.push(`/student/do/${id}`))
+            }}
+          >
+            Practise
+          </CardAction>
         )}
       </Surface>
       {lessons.length ? (

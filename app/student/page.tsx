@@ -70,11 +70,11 @@ export default function HomePage() {
 
   if (!person) return null
 
-  function open(card: NextCard) {
+  async function open(card: NextCard) {
     if (card.kind === "Due work") {
       const work = student.data.assignments.find((item) => item.id === card.key)
       if (!work) return
-      const id = student.beginAssignment(work.id)
+      const id = await student.beginAssignment(work.id)
       router.push(`/student/do/${id}`)
       return
     }
@@ -82,7 +82,7 @@ export default function HomePage() {
       router.push(`/student/do/record-${card.subtopicId}`)
       return
     }
-    const id = student.beginPractice(card.subtopicId)
+    const id = await student.beginPractice(card.subtopicId)
     router.push(`/student/do/${id}`)
   }
 

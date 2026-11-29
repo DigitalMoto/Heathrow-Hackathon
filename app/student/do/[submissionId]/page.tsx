@@ -68,8 +68,9 @@ export default function DoPage() {
   useEffect(() => {
     if (recording || left !== 0 || handed.current) return
     handed.current = true
-    student.handIn(id)
-    router.replace(`/student/do/${id}/result`)
+    void student.handIn(id).then((result) => {
+      if (result.ok || result.error === "Handed in") router.replace(`/student/do/${id}/result`)
+    })
   }, [id, left, recording, router, student])
 
   if (!person) return null
@@ -127,8 +128,9 @@ export default function DoPage() {
       {questions.length === 0 ? <p>There are no questions in this set yet.</p> : null}
       <CardAction
         onClick={() => {
-          const result = student.handIn(id)
-          if (result.ok || result.error === "Handed in") router.push(`/student/do/${id}/result`)
+          void student.handIn(id).then((result) => {
+            if (result.ok || result.error === "Handed in") router.push(`/student/do/${id}/result`)
+          })
         }}
       >
         Hand in

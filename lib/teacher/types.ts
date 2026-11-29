@@ -1,3 +1,5 @@
+import type { LessonAdaptationId, LessonPreferenceId } from "@/lib/learning/lesson-customisation"
+
 export type Role = "SchoolAdmin" | "Teacher"
 
 export type Audience = "Boys" | "Girls" | "Mixed"
@@ -111,6 +113,8 @@ export type Student = {
   lastActive?: string
   streak: number
   archivedFromClassId?: string
+  learningPreferences?: LessonPreferenceId[]
+  learningNeeds?: LessonAdaptationId[]
 }
 
 export type Subject = {
@@ -158,6 +162,8 @@ export type Subtopic = {
   madrasahFit?: MadrasahFit
   madrasahReason?: string
   notes?: string
+  lessonPreferences?: LessonPreferenceId[]
+  lessonAdaptations?: LessonAdaptationId[]
   archived?: boolean
 }
 
@@ -214,7 +220,7 @@ export type Question = {
 }
 
 export type LessonBlock =
-  | { type: "text"; text: string }
+  | { type: "text"; text: string; pedagogy?: LessonPreferenceId }
   | {
       type: "arabic"
       arabic: string

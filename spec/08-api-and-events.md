@@ -83,6 +83,7 @@ A refused request returns `{statusCode, message, errors: {field: [text]}}`. The 
 |---|---|---|---|
 | GET `/curriculum/tree` | Staff | Subjects, topics and subtopics with `hasContent` and content counts. | B-04 |
 | POST `/subjects/create`, `/subjects/update`, `/topics/create`, `/topics/update`, `/subtopics/create`, `/subtopics/update` | Staff | `{name, order, ...}`. A subject has `kind`. A subtopic has `importance`, `prerequisiteIds[]` (400 on a cycle) and `traditionTag`. Updates carry `version`. | B-04 |
+| POST `/curriculum/expand` | Staff | `{subtopicId, focus?, questionCount?, includeLesson?, learningPreferences[]?, lessonAdaptations[]?, studentId?}`. Merges syllabus subtopic tags with an optional student learning profile. Server calls Gemini (`GEMINI_API_KEY`) and returns draft lesson blocks (optional `pedagogy` per text block) and questions; the teacher saves into Content as Draft. | B-04 |
 | GET `/class-scheme/get` | Staff | `?classId`. Opened subtopics with `openedAt`, and the class's student exceptions. | B-05 |
 | POST `/class-scheme/open`, `/class-scheme/close` | Staff | `{classId, subtopicIds[]}`. Opening a subtopic that is already open changes nothing. Closing keeps progress and hides the subtopic from Next up. | B-05 |
 | POST `/student-exceptions/set` | Staff | `{classId, studentId, subtopicId, state}`, with state `opened`, `locked`, `exempt` or `clear`. A change to or from `exempt` publishes `EvidenceChanged`. | B-05, A-16 |

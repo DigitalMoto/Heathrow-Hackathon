@@ -7,6 +7,13 @@ import { Button } from "@/components/ui/button"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import { LessonCustomisationPicker } from "@/components/teacher/lesson-customisation-picker"
+import {
+  sanitiseAdaptationIds,
+  sanitisePreferenceIds,
+  type LessonAdaptationId,
+  type LessonPreferenceId,
+} from "@/lib/learning/lesson-customisation"
 import type { Subject, Subtopic, Topic } from "@/lib/teacher/types"
 import { useTeacher } from "@/lib/teacher/store"
 
@@ -28,6 +35,8 @@ export function CurriculumCustomise({
   const [notes, setNotes] = useState("")
   const [topicName, setTopicName] = useState("")
   const [subtopicName, setSubtopicName] = useState("")
+  const [lessonPreferences, setLessonPreferences] = useState<LessonPreferenceId[]>([])
+  const [lessonAdaptations, setLessonAdaptations] = useState<LessonAdaptationId[]>([])
 
   const level = subtopic ? "subtopic" : topic ? "topic" : subject ? "subject" : null
   const levelLabel =
@@ -46,10 +55,36 @@ export function CurriculumCustomise({
     else setNotes("")
   }, [subject, topic, subtopic])
 
+  useEffect(() => {
+    if (subtopic) {
+      setLessonPreferences(sanitisePreferenceIds(subtopic.lessonPreferences))
+      setLessonAdaptations(sanitiseAdaptationIds(subtopic.lessonAdaptations))
+    } else {
+      setLessonPreferences([])
+      setLessonAdaptations([])
+    }
+  }, [subtopic])
+
+  function saveLessonCustomisation() {
+    if (!subtopic) return
+    const result = teacher.saveCurriculum("subtopic", {
+      ...subtopic,
+      lessonPreferences,
+      lessonAdaptations,
+    })
+    if (!result.ok) toast.error(result.error)
+    else toast.success("Lesson customisation saved for this syllabus point")
+  }
+
   function saveNotes() {
     if (!level) return
     if (subtopic) {
-      const result = teacher.saveCurriculum("subtopic", { ...subtopic, notes })
+      const result = teacher.saveCurriculum("subtopic", {
+        ...subtopic,
+        notes,
+        lessonPreferences,
+        lessonAdaptations,
+      })
       if (!result.ok) toast.error(result.error)
       else toast.success("Teaching notes saved")
       return
@@ -138,6 +173,19 @@ export function CurriculumCustomise({
       ) : (
         <p className="text-sm text-muted-foreground">Select a subject, topic or subtopic to add notes.</p>
       )}
+      {subtopic ? (
+        <section className="flex flex-col gap-3 border-t border-border pt-4">
+          <LessonCustomisationPicker
+            preferences={lessonPreferences}
+            adaptations={lessonAdaptations}
+            onPreferencesChange={setLessonPreferences}
+            onAdaptationsChange={setLessonAdaptations}
+          />
+          <Button type="button" className="h-11 w-fit" onClick={saveLessonCustomisation}>
+            Save lesson customisation
+          </Button>
+        </section>
+      ) : null}
       <form className="flex flex-col gap-3" onSubmit={addTopic}>
         <Field>
           <FieldLabel htmlFor="new-topic-name">Add topic in {subject?.name ?? "this subject"}</FieldLabel>

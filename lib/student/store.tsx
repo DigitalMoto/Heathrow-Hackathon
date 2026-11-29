@@ -1,9 +1,19 @@
 "use client"
 
-import { createContext, useContext, useState, useSyncExternalStore } from "react"
+import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore } from "react"
 
 import { createSeed } from "@/lib/teacher/seed"
 import type { Data, Question, Submission, SubmissionStatus } from "@/lib/teacher/types"
+import {
+  fetchBootstrap,
+  handInSubmission,
+  startPractice,
+  startSubmission,
+  studentApiEnabled,
+  studentLogin,
+  studentLogout,
+  type StudentBootstrap,
+} from "@/lib/student/client"
 import {
   levelOf,
   markAnswer,
@@ -53,13 +63,13 @@ type StudentApi = {
   awards: Record<string, Award>
   weekly: Record<string, number>
   tick: number
-  signIn: (code: string, username: string, pin: string) => Result
-  signInPictures: (code: string, username: string, sequence: number[]) => Result
+  signIn: (code: string, username: string, pin: string) => Promise<Result>
+  signInPictures: (code: string, username: string, sequence: number[]) => Promise<Result>
   signOut: () => void
   saveAnswer: (submissionId: string, questionId: string, answer: string) => void
-  beginAssignment: (assignmentId: string) => string
-  beginPractice: (subtopicId: string) => string
-  handIn: (submissionId: string) => Result
+  beginAssignment: (assignmentId: string) => Promise<string>
+  beginPractice: (subtopicId: string) => Promise<string>
+  handIn: (submissionId: string) => Promise<Result>
   planWork: (assignmentId: string, day: string) => void
   setMotion: (motion: MotionSetting) => void
   setSound: (sound: boolean) => void
@@ -103,6 +113,16 @@ function studentData(): Data {
     status: "Open",
   })
   return data
+}
+
+function apiShellData(): Data {
+  const seed = createSeed()
+  return {
+    ...seed,
+    staff: [],
+    submissions: [],
+    students: seed.students.map((item) => ({ ...item, pin: "" })),
+  }
 }
 
 function weeklySeed(data: Data) {
@@ -179,9 +199,11 @@ function uid(prefix: string) {
 }
 
 export function StudentProvider({ children }: { children: React.ReactNode }) {
+  const apiOn = studentApiEnabled()
   const storedDevice = useSyncExternalStore(subscribe, readDevice, () => emptyDevice)
   const storedSession = useSyncExternalStore(subscribe, readSession, () => null)
-  const [data] = useState<Data>(() => studentData())
+  const [data, setData] = useState<Data>(() => (apiOn ? apiShellData() : studentData()))
+  const [synced, setSynced] = useState(!apiOn)
   const [session, setSession] = useState<Session | null | undefined>(undefined)
   const [device, setDevice] = useState<Device | undefined>(undefined)
   const [notice, setNotice] = useState<string | null>(null)
@@ -219,6 +241,51 @@ export function StudentProvider({ children }: { children: React.ReactNode }) {
     else localStorage.removeItem(SESSION_KEY)
     setSession(next)
   }
+
+  const applyBootstrap = useCallback((boot: StudentBootstrap) => {
+    setData(boot.data)
+    setWeekly(boot.weekly)
+    setProfileMap((current) => ({
+      ...current,
+      [boot.student.id]: {
+        motion: boot.profile.motion,
+        onBoards: boot.profile.onBoards,
+        tile: current[boot.student.id]?.tile ?? 0,
+        totalXp: boot.profile.totalXp,
+        todayXp: boot.profile.todayXp,
+        grace: boot.profile.grace,
+      },
+    }))
+  }, [])
+
+  const refreshFromServer = useCallback(async () => {
+    const boot = await fetchBootstrap()
+    applyBootstrap(boot)
+    return boot
+  }, [applyBootstrap])
+
+  useEffect(() => {
+    if (!apiOn || !active?.studentId) {
+      setSynced(true)
+      return
+    }
+    let cancelled = false
+    setSynced(false)
+    fetchBootstrap()
+      .then((boot) => {
+        if (cancelled) return
+        applyBootstrap(boot)
+        setSynced(true)
+      })
+      .catch(() => {
+        if (cancelled) return
+        writeSession(null)
+        setSynced(true)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [active?.studentId, apiOn, applyBootstrap])
 
   function attempt(code: string, username: string, secretOk: boolean): Result {
     const school = data.schools.find((item) => item.code.toUpperCase() === code.trim().toUpperCase())
@@ -279,7 +346,7 @@ export function StudentProvider({ children }: { children: React.ReactNode }) {
   }
 
   const api: StudentApi = {
-      ready: true,
+      ready: synced,
       notice,
       session: active,
       data,
@@ -292,14 +359,40 @@ export function StudentProvider({ children }: { children: React.ReactNode }) {
       weekly,
       tick,
       pictureCode: (studentId) => pictureCodes[studentId] ?? null,
-      signIn: (code, username, pin) => {
-        const school = data.schools.find((item) => item.code.toUpperCase() === code.trim().toUpperCase())
-        const person = data.students.find(
-          (item) => item.schoolId === school?.id && item.username === username.trim().toLowerCase(),
-        )
-        return attempt(code, username, Boolean(person && person.pin === pin.trim()))
+      signIn: async (code, username, pin) => {
+        if (!apiOn) {
+          const school = data.schools.find((item) => item.code.toUpperCase() === code.trim().toUpperCase())
+          const person = data.students.find(
+            (item) => item.schoolId === school?.id && item.username === username.trim().toLowerCase(),
+          )
+          return attempt(code, username, Boolean(person && person.pin === pin.trim()))
+        }
+        try {
+          await studentLogin(code, username, pin)
+          writeDevice({ ...currentDevice, fails: 0, schoolCode: code.trim().toUpperCase() })
+          const boot = await refreshFromServer()
+          const count = (active?.studentId === boot.student.id ? active.count : 0) + 1
+          writeSession({ studentId: boot.student.id, signedInAt: Date.now(), count })
+          setNotice(null)
+          return { ok: true }
+        } catch (error) {
+          const message = error instanceof Error ? error.message : "Could not sign in."
+          const fails = currentDevice.fails + 1
+          writeDevice({
+            ...currentDevice,
+            fails,
+            schoolCode: code.trim().toUpperCase() || currentDevice.schoolCode,
+          })
+          return {
+            ok: false,
+            error: fails >= 5
+              ? "Too many tries. Ask your teacher to reset your PIN."
+              : message,
+          }
+        }
       },
-      signInPictures: (code, username, sequence) => {
+      signInPictures: async (code, username, sequence) => {
+        if (apiOn) return { ok: false, error: "Use your PIN to sign in." }
         const school = data.schools.find((item) => item.code.toUpperCase() === code.trim().toUpperCase())
         const person = data.students.find(
           (item) => item.schoolId === school?.id && item.username === username.trim().toLowerCase(),
@@ -308,7 +401,10 @@ export function StudentProvider({ children }: { children: React.ReactNode }) {
         const ok = Boolean(expected && expected.join() === sequence.join())
         return attempt(code, username, ok)
       },
-      signOut: () => writeSession(null),
+      signOut: () => {
+        if (apiOn) void studentLogout()
+        writeSession(null)
+      },
       saveAnswer: (submissionId, questionId, answer) => {
         setPlays((current) => ({
           ...current,
@@ -318,7 +414,27 @@ export function StudentProvider({ children }: { children: React.ReactNode }) {
           },
         }))
       },
-      beginAssignment: (assignmentId) => {
+      beginAssignment: async (assignmentId) => {
+        if (apiOn) {
+          const started = await startSubmission(assignmentId)
+          const boot = await refreshFromServer()
+          const assessment = boot.data.assessments.find(
+            (item) =>
+              item.id ===
+              boot.data.assignments.find((work) => work.id === assignmentId)?.assessmentId,
+          )
+          const timed = Boolean(assessment?.timeLimit || started.kind === "Exam")
+          setPlays((current) => ({
+            ...current,
+            [started.submissionId]: {
+              answers: current[started.submissionId]?.answers ?? {},
+              startedAt: timed
+                ? (current[started.submissionId]?.startedAt ?? Date.now())
+                : undefined,
+            },
+          }))
+          return started.submissionId
+        }
         const existing = data.submissions.find(
           (item) => item.assignmentId === assignmentId && item.studentId === active?.studentId,
         )
@@ -354,7 +470,16 @@ export function StudentProvider({ children }: { children: React.ReactNode }) {
         }))
         return id
       },
-      beginPractice: (subtopicId) => {
+      beginPractice: async (subtopicId) => {
+        if (apiOn) {
+          const started = await startPractice(subtopicId)
+          setPlays((current) => ({
+            ...current,
+            [started.submissionId]: { answers: {}, subtopicId },
+          }))
+          await refreshFromServer()
+          return started.submissionId
+        }
         const id = uid("practice")
         data.submissions.push({
           id,
@@ -368,11 +493,34 @@ export function StudentProvider({ children }: { children: React.ReactNode }) {
         setPlays((current) => ({ ...current, [id]: { answers: {}, subtopicId } }))
         return id
       },
-      handIn: (submissionId) => {
+      handIn: async (submissionId) => {
         const submission = data.submissions.find((item) => item.id === submissionId)
         if (!submission || !student) return { ok: false, error: "This work is not yours." }
         if (submission.status === "Handed in" || submission.status === "Returned") {
           return { ok: false, error: "Handed in" }
+        }
+        if (apiOn) {
+          const answers = Object.entries(plays[submissionId]?.answers ?? {}).map(
+            ([questionId, value]) => ({ questionId, value }),
+          )
+          try {
+            const result = await handInSubmission(submissionId, answers)
+            const kept: { label: string; amount: number }[] = []
+            if (result.xpAwarded) kept.push({ label: "XP", amount: result.xpAwarded })
+            if (result.xpMessages?.length) {
+              for (const line of result.xpMessages) {
+                const match = line.match(/^(.+?)\s*\+(\d+)/)
+                if (match) kept.push({ label: match[1].trim(), amount: Number(match[2]) })
+              }
+            }
+            setAwards((current) => ({ ...current, [submissionId]: kept }))
+            await refreshFromServer()
+            return { ok: true }
+          } catch (error) {
+            const message = error instanceof Error ? error.message : "Could not hand in."
+            if (message.includes("already handed")) return { ok: false, error: "Handed in" }
+            return { ok: false, error: message }
+          }
         }
         const questions = questionsFor(submissionId)
         const answers = plays[submissionId]?.answers ?? {}

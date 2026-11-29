@@ -76,6 +76,10 @@ type TeacherApi = {
   }) => Result & { pin?: string; username?: string; code?: string }
   resetPin: (studentId: string, pin: string) => Result & { pin?: string }
   editStudent: (studentId: string, displayName: string, ageBand: Student["ageBand"]) => Result
+  saveLearningProfile: (
+    studentId: string,
+    profile: { learningPreferences: Student["learningPreferences"]; learningNeeds: Student["learningNeeds"] },
+  ) => Result
   moveStudent: (studentId: string, classId: string) => Result
   archiveStudent: (studentId: string) => Result
   saveSchool: (patch: Partial<Data["schools"][number]>) => Result
@@ -509,6 +513,22 @@ export function TeacherProvider({ children }: { children: React.ReactNode }) {
             item.id === studentId ? { ...item, displayName: displayName.trim(), ageBand } : item,
           ),
         }))
+        return { ok: true }
+      },
+      saveLearningProfile(studentId, profile) {
+        commit((current) => ({
+          ...current,
+          students: current.students.map((item) =>
+            item.id === studentId
+              ? {
+                  ...item,
+                  learningPreferences: profile.learningPreferences,
+                  learningNeeds: profile.learningNeeds,
+                }
+              : item,
+          ),
+        }))
+        audit("Learning profile", { studentId })
         return { ok: true }
       },
       moveStudent(studentId, classId) {

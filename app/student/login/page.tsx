@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { studentApiEnabled } from "@/lib/student/client"
 import { pictures, useStudent } from "@/lib/student/store"
 
 export default function StudentLoginPage() {
@@ -23,7 +24,7 @@ export default function StudentLoginPage() {
   const person = student.data.students.find(
     (item) => item.username === username.trim().toLowerCase() && student.pictureCode(item.id),
   )
-  const picture = Boolean(person && person.ageBand === "A")
+  const picture = Boolean(person && person.ageBand === "A" && !studentApiEnabled())
 
   return (
     <AuthFrame
@@ -41,15 +42,17 @@ export default function StudentLoginPage() {
             className="flex flex-col gap-5"
             onSubmit={(event) => {
               event.preventDefault()
-              const result = picture
-                ? student.signInPictures(code, username, picturesChosen)
-                : student.signIn(code, username, pin)
-              if (!result.ok) {
-                setError(result.error)
-                setPictures([])
-                return
-              }
-              router.push("/student")
+              void (async () => {
+                const result = picture
+                  ? await student.signInPictures(code, username, picturesChosen)
+                  : await student.signIn(code, username, pin)
+                if (!result.ok) {
+                  setError(result.error)
+                  setPictures([])
+                  return
+                }
+                router.push("/student")
+              })()
             }}
           >
             <FieldGroup>

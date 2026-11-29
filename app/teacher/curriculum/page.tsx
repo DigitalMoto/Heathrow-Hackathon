@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react"
 
 import { Pill } from "@/components/meta"
 import { CurriculumCustomise } from "@/components/teacher/curriculum-customise"
+import { CurriculumExpand } from "@/components/teacher/curriculum-expand"
 import { LessonBlocks } from "@/components/teacher/lesson-blocks"
 import { Button } from "@/components/ui/button"
 import { hasContent, subjectTree } from "@/lib/teacher/read"
@@ -148,6 +149,16 @@ export default function CurriculumPage() {
                   {subtopic.notes}
                 </p>
               ) : null}
+              {subtopic.lessonPreferences?.length || subtopic.lessonAdaptations?.length ? (
+                <p className="text-muted-foreground">
+                  <span className="font-medium text-foreground">Lesson customisation: </span>
+                  {[...(subtopic.lessonPreferences ?? []), ...(subtopic.lessonAdaptations ?? [])].length} tag
+                  {[...(subtopic.lessonPreferences ?? []), ...(subtopic.lessonAdaptations ?? [])].length === 1
+                    ? ""
+                    : "s"}{" "}
+                  set on this syllabus point
+                </p>
+              ) : null}
               {topic?.notes ? (
                 <p className="text-muted-foreground">
                   <span className="font-medium text-foreground">Topic: </span>
@@ -212,6 +223,7 @@ export default function CurriculumPage() {
         subtopic={subtopic}
         topicCount={subject?.topics.length ?? 0}
       />
+      <CurriculumExpand subtopic={subtopic} />
     </div>
   )
 }

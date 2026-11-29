@@ -37,8 +37,8 @@ export default function WorkPage() {
   const mine = student.data.assignments.filter((work) => work.studentIds.includes(studentId))
   const end = weekEnd(now)
 
-  function open(work: Assignment) {
-    const id = student.beginAssignment(work.id)
+  async function open(work: Assignment) {
+    const id = await student.beginAssignment(work.id)
     router.push(`/student/do/${id}`)
   }
 

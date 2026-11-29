@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 
 import { Pill } from "@/components/meta"
+import { LessonCustomisationPicker } from "@/components/teacher/lesson-customisation-picker"
 import { ErrorState, EmptyState } from "@/components/teacher/states"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -12,6 +13,12 @@ import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import {
+  sanitiseAdaptationIds,
+  sanitisePreferenceIds,
+  type LessonAdaptationId,
+  type LessonPreferenceId,
+} from "@/lib/learning/lesson-customisation"
 import { formatDay, ratingWord } from "@/lib/teacher/format"
 import { staffName, studentProgress, subjectTree } from "@/lib/teacher/read"
 import { useTeacher } from "@/lib/teacher/store"
@@ -24,12 +31,20 @@ export default function StudentPage() {
   const [note, setNote] = useState("Listen for the nasal sound")
   const subtopicId = "sub-idgham"
   const viewed = useRef(false)
+  const [learningPreferences, setLearningPreferences] = useState<LessonPreferenceId[]>([])
+  const [learningNeeds, setLearningNeeds] = useState<LessonAdaptationId[]>([])
 
   useEffect(() => {
     if (viewed.current || !student || !teacher.canSeeStudent(student.id)) return
     viewed.current = true
     teacher.auditView(student.id)
   }, [student, teacher])
+
+  useEffect(() => {
+    if (!student) return
+    setLearningPreferences(sanitisePreferenceIds(student.learningPreferences))
+    setLearningNeeds(sanitiseAdaptationIds(student.learningNeeds))
+  }, [student])
 
   if (!student) return <ErrorState message="This page does not exist any more." />
   if (!teacher.canSeeStudent(student.id)) return <ErrorState message="You can only see students in your classes." />
@@ -52,7 +67,7 @@ export default function StudentPage() {
       </div>
       <Tabs defaultValue="curriculum">
         <TabsList>
-          {["Curriculum", "Next up", "Focus points", "Work", "Recitation", "Placement"].map((label) => (
+          {["Curriculum", "Learning", "Next up", "Focus points", "Work", "Recitation", "Placement"].map((label) => (
             <TabsTrigger key={label} value={label.toLowerCase().replace(" ", "-")}>{label}</TabsTrigger>
           ))}
         </TabsList>
@@ -83,6 +98,31 @@ export default function StudentPage() {
               ))}
             </div>
           )}
+        </TabsContent>
+        <TabsContent value="learning">
+          <p className="mb-4 text-sm text-muted-foreground">
+            Lesson formats and adaptations for {student.displayName}. These combine with settings on each syllabus
+            subtopic when they open lessons.
+          </p>
+          <LessonCustomisationPicker
+            preferences={learningPreferences}
+            adaptations={learningNeeds}
+            onPreferencesChange={setLearningPreferences}
+            onAdaptationsChange={setLearningNeeds}
+          />
+          <Button
+            className="mt-4 h-11 w-fit"
+            onClick={() => {
+              const result = teacher.saveLearningProfile(student.id, {
+                learningPreferences,
+                learningNeeds,
+              })
+              if (!result.ok) toast.error(result.error)
+              else toast.success("Learning profile saved")
+            }}
+          >
+            Save learning profile
+          </Button>
         </TabsContent>
         <TabsContent value="next-up">
           <label className="mb-3 flex items-center gap-2 text-sm">
