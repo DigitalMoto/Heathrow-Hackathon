@@ -8,11 +8,14 @@ import {
   CircleCheckIcon,
   ClipboardCheckIcon,
   ClipboardListIcon,
+  ClockIcon,
+  GraduationCapIcon,
   LayoutGridIcon,
   LibraryIcon,
   MicIcon,
   MonitorIcon,
   PlusIcon,
+  SparklesIcon,
   TargetIcon,
   UsersIcon,
 } from "lucide-react"
@@ -20,9 +23,11 @@ import {
 import { EightStar, Mosaic } from "@/components/student/bits"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
+import { workHandInSummary } from "@/lib/learning/work-progress"
 import { formatDay } from "@/lib/teacher/format"
 import { subtopicPath } from "@/lib/teacher/read"
 import { useTeacher } from "@/lib/teacher/store"
+import type { Assessment, Assignment } from "@/lib/teacher/types"
 
 const DAY = 24 * 60 * 60 * 1000
 
@@ -55,22 +60,25 @@ export default function DashboardPage() {
     (item) => item.status === "Handed in" && assignments.some((work) => work.id === item.assignmentId),
   )
   const recordings = teacher.data.recordings.filter((item) => classIds.has(item.classId) && !item.returned && !item.deleted)
-  const focus = teacher.data.focus.filter((item) => item.status === "Open" && classIds.has(item.classId))
+  const focus = teacher.data.focus
+    .filter((item) => item.status === "Open" && classIds.has(item.classId))
+    .sort((a, b) => Number(b.pinned) - Number(a.pinned))
+  const staffNotes = teacher.data.notifications.filter((item) => item.staffId === staff?.id && !item.read)
+  const dueThisWeek = assignments.filter((work) => {
+    const due = new Date(work.dueAt).getTime()
+    return due >= now && due <= now + 7 * DAY
+  })
+  const dueWeekHanded = dueThisWeek.reduce((sum, work) => sum + workHandInSummary(teacher.data, work, teacher.data.assessments.find((item) => item.id === work.assessmentId)).count, 0)
+  const dueWeekTotal = dueThisWeek.reduce((sum, work) => sum + work.studentIds.length, 0)
 
   const titleOf = (assessmentId: string) => teacher.data.assessments.find((item) => item.id === assessmentId)?.title ?? "Work"
+  const assessmentOf = (assessmentId: string) => teacher.data.assessments.find((item) => item.id === assessmentId)
+  const exams = assignments.filter((work) => assessmentOf(work.assessmentId)?.kind === "Exam")
+  const homework = assignments.filter((work) => assessmentOf(work.assessmentId)?.kind === "Homework")
   const roomName = (classId: string) => teacher.data.classes.find((item) => item.id === classId)?.name
   const toMark = assignments
     .map((work) => ({ work, count: waiting.filter((item) => item.assignmentId === work.id).length }))
     .filter((item) => item.count > 0)
-  const handedTotals = assignments.reduce(
-    (sum, work) => {
-      sum.handed += teacher.data.submissions.filter((item) => item.assignmentId === work.id && item.status !== "Not started").length
-      sum.total += work.studentIds.length
-      return sum
-    },
-    { handed: 0, total: 0 },
-  )
-
   const todo = [
     waiting.length ? `${plural(waiting.length, "piece")} of work to mark` : null,
     recordings.length ? `${plural(recordings.length, "recording")} to listen to` : null,
@@ -145,18 +153,18 @@ export default function DashboardPage() {
         />
         <ActionTile
           href="/teacher/work"
-          icon={ClipboardListIcon}
-          tone="turquoise"
-          count={assignments.length}
-          label="Work set"
-          detail={assignments.length ? `${handedTotals.handed} of ${handedTotals.total} handed in` : "No work set yet."}
-          cta="Set new work"
+          icon={ClockIcon}
+          tone={dueThisWeek.length ? "turquoise" : "emerald"}
+          count={dueThisWeek.length}
+          label="Due this week"
+          detail={dueThisWeek.length ? `${dueWeekHanded} of ${dueWeekTotal} handed in` : "No work due this week."}
+          cta="See all work"
         />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Panel title="Needs your attention" className="lg:col-span-2">
-          {toMark.length === 0 && focus.length === 0 ? (
+          {toMark.length === 0 && focus.length === 0 && staffNotes.length === 0 && exams.length === 0 ? (
             <div className="flex flex-col items-center gap-3 rounded-xl bg-secondary/60 px-6 py-8 text-center">
               <EightStar className="size-10 text-gold" />
               <p className="font-heading text-xl">Nothing needs you right now</p>
@@ -168,6 +176,43 @@ export default function DashboardPage() {
             </div>
           ) : (
             <ul className="flex flex-col divide-y divide-border/60">
+              {staffNotes.slice(0, 2).map((item) => (
+                <li key={item.id} className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className={`inline-flex size-10 shrink-0 items-center justify-center rounded-xl ${tones.emerald.icon}`}>
+                      <SparklesIcon className="size-5" aria-hidden />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium">{item.text}</p>
+                    </div>
+                  </div>
+                  <Button variant="outline" className="shrink-0" render={<Link href={item.href} />} nativeButton={false}>
+                    Open
+                  </Button>
+                </li>
+              ))}
+              {exams.slice(0, 1).map((work) => {
+                const assessment = assessmentOf(work.assessmentId)
+                const summary = workHandInSummary(teacher.data, work, assessment)
+                return (
+                  <li key={work.id} className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className={`inline-flex size-10 shrink-0 items-center justify-center rounded-xl ${tones.lapis.icon}`}>
+                        <GraduationCapIcon className="size-5" aria-hidden />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate font-semibold">{titleOf(work.assessmentId)}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {roomName(work.classId)} · {summary.count} of {summary.total} {assessment?.paper ? "results recorded" : "handed in"}
+                        </p>
+                      </div>
+                    </div>
+                    <Button variant="outline" className="shrink-0" render={<Link href={`/teacher/work/${work.id}`} />} nativeButton={false}>
+                      View exam
+                    </Button>
+                  </li>
+                )
+              })}
               {toMark.slice(0, 4).map((item) => (
                 <li key={item.work.id} className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
                   <div className="flex min-w-0 items-center gap-3">
@@ -264,44 +309,14 @@ export default function DashboardPage() {
         {assignments.length === 0 ? (
           <p className="text-sm text-muted-foreground">No work set yet. Set a quiz or recitation for a class to see hand-ins here.</p>
         ) : (
-          <ul className="grid gap-3 md:grid-cols-2">
-            {assignments.map((work) => {
-              const handed = teacher.data.submissions.filter((item) => item.assignmentId === work.id && item.status !== "Not started").length
-              const total = work.studentIds.length
-              const due = new Date(work.dueAt).getTime()
-              const overdue = due < now
-              const soon = !overdue && due - now < 7 * DAY
-              const pct = total ? Math.round((handed / total) * 100) : 0
-              return (
-                <li key={work.id}>
-                  <Link
-                    href={`/teacher/work/${work.id}`}
-                    className="group flex flex-col gap-3 rounded-xl border border-border/70 p-4 transition-[translate,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-emerald/30 hover:shadow-[0_10px_22px_-12px_rgba(7,70,58,0.45)]"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="truncate font-semibold group-hover:text-emerald">{titleOf(work.assessmentId)}</p>
-                        <p className="text-sm text-muted-foreground">{roomName(work.classId)}</p>
-                      </div>
-                      <span
-                        className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${overdue ? "bg-ruby/10 text-ruby" : soon ? "bg-gold-soft text-gold-ink" : "bg-muted text-secondary-foreground"}`}
-                      >
-                        {overdue ? "Overdue" : `Due ${formatDay(work.dueAt)}`}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Handed in">
-                        <div className="h-full rounded-full bg-gradient-to-r from-emerald to-turquoise" style={{ width: `${Math.max(pct, 3)}%` }} />
-                      </div>
-                      <span className="shrink-0 text-xs font-semibold text-secondary-foreground tabular-nums">
-                        {handed} of {total} in
-                      </span>
-                    </div>
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
+          <div className="flex flex-col gap-6">
+            {exams.length ? (
+              <WorkGroup title="Exams" icon={GraduationCapIcon} work={exams} now={now} titleOf={titleOf} roomName={roomName} assessmentOf={assessmentOf} data={teacher.data} />
+            ) : null}
+            {homework.length ? (
+              <WorkGroup title="Homework" icon={BookOpenIcon} work={homework} now={now} titleOf={titleOf} roomName={roomName} assessmentOf={assessmentOf} data={teacher.data} />
+            ) : null}
+          </div>
         )}
       </Panel>
 
@@ -415,4 +430,74 @@ function Panel({
 
 function activeStudentsSafe(teacher: ReturnType<typeof useTeacher>, classId: string) {
   return teacher.data.students.filter((item) => item.classId === classId && item.status !== "Archived")
+}
+
+function WorkGroup({
+  title,
+  icon: Icon,
+  work,
+  now,
+  titleOf,
+  roomName,
+  assessmentOf,
+  data,
+}: {
+  title: string
+  icon: React.ComponentType<{ className?: string }>
+  work: Assignment[]
+  now: number
+  titleOf: (id: string) => string
+  roomName: (classId: string) => string | undefined
+  assessmentOf: (id: string) => Assessment | undefined
+  data: ReturnType<typeof useTeacher>["data"]
+}) {
+  return (
+    <div className="flex flex-col gap-3">
+      <h3 className="flex items-center gap-2 text-sm font-semibold text-secondary-foreground">
+        <Icon className="size-4 text-emerald" aria-hidden />
+        {title}
+      </h3>
+      <ul className="grid gap-3 md:grid-cols-2">
+        {work.map((item) => {
+          const assessment = assessmentOf(item.assessmentId)
+          const summary = workHandInSummary(data, item, assessment)
+          const due = new Date(item.dueAt).getTime()
+          const overdue = due < now
+          const soon = !overdue && due - now < 7 * DAY
+          const pct = summary.total ? Math.round((summary.count / summary.total) * 100) : 0
+          return (
+            <li key={item.id}>
+              <Link
+                href={`/teacher/work/${item.id}`}
+                className="group flex flex-col gap-3 rounded-xl border border-border/70 p-4 transition-[translate,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-emerald/30 hover:shadow-[0_10px_22px_-12px_rgba(7,70,58,0.45)]"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold group-hover:text-emerald">{titleOf(item.assessmentId)}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {roomName(item.classId)}
+                      {assessment?.paper ? " · On paper" : ""}
+                    </p>
+                  </div>
+                  <span
+                    className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${item.status === "Closed" ? "bg-muted text-secondary-foreground" : overdue ? "bg-ruby/10 text-ruby" : soon ? "bg-gold-soft text-gold-ink" : "bg-muted text-secondary-foreground"}`}
+                  >
+                    {item.status === "Closed" ? "Closed" : overdue ? "Overdue" : `Due ${formatDay(item.dueAt)}`}
+                  </span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Progress">
+                    <div className="h-full rounded-full bg-gradient-to-r from-emerald to-turquoise" style={{ width: `${Math.max(pct, 3)}%` }} />
+                  </div>
+                  <span className="shrink-0 text-xs font-semibold text-secondary-foreground tabular-nums">
+                    {summary.count} of {summary.total} {summary.label}
+                  </span>
+                </div>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
 }

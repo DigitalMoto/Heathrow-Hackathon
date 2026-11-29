@@ -1,6 +1,7 @@
 import "server-only"
 
 import { ensureStudentStats } from "@/lib/learning/xp"
+import { ensureDemoExamHomework } from "@/lib/seed/demo-exam-homework"
 import { ensureDemoShowcase } from "@/lib/seed/demo-showcase"
 import { ensureOakCurriculum } from "@/lib/seed/ensure-oak-curriculum"
 import { RECITE_SUBJECT_IDS } from "@/lib/seed/recite-curriculum"
@@ -36,7 +37,8 @@ export async function loadTeacherData(): Promise<{ data: Data; version: number }
     xpEntries: merged.xpEntries ?? [],
     studentStats: merged.studentStats ?? [],
   })
-  const withStats = ensureStudentStats(showcase.data)
+  const examPack = ensureDemoExamHomework(showcase.data)
+  const withStats = ensureStudentStats(examPack.data)
   const version = Number(row.version ?? 1)
   const hadLegacyFiqh = payload.subjects.some((item) => item.id === "subject-fiqh")
   const hadRecite = payload.subjects.some((item) => RECITE_SUBJECT_IDS.has(item.id))
@@ -49,7 +51,8 @@ export async function loadTeacherData(): Promise<{ data: Data; version: number }
     !hadRecite ||
     !hadOak ||
     (!hadOakQuiz && merged.questions.some((item) => item.id.startsWith("q-oak-exit"))) ||
-    showcase.added
+    showcase.added ||
+    examPack.added
   if (needsPersist) {
     const nextVersion = await saveTeacherData(withStats, version)
     return { data: withStats, version: nextVersion }

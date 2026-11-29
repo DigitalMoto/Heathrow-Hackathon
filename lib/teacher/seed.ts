@@ -1,5 +1,6 @@
 import { starsForBand, statusBand } from "@/lib/learning/bands"
 import { applyOakCurriculum } from "@/lib/seed/apply-oak-curriculum"
+import { ensureDemoExamHomework } from "@/lib/seed/demo-exam-homework"
 import { ensureDemoShowcase } from "@/lib/seed/demo-showcase"
 import { buildOakDemoLessons } from "@/lib/seed/oak-demo-content"
 import {
@@ -315,7 +316,9 @@ export function createSeed(): Data {
     xpEntries: seedXpEntries(students),
     studentStats: [],
   }
-  return ensureStudentStats(ensureDemoShowcase(base).data)
+  const showcase = ensureDemoShowcase(base).data
+  const withExams = ensureDemoExamHomework(showcase).data
+  return ensureStudentStats(withExams)
 }
 
 function seedXpEntries(students: Student[]): XpEntry[] {

@@ -16,6 +16,7 @@ import {
 import { CardAction, DueBlock, dueState, EightStar, Stars, subjectTone } from "@/components/student/bits"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { adaptivePlan } from "@/lib/learning/outcomes"
 import { bandOfMean, formatDay } from "@/lib/teacher/format"
 import { starCount, studentWord, weekdayName } from "@/lib/student/engine"
 import { studentProgress, subtopicPath } from "@/lib/teacher/read"
@@ -94,7 +95,11 @@ export default function WorkPage() {
             {paper && closed ? <span>Opens {formatDay(work.opensAt)}</span> : null}
           </div>
         ) : null}
-        {paper ? null : submission && submission.status !== "Not started" ? (
+        {submission && submission.status === "Returned" ? (
+          <CardAction variant="outline" onClick={() => router.push(`/student/do/${submission.id}/result`)}>
+            See result
+          </CardAction>
+        ) : paper ? null : submission && submission.status !== "Not started" ? (
           <CardAction variant="outline" onClick={() => router.push(`/student/do/${submission.id}/result`)}>
             See result
           </CardAction>
@@ -111,16 +116,18 @@ export default function WorkPage() {
     const assessment = student.data.assessments.find((item) => item.id === work.assessmentId)
     return assessment ? [{ work, assessment }] : []
   })
-  const openWork = withAssessment.filter(({ work, assessment }) => {
+  const openWork = withAssessment.filter(({ work }) => {
     const submission = submissionOf(work)
-    return !submission || submission.status === "Not started" || assessment.paper
+    if (submission?.status === "Returned") return false
+    if (!submission || submission.status === "Not started") return true
+    return submission.status === "Handed in"
   })
   const late = openWork.filter(({ work, assessment }) => !assessment.paper && new Date(work.dueAt).getTime() < now)
   const due = openWork.filter(({ work, assessment }) => !assessment.paper && new Date(work.dueAt).getTime() >= now && new Date(work.dueAt).getTime() <= end)
   const later = openWork.filter(({ work, assessment }) => assessment.paper || new Date(work.dueAt).getTime() > end)
-  const done = withAssessment.filter(({ work, assessment }) => {
+  const done = withAssessment.filter(({ work }) => {
     const submission = submissionOf(work)
-    return submission && submission.status !== "Not started" && !assessment.paper
+    return submission && submission.status !== "Not started"
   })
 
   const isoOf = (date: Date) =>
@@ -145,11 +152,14 @@ export default function WorkPage() {
     : due.length
       ? `${due.length} ${due.length === 1 ? "task" : "tasks"} this week`
       : "All caught up!"
+  const adapted = adaptivePlan(student.data, studentId, person.schoolId, person.classId)
   const subline = late.length
     ? "Late work still counts. Start with the oldest one."
     : due.length
       ? "Bismillah. A little each day keeps your streak shining."
-      : "MashaAllah. Try the Learn tab for extra practice."
+      : adapted.weakSubjects.length
+        ? adapted.detail
+        : "MashaAllah. Try the Learn tab for extra practice."
 
   return (
     <div className="flex flex-col gap-5">
