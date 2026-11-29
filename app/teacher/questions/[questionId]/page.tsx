@@ -6,7 +6,7 @@ import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
@@ -63,7 +63,7 @@ export default function QuestionEditorPage() {
           router.push("/teacher/questions")
         }}
       >
-        <h1 className="text-xl font-medium">Question</h1>
+        <h1 className="font-heading text-[1.75rem] leading-none">Question</h1>
         <FieldGroup>
           <Field>
             <FieldLabel>Type</FieldLabel>
@@ -75,7 +75,6 @@ export default function QuestionEditorPage() {
           <Field data-invalid={error ? true : undefined}>
             <FieldLabel htmlFor="text">Question text</FieldLabel>
             <Textarea id="text" value={draft.text} disabled={locked} aria-invalid={error ? true : undefined} onChange={(event) => setDraft({ ...draft, text: event.target.value })} />
-            <FieldDescription>For Quran text, use Add Quran reference.</FieldDescription>
             {error ? <FieldError>{error}</FieldError> : null}
           </Field>
           {draft.type === "Multiple choice" ? (
@@ -125,7 +124,6 @@ export default function QuestionEditorPage() {
                 <Input className="h-11" type="number" value={from} onChange={(event) => setFrom(Number(event.target.value))} />
                 <Input className="h-11" type="number" value={to} onChange={(event) => setTo(Number(event.target.value))} />
               </div>
-              <FieldDescription>Text loads from the Tanzil file. Surah {surah}, ayah {from} to {to}.</FieldDescription>
             </Field>
           ) : null}
           {draft.type === "Teacher check" ? (
@@ -178,7 +176,11 @@ export default function QuestionEditorPage() {
         <CardHeader><CardTitle>Preview</CardTitle></CardHeader>
         <CardContent className="text-sm">
           <p>{draft.text || "Question text"}</p>
-          {draft.type === "Recitation" ? <p className="font-quran">Surah {surah}:{from}–{to}</p> : null}
+          {draft.type === "Recitation" ? (
+            <div className="mt-3 flex flex-col gap-2">
+              <p className="font-heading text-2xl leading-none">Surah {surah}, ayah {from} to {to}</p>
+            </div>
+          ) : null}
         </CardContent>
       </Card>
     </div>

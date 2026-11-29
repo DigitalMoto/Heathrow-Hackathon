@@ -14,9 +14,8 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Logo } from "@/components/logo"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -51,7 +50,6 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { initials } from "@/lib/teacher/format"
 import { useTeacher } from "@/lib/teacher/store"
 
 type NavItem = {
@@ -246,7 +244,7 @@ export function TeacherShell({ children }: { children: React.ReactNode }) {
     >
       <Sidebar collapsible="icon">
         <SidebarHeader className="px-3 py-4">
-          <span className="text-sm font-medium group-data-[collapsible=icon]:hidden">Sabaq</span>
+          <Logo href="/teacher" className="group-data-[collapsible=icon]:hidden" />
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
@@ -308,23 +306,21 @@ export function TeacherShell({ children }: { children: React.ReactNode }) {
             </SelectContent>
           </Select>
           <div className="ml-auto flex items-center gap-2">
-            <Button variant="ghost" className="h-11" render={<Link href="/teacher/notifications" />} nativeButton={false}>
-              Notifications
-              {notes.length > 0 ? <Badge>{notes.length}</Badge> : null}
-            </Button>
             <DropdownMenu>
-              <DropdownMenuTrigger render={<Button variant="outline" className="h-11" />}>
-                <Avatar className="size-6">
-                  <AvatarFallback>{initials(staff.fullName)}</AvatarFallback>
-                </Avatar>
+              <DropdownMenuTrigger openOnHover delay={40} closeDelay={120} className="h-11 border-0 bg-transparent px-2 text-sm text-foreground shadow-none">
                 {staff.fullName}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuGroup>
-                  <DropdownMenuItem onClick={() => teacher.signOut()}>Sign out</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => teacher.signOut()}>Log out</DropdownMenuItem>
                 </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
+            {notes.length > 0 ? (
+              <Badge render={<Link href="/teacher/notifications" />} aria-label={`${notes.length} notifications`}>
+                {notes.length}
+              </Badge>
+            ) : null}
           </div>
         </header>
         <div className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6">

@@ -4,8 +4,9 @@ import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Suspense, useState } from "react"
 
+import { AuthFrame } from "@/components/auth-frame"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { useTeacher } from "@/lib/teacher/store"
@@ -19,11 +20,15 @@ function SignInForm() {
   const [error, setError] = useState<string | null>(null)
 
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-md flex-col justify-center gap-6 px-4">
-      <Card>
-        <CardHeader>
-          <CardTitle>Sign in to Sabaq</CardTitle>
-        </CardHeader>
+    <AuthFrame
+      title="Sign in"
+      footer={
+        <Link href="/student/login" className="underline">
+          I am a student
+        </Link>
+      }
+    >
+      <Card className="text-base">
         <CardContent>
           <form
             className="flex flex-col gap-5"
@@ -37,47 +42,44 @@ function SignInForm() {
               router.push(params.get("next") || "/teacher")
             }}
           >
-            {teacher.notice ? <p className="text-sm">{teacher.notice}</p> : null}
+            {teacher.notice ? <p className="font-sans text-sm text-secondary-foreground">{teacher.notice}</p> : null}
             <FieldGroup>
               <Field data-invalid={error ? true : undefined}>
-                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <FieldLabel htmlFor="email" className="text-sm">Email</FieldLabel>
                 <Input
                   id="email"
                   type="email"
                   autoComplete="username"
-                  className="h-11"
+                  className="h-12 text-base md:text-base"
                   value={email}
                   aria-invalid={error ? true : undefined}
                   onChange={(event) => setEmail(event.target.value)}
                 />
               </Field>
               <Field data-invalid={error ? true : undefined}>
-                <FieldLabel htmlFor="password">Password</FieldLabel>
+                <FieldLabel htmlFor="password" className="text-sm">Password</FieldLabel>
                 <Input
                   id="password"
                   type="password"
                   autoComplete="current-password"
-                  className="h-11"
+                  className="h-12 text-base md:text-base"
                   value={password}
                   aria-invalid={error ? true : undefined}
                   onChange={(event) => setPassword(event.target.value)}
                 />
                 {error ? <FieldError>{error}</FieldError> : null}
-                <FieldDescription>
-                  Demo staff: huda@alnoor.example (head) or kamal@alnoor.example (teacher). Password sabaq.
-                </FieldDescription>
               </Field>
             </FieldGroup>
-            <Button type="submit" className="h-11">
+            <Button type="submit" className="h-12 text-base">
               Sign in
             </Button>
+            <FieldDescription className="text-sm">
+              Demo staff: huda@alnoor.example (head) or kamal@alnoor.example (teacher). Password sabaq.
+            </FieldDescription>
           </form>
         </CardContent>
       </Card>
-      <Link href="/student/login" className="text-sm underline">
-        I am a student
-      </Link>
-    </main>
+    </AuthFrame>
   )
 }
 

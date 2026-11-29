@@ -26,7 +26,7 @@ export default function WorkDetailPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-xl font-medium">{assessment?.title}</h1>
+      <h1 className="font-heading text-[1.75rem] leading-none">{assessment?.title}</h1>
       <div className="flex flex-wrap gap-2">
         <Input className="h-11 w-56" type="datetime-local" value={due} onChange={(event) => setDue(event.target.value)} />
         <Button variant="outline" className="h-11" onClick={() => {
@@ -43,7 +43,7 @@ export default function WorkDetailPage() {
         }}>Remove</Button>
         <Button className="h-11" render={<Link href={`/teacher/marking/${work.id}`} />} nativeButton={false}>Mark</Button>
       </div>
-      <div className="overflow-auto border">
+      <div className="overflow-auto rounded-xl border">
         <Table>
           <TableHeader>
             <TableRow>

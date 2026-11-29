@@ -27,8 +27,8 @@ export default function ClassesHeatmapPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-xl font-medium">Heatmap</h1>
-      <div className="max-w-full overflow-auto border">
+      <h1 className="font-heading text-[1.75rem] leading-none">Heatmap</h1>
+      <div className="max-w-full overflow-auto rounded-xl border">
         <div className="grid w-max gap-0.5 p-2" style={{ gridTemplateColumns: `140px repeat(${columns.length}, 72px)` }}>
           <div />
           {columns.map((column) => (

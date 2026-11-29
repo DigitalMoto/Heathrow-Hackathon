@@ -142,10 +142,10 @@
   -webkit-tap-highlight-color: transparent;
   transition:
     transform 100ms var(--ease-out),
-    background-color 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease,
-    box-shadow 150ms ease;
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out);
 }
 [data-slot="button"]:active:not(:disabled):not([aria-haspopup]),
 .student-press:active,
@@ -162,6 +162,9 @@
 .student-app[data-motion="calm"] .student-press:active,
 .student-app[data-motion="calm"] .pressable:active {
   transform: none;
+}
+.dock-indicator {
+  transition: transform 200ms var(--ease-in-out);
 }
 .student-rise {
   animation: student-rise 240ms var(--ease-out) both;
@@ -202,14 +205,16 @@
   .student-app[data-motion="auto"] .student-rise {
     animation: student-fade 240ms var(--ease-out) both;
   }
-  .student-app[data-motion="auto"] .student-ring {
+  .student-app[data-motion="auto"] .student-ring,
+  .dock-indicator {
     transition: none;
   }
 }
 .student-app[data-motion="calm"] .student-rise {
   animation: student-fade 240ms var(--ease-out) both;
 }
-.student-app[data-motion="calm"] .student-ring {
+.student-app[data-motion="calm"] .student-ring,
+.student-app[data-motion="calm"] .dock-indicator {
   transition: none;
 }
 .student-app[data-young="true"] [data-slot="button"] {

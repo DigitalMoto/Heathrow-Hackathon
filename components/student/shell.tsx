@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useState, useSyncExternalStore } from "react"
 import { BellIcon, BookOpenIcon, HouseIcon, LayoutGridIcon, TrophyIcon, UserIcon } from "lucide-react"
 
+import { Logo } from "@/components/logo"
 import { firstName } from "@/lib/student/engine"
 import { useStudent } from "@/lib/student/store"
 
@@ -14,7 +15,49 @@ const tabs = [
   { href: "/student/curriculum", label: "Curriculum", icon: LayoutGridIcon },
   { href: "/student/boards", label: "Boards", icon: TrophyIcon },
   { href: "/student/me", label: "Me", icon: UserIcon },
-]
+] as const
+
+function Count({ count }: { count: number }) {
+  return (
+    <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] text-primary-foreground tabular-nums">
+      {count}
+      <span className="sr-only"> due</span>
+    </span>
+  )
+}
+
+function DockTab({
+  tab,
+  active,
+  count,
+  young,
+}: {
+  tab: (typeof tabs)[number]
+  active: boolean
+  count: number
+  young: boolean
+}) {
+  const Icon = tab.icon
+  return (
+    <Link
+      href={tab.href}
+      aria-label={count > 0 ? `${tab.label}, ${count} due` : tab.label}
+      aria-current={active ? "page" : undefined}
+      data-active={active ? "true" : undefined}
+      className={`student-press relative z-10 flex h-14 flex-1 items-center justify-center ${active ? "text-accent" : "text-secondary-foreground"}`}
+    >
+      <span className="relative inline-flex">
+        <Icon className={young ? "size-6" : "size-5"} />
+        {count > 0 ? (
+          <span className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2">
+            <Count count={count} />
+          </span>
+        ) : null}
+      </span>
+      <span className="sr-only">{tab.label}</span>
+    </Link>
+  )
+}
 
 function titleFor(pathname: string, name: string) {
   if (pathname === "/student") return `Assalamu alaikum, ${firstName(name)}`
@@ -58,6 +101,7 @@ export function StudentFrame({ children }: { children: React.ReactNode }) {
     const submission = student.data.submissions.find((item) => item.assignmentId === work.id && item.studentId === person.id)
     return end < now + week && (!submission || submission.status === "Not started")
   }).length
+  const activeTab = tabs.findIndex((tab) => (tab.href === "/student" ? pathname === "/student" : pathname.startsWith(tab.href)))
 
   useEffect(() => {
     if (!student.session) router.replace("/student/login")
@@ -73,6 +117,7 @@ export function StudentFrame({ children }: { children: React.ReactNode }) {
   if (!online) {
     return (
       <main className="flex min-h-svh flex-col items-start justify-center gap-4 px-4">
+        <Logo size="sm" />
         <h1 className="text-xl font-medium">You are offline</h1>
         <p className="text-base">You are offline. Sabaq needs the internet to show your work.</p>
         <button className="h-12 underline" onClick={() => window.location.reload()}>Try again</button>
@@ -98,10 +143,33 @@ export function StudentFrame({ children }: { children: React.ReactNode }) {
             ) : null}
           </Link>
         </header>
+        <nav aria-label="Student" className="fixed inset-x-0 bottom-0 z-20 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+          <div className="mx-auto h-14 max-w-sm rounded-full bg-card px-1.5 elevation">
+            <div className="relative flex h-full items-center @container">
+              {activeTab >= 0 ? (
+                <span
+                  aria-hidden
+                  className="dock-indicator pointer-events-none absolute top-1/2 left-0 size-11 rounded-full bg-primary-foreground elevation"
+                  style={{ transform: `translate3d(calc((100cqw / ${tabs.length}) * ${activeTab} + (100cqw / ${tabs.length} / 2) - 50%), -50%, 0)` }}
+                />
+              ) : null}
+              {tabs.map((tab) => (
+                <DockTab
+                  key={tab.href}
+                  tab={tab}
+                  active={tab.href === "/student" ? pathname === "/student" : pathname.startsWith(tab.href)}
+                  count={tab.href === "/student/work" ? due : 0}
+                  young={young}
+                />
+              ))}
+            </div>
+          </div>
+        </nav>
         <nav
           aria-label="Student"
-          className="fixed inset-x-0 bottom-0 z-20 flex h-16 border-t border-border bg-card/50 pb-[env(safe-area-inset-bottom)] lg:inset-y-0 lg:right-auto lg:h-auto lg:w-[88px] lg:flex-col lg:border-t-0 lg:border-r lg:py-2"
+          className="fixed inset-y-0 left-0 z-20 hidden w-[88px] flex-col items-center gap-2 border-r px-2 py-4 lg:flex"
         >
+          <Logo href="/student" />
           {tabs.map((tab) => {
             const active = tab.href === "/student" ? pathname === "/student" : pathname.startsWith(tab.href)
             const Icon = tab.icon
@@ -110,24 +178,24 @@ export function StudentFrame({ children }: { children: React.ReactNode }) {
               <Link
                 key={tab.href}
                 href={tab.href}
+                aria-label={count > 0 ? `${tab.label}, ${count} due` : tab.label}
                 data-active={active ? "true" : undefined}
-                className={`student-press flex min-h-12 flex-1 flex-col items-center justify-center gap-1 text-[11px] leading-none lg:h-16 lg:w-full lg:flex-none ${young ? "min-h-14" : ""} ${active ? "bg-background text-foreground" : "text-secondary-foreground"}`}
+                className={`student-press flex h-16 w-full flex-col items-center justify-center gap-1 rounded-md text-[11px] leading-none hover:bg-primary-foreground hover:text-foreground ${active ? "bg-primary-foreground text-foreground" : "text-secondary-foreground"}`}
               >
-                <Icon className="size-5" />
-                <span className="flex items-center gap-1 whitespace-nowrap">
-                  {tab.label}
+                <span className="relative inline-flex size-5 items-center justify-center">
+                  <Icon className={`size-5 ${active ? "text-accent" : ""}`} />
                   {count > 0 ? (
-                    <span className="inline-flex h-4 min-w-4 items-center justify-center bg-primary px-1 text-[10px] text-primary-foreground tabular-nums">
-                      {count}
-                      <span className="sr-only"> due</span>
+                    <span className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2">
+                      <Count count={count} />
                     </span>
                   ) : null}
                 </span>
+                <span className="whitespace-nowrap">{tab.label}</span>
               </Link>
             )
           })}
         </nav>
-        <main className="mx-auto flex w-full max-w-[960px] flex-1 flex-col gap-4 px-4 pt-16 pb-20 lg:pb-6">{children}</main>
+        <main className="mx-auto flex w-full max-w-[960px] flex-1 flex-col gap-4 px-4 pt-16 pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:pb-6">{children}</main>
       </div>
     </div>
   )

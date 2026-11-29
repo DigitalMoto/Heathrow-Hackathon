@@ -3,6 +3,8 @@
 import { useParams, useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
+import { Pill } from "@/components/meta"
+
 import { Mosaic } from "@/components/student/bits"
 import { firstName, ranked } from "@/lib/student/engine"
 import { useTeacher } from "@/lib/teacher/store"
@@ -71,11 +73,14 @@ export default function ClassScreenPage() {
       onMouseMove={() => setBar(true)}
     >
       <div className="flex flex-1 flex-col justify-center gap-6">
-        <p className="text-base text-muted-foreground">{room.name}{paused ? " · Paused" : ""}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <Pill>{room.name}</Pill>
+          {paused ? <Pill tone="accent">Paused</Pill> : null}
+        </div>
         {slide === "podium" ? (
           <ol className="flex flex-col gap-3">
             {rows.slice(0, 3).map((row) => (
-              <li key={row.studentId} className="student-rise flex justify-between border border-transparent px-4 py-3 elevation">
+              <li key={row.studentId} className="student-rise flex justify-between rounded-xl border border-transparent px-4 py-3 elevation">
                 <span>{row.rank}. {row.name}</span>
                 <span className="tabular-nums">{row.xp}</span>
               </li>
@@ -87,7 +92,7 @@ export default function ClassScreenPage() {
         {slide === "improved" ? (
           <ol className="flex flex-col gap-3">
             {ranked(rows.map((row) => ({ ...row, xp: Math.max(0, row.xp - 10) }))).slice(0, 3).map((row) => (
-              <li key={row.studentId} className="flex justify-between border border-transparent px-4 py-3 elevation">
+              <li key={row.studentId} className="flex justify-between rounded-xl border border-transparent px-4 py-3 elevation">
                 <span>{row.name}</span>
                 <span className="tabular-nums">+{row.xp}</span>
               </li>

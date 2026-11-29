@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation"
 import { useEffect } from "react"
 
+import { Pill } from "@/components/meta"
 import { CardAction, CardFact, CardTitle, CountUp, Stars, Surface } from "@/components/student/bits"
 import { levelOf, scoreOf, starCount, studentWord } from "@/lib/student/engine"
 import { bandOfMean } from "@/lib/teacher/format"
@@ -41,7 +42,7 @@ export default function ResultPage() {
       <section className="flex max-w-lg flex-col gap-4">
         <Surface className="flex flex-col gap-6 p-5">
           <CardTitle title="Sent to your teacher" />
-          <CardFact label="Next" value="Your teacher will listen and mark it." status={<CountUp to={total} calm={calm} />} />
+          <CountUp to={total} calm={calm} />
         </Surface>
         {lines.map((line) => (
           <p key={line.label} className="text-sm">{line.label} +{line.amount}</p>
@@ -71,7 +72,7 @@ export default function ResultPage() {
         <CardTitle title={waiting ? "Handed in" : assessment?.title ?? "Result"} trailing={<Stars count={starCount(band)} />} />
         <CardFact
           label={waiting ? "Waiting" : "Score"}
-          value={waiting ? "Your teacher still has some answers to mark." : <span className="tabular-nums">{score.earned} / {score.max}</span>}
+          value={waiting ? undefined : <span className="tabular-nums">{score.earned} / {score.max}</span>}
           status={studentWord(band)}
         />
         {submission.late ? <p className="text-sm text-secondary-foreground">This was late. Late work still counts.</p> : null}
@@ -79,7 +80,7 @@ export default function ResultPage() {
       <div className="flex flex-col gap-0.5">
         {total === 0 && student.profile.todayXp >= 150 ? <p className="text-sm text-muted-foreground">Daily XP cap reached. This still counts for your stars.</p> : <CountUp to={total} calm={calm} />}
         {lines.map((line) => (
-          <p key={line.label} className="text-sm text-muted-foreground">{line.label} +{line.amount}</p>
+          <p key={line.label} className="font-sans text-sm text-secondary-foreground tabular-nums">{line.label} +{line.amount}</p>
         ))}
       </div>
       {rose ? <p>You reached level {levelOf(student.profile.totalXp)}.</p> : null}
@@ -88,7 +89,10 @@ export default function ResultPage() {
           {submission.items.map((item) => (
             <article key={item.prompt} className="flex flex-col gap-0.5 border-b py-3 last:border-b-0">
               <p className="font-medium">{item.prompt}</p>
-              <p className="text-sm text-muted-foreground">Your answer: {item.answer || "Blank"}{item.auto ? ` · ${item.auto === "Right" ? "Right" : "Not this time"}` : " · Waiting for your teacher"}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-1">
+                <span className="font-sans text-sm">Your answer: {item.answer || "Blank"}</span>
+                <Pill tone={item.auto === "Right" ? "accent" : "quiet"}>{item.auto ? (item.auto === "Right" ? "Right" : "Not this time") : "Waiting for your teacher"}</Pill>
+              </div>
               {item.modelAnswer && item.auto === "Wrong" ? <p className="text-sm text-muted-foreground">Model: {item.modelAnswer}</p> : null}
             </article>
           ))}

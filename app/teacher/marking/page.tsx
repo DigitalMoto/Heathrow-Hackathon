@@ -24,7 +24,7 @@ export default function MarkingPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-xl font-medium">Marking</h1>
+        <h1 className="font-heading text-[1.75rem] leading-none">Marking</h1>
         <Button className="h-11" onClick={() => {
           const result = teacher.returnAllMarked()
           if (result.ok) toast.success(result.message)
@@ -37,7 +37,7 @@ export default function MarkingPage() {
         </TabsList>
         <TabsContent value="to-mark">
           {rows.length === 0 ? <EmptyState title="Nothing to mark." /> : (
-            <div className="overflow-auto border">
+            <div className="overflow-auto rounded-xl border">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -67,10 +67,10 @@ export default function MarkingPage() {
               {recordings.map((item) => {
                 const student = teacher.data.students.find((entry) => entry.id === item.studentId)
                 return (
-                  <div key={item.id} className="flex flex-col gap-3 border p-3">
+                  <div key={item.id} className="flex flex-col gap-3 rounded-xl border p-3">
                     <div>
                       <p className="font-medium">{student?.displayName}</p>
-                      <p className="text-sm text-muted-foreground">{item.label} · {item.length} · {formatDay(item.handedInAt)} · {item.deleted ? "Deleted" : `${item.daysLeft} days left`}</p>
+                      <p className="mt-1 font-sans text-sm text-secondary-foreground">{item.label} · {item.length} · {formatDay(item.handedInAt)} · {item.deleted ? "Deleted" : `${item.daysLeft} days left`}</p>
                     </div>
                     {item.returned ? <p>Returned</p> : (
                       <Button className="h-11 w-fit" onClick={() => {

@@ -22,9 +22,9 @@ export default function MePage() {
         <CardFact label="Streak" value={<span className="tabular-nums">{person.streak} week streak · {student.profile.grace} grace left</span>} />
       </Surface>
       <Stack>
-        <StudyCard href="/student/me/progress" title="Progress" value="Subjects and stars" />
-        <StudyCard href="/student/me/achievements" title="Achievements" value="Badges you have earned" />
-        <StudyCard href="/student/me/settings" title="Settings" value="Sound, type, and sign out" />
+        <StudyCard href="/student/me/progress" title="Progress" />
+        <StudyCard href="/student/me/achievements" title="Achievements" />
+        <StudyCard href="/student/me/settings" title="Settings" />
       </Stack>
     </div>
   )

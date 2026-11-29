@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useState } from "react"
 import { toast } from "sonner"
 
+import { Meta, Pill } from "@/components/meta"
 import { EmptyState } from "@/components/teacher/states"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -29,11 +30,11 @@ export default function WorkListPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-xl font-medium">Set work</h1>
+        <h1 className="font-heading text-[1.75rem] leading-none">Set work</h1>
         <Button className="h-11" onClick={() => setOpen(true)}>Set work</Button>
       </div>
       {rows.length === 0 ? <EmptyState title="No work set yet." action={<Button className="h-11" onClick={() => setOpen(true)}>Set work</Button>} /> : (
-        <div className="overflow-auto border">
+        <div className="overflow-auto rounded-xl border">
           <Table>
             <TableHeader>
               <TableRow>
@@ -61,7 +62,12 @@ export default function WorkListPage() {
                     <TableCell>{formatDay(work.opensAt)}</TableCell>
                     <TableCell>{formatDay(work.dueAt)}</TableCell>
                     <TableCell>{handed} of {work.studentIds.length}</TableCell>
-                    <TableCell>{work.status}{waiting ? ` · ${waiting} to mark` : ""}</TableCell>
+                    <TableCell>
+                      <span className="inline-flex flex-wrap items-center gap-1">
+                        <Pill>{work.status}</Pill>
+                        {waiting ? <Pill tone="accent">{waiting} to mark</Pill> : null}
+                      </span>
+                    </TableCell>
                   </TableRow>
                 )
               })}

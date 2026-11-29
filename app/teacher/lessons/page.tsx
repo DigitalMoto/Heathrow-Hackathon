@@ -17,7 +17,7 @@ export default function LessonsPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-xl font-medium">Lessons</h1>
+        <h1 className="font-heading text-[1.75rem] leading-none">Lessons</h1>
         <Button className="h-11" render={<Link href="/teacher/lessons/new" />} nativeButton={false}>New lesson</Button>
       </div>
       <label className="flex items-center gap-2 text-sm">
@@ -25,7 +25,7 @@ export default function LessonsPage() {
         Needs review
       </label>
       {rows.length === 0 ? <EmptyState title="No lessons yet." action={<Button className="h-11" render={<Link href="/teacher/lessons/new" />} nativeButton={false}>New lesson</Button>} /> : (
-        <div className="overflow-auto border">
+        <div className="overflow-auto rounded-xl border">
           <Table>
             <TableHeader><TableRow><TableHead>Title</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
             <TableBody>

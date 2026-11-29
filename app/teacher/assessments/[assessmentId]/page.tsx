@@ -4,6 +4,7 @@ import { useParams, useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
 
+import { Meta } from "@/components/meta"
 import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -11,7 +12,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { useTeacher } from "@/lib/teacher/store"
-import type { Assessment, AssessmentKind, ShowAnswers } from "@/lib/teacher/types"
+import type { Assessment, AssessmentKind } from "@/lib/teacher/types"
 
 const kinds: AssessmentKind[] = ["Homework", "Exam", "Practice", "Diagnostic"]
 
@@ -43,7 +44,7 @@ export default function AssessmentBuilderPage() {
       <div className="flex flex-col gap-2">
         <h2 className="text-sm font-medium">Question bank</h2>
         {questions.map((question) => (
-          <div key={question.id} className="flex items-center justify-between gap-2 border p-2 text-sm">
+          <div key={question.id} className="flex items-center justify-between gap-2 rounded-lg border p-2 text-sm">
             <span>{question.text}</span>
             <Button variant="outline" className="h-11" disabled={draft.used} onClick={() => setDraft({ ...draft, questionIds: [...draft.questionIds, question.id], marks: { ...draft.marks, [question.id]: question.marks } })}>Add</Button>
           </div>
@@ -62,8 +63,7 @@ export default function AssessmentBuilderPage() {
           router.push("/teacher/assessments")
         }}
       >
-        <h1 className="text-xl font-medium">Assessment</h1>
-        {draft.questionIds.length === 0 ? <p className="text-sm">Add questions from the bank on the left.</p> : null}
+        <h1 className="font-heading text-[1.75rem] leading-none">Assessment</h1>
         <FieldGroup>
           <Field data-invalid={error ? true : undefined}>
             <FieldLabel htmlFor="title">Title</FieldLabel>
@@ -99,10 +99,14 @@ export default function AssessmentBuilderPage() {
         <div className="flex flex-col gap-2">
           {draft.questionIds.map((id) => {
             const question = teacher.data.questions.find((item) => item.id === id)
-            return <p key={id} className="text-sm">{question?.text} · {draft.marks[id] ?? question?.marks} marks</p>
+            return (
+              <div key={id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                <span>{question?.text}</span>
+                <Meta parts={[`${draft.marks[id] ?? question?.marks} marks`]} />
+              </div>
+            )
           })}
         </div>
-        <p className="text-sm">Total marks {Object.values(draft.marks).reduce((sum, value) => sum + value, 0)}. Show answers {draft.showAnswers as ShowAnswers}.</p>
         <div className="flex gap-2">
           <Button type="submit" className="h-11" disabled={draft.used}>Save</Button>
           {draft.used ? <Button type="button" variant="outline" className="h-11" onClick={() => {

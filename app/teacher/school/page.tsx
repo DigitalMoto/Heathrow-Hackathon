@@ -33,7 +33,7 @@ export default function SchoolPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-xl font-medium">School</h1>
+      <h1 className="font-heading text-[1.75rem] leading-none">School</h1>
       <Tabs defaultValue="settings">
         <TabsList>
           {["Settings", "Terms", "Staff", "Classes", "Audit log"].map((label) => (
@@ -55,7 +55,6 @@ export default function SchoolPage() {
               <Switch checked={race} onCheckedChange={setRace} />
               School race
             </label>
-            <FieldDescription>Shows the School race to classes in full mode</FieldDescription>
             <Field>
               <FieldLabel>Default tradition</FieldLabel>
               <Select items={traditions.map((item) => ({ label: item, value: item }))} value={school.tradition} onValueChange={(value) => value && teacher.saveSchool({ tradition: value })}>
@@ -90,7 +89,7 @@ export default function SchoolPage() {
         </TabsContent>
         <TabsContent value="staff">
           <Button className="mb-3 h-11" onClick={() => setInviteOpen(true)}>Invite staff</Button>
-          <div className="overflow-auto border">
+          <div className="overflow-auto rounded-xl border">
             <Table>
               <TableHeader><TableRow><TableHead>Display name</TableHead><TableHead>Email</TableHead><TableHead>Role</TableHead><TableHead>Status</TableHead><TableHead /></TableRow></TableHeader>
               <TableBody>
@@ -110,12 +109,10 @@ export default function SchoolPage() {
             </Table>
           </div>
         </TabsContent>
-        <TabsContent value="classes">
-          <p className="text-sm">New classes are added from Classes.</p>
-        </TabsContent>
+        <TabsContent value="classes" />
         <TabsContent value="audit-log">
           {teacher.data.audit.length === 0 ? <p className="text-sm">No audit entries yet.</p> : (
-            <div className="overflow-auto border">
+            <div className="overflow-auto rounded-xl border">
               <Table>
                 <TableHeader><TableRow><TableHead>Who</TableHead><TableHead>When</TableHead><TableHead>Action</TableHead><TableHead>Reason</TableHead></TableRow></TableHeader>
                 <TableBody>
