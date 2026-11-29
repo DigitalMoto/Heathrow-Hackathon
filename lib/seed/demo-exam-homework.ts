@@ -1,5 +1,14 @@
 import { starsForBand, statusBand } from "@/lib/learning/bands"
-import type { Assessment, Assignment, Data, Progress, SchemeRow, Submission } from "@/lib/teacher/types"
+import type {
+  Assessment,
+  Assignment,
+  Data,
+  FocusPoint,
+  Progress,
+  SchemeRow,
+  StudentException,
+  Submission,
+} from "@/lib/teacher/types"
 
 const CLASS = "class-3a"
 const SCHOOL = "school-demo"
@@ -20,6 +29,8 @@ const ADAPTIVE_OPENS = [
   "sub-oak-muslim-beliefs-3-prophethood",
   "sub-oak-muslim-beliefs-4-seal-of-the-prophets",
 ] as const
+
+const ADAPTIVE_PERSONAL_ONLY = "sub-oak-muslim-beliefs-5-holy-books" as const
 
 function fnv(key: string) {
   let hash = 2166136261
@@ -170,6 +181,47 @@ export function ensureDemoExamHomework(data: Data): { data: Data; added: boolean
     }
   }
 
+  const AQIDAH_TAG = "sub-oak-muslim-beliefs-2-allahs-nature"
+  const exceptionPatch: StudentException[] = []
+  const focusPatch: FocusPoint[] = []
+  for (const student of classStudents) {
+    const marks = marksForStudent(student.id, student.username)
+    const aqidah = marks[AQIDAH_TAG] ?? 10
+    if (aqidah >= 6) continue
+    if (
+      !data.exceptions.some(
+        (row) => row.studentId === student.id && row.subtopicId === ADAPTIVE_PERSONAL_ONLY,
+      )
+    ) {
+      exceptionPatch.push({
+        studentId: student.id,
+        subtopicId: ADAPTIVE_PERSONAL_ONLY,
+        mode: "open",
+      })
+    }
+    if (student.username === "rayank") {
+      const focusExists = data.focus.some(
+        (item) => item.studentId === student.id && item.subtopicId === AQIDAH_TAG && item.status === "Open",
+      )
+      if (!focusExists) {
+        focusPatch.push({
+          id: "focus-adaptive-rayan-aqidah",
+          schoolId: SCHOOL,
+          scope: "student",
+          classId: CLASS,
+          studentId: student.id,
+          subtopicId: AQIDAH_TAG,
+          kind: "Struggling",
+          madeBy: "Rule",
+          openedAt: "2026-11-24",
+          pinned: true,
+          note: "Autumn exam showed Aqidah needs more time. Sabaq opened follow-on topics for you.",
+          status: "Open",
+        })
+      }
+    }
+  }
+
   const progressIds = new Set(data.progress.map((item) => item.id))
   const mergedProgress = [
     ...data.progress.filter((row) => !progressPatch.some((patch) => patch.id === row.id)),
@@ -184,13 +236,15 @@ export function ensureDemoExamHomework(data: Data): { data: Data; added: boolean
       assignments: [...data.assignments, assignment],
       submissions: [...data.submissions, ...submissions],
       scheme: [...data.scheme, ...schemePatch],
+      exceptions: [...data.exceptions, ...exceptionPatch],
+      focus: [...data.focus, ...focusPatch],
       progress: mergedProgress,
       notifications: [
         ...data.notifications,
         {
           id: "note-adaptive-plan",
           staffId: "staff-kamal",
-          text: "Autumn exam marks are in. Sabaq opened extra Aqidah topics for Class 3A where students were weaker.",
+          text: "Autumn exam marks are in. Sabaq opened extra Aqidah for the class and personalised topics for students who were weaker there.",
           href: "/teacher/classes/class-3a?tab=scheme",
           at: "2026-11-24T09:00:00Z",
           read: false,

@@ -20,6 +20,7 @@ import {
   UsersIcon,
 } from "lucide-react"
 
+import { DashboardStudentPerformance } from "@/components/teacher/dashboard-student-performance"
 import { EightStar, Mosaic } from "@/components/student/bits"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
@@ -318,6 +319,31 @@ export default function DashboardPage() {
             ) : null}
           </div>
         )}
+      </Panel>
+
+      <Panel
+        title="How your students are doing"
+        action={
+          rooms.length === 1 ? (
+            <Button
+              variant="outline"
+              render={<Link href={`/teacher/classes/${rooms[0].id}?tab=students`} />}
+              nativeButton={false}
+            >
+              Class roster
+            </Button>
+          ) : (
+            <Button variant="outline" render={<Link href="/teacher/classes" />} nativeButton={false}>
+              All classes
+            </Button>
+          )
+        }
+      >
+        <DashboardStudentPerformance
+          data={teacher.data}
+          rooms={rooms}
+          schoolId={staff?.schoolId ?? ""}
+        />
       </Panel>
 
       <Panel title="Class goals this week">

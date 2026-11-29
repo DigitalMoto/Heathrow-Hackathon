@@ -79,17 +79,65 @@ export function studentStrengthProfile(
 
 export function studentStrengthSummary(data: Data, studentId: string, schoolId: string) {
   const profile = studentStrengthProfile(data, studentId, schoolId)
-  const strongSubject = [...profile.subjects]
-    .filter((item) => item.band !== "Not started")
-    .sort((a, b) => b.mastery - a.mastery)[0]
-  const weakSubject = [...profile.subjects]
-    .filter((item) => item.band !== "Not started" && (item.mastery < 55 || item.struggling))
+  const withEvidence = profile.subjects.filter((item) => item.band !== "Not started")
+  const strongSubject = [...withEvidence].sort((a, b) => b.mastery - a.mastery)[0]
+  const weakSubject = [...withEvidence]
+    .filter((item) => item.mastery < 55 || item.struggling)
     .sort((a, b) => a.mastery - b.mastery)[0]
+  const overallMastery = withEvidence.length
+    ? Math.round(withEvidence.reduce((sum, item) => sum + item.mastery, 0) / withEvidence.length)
+    : null
+  const overallBand = overallMastery != null ? bandOfMean(overallMastery) : null
   return {
     strongIn: strongSubject?.name ?? null,
     needsWork: weakSubject?.name ?? null,
+    overallMastery,
+    overallBand,
     profile,
   }
+}
+
+export type DashboardStudentRow = {
+  studentId: string
+  displayName: string
+  classId: string
+  className: string
+  strongIn: string | null
+  needsWork: string | null
+  overallMastery: number | null
+  overallBand: Band | null
+}
+
+export function dashboardStudentRows(
+  data: Data,
+  classIds: string[],
+  schoolId: string,
+  limitPerClass = 8,
+): DashboardStudentRow[] {
+  const rows: DashboardStudentRow[] = []
+  for (const classId of classIds) {
+    const className = data.classes.find((item) => item.id === classId)?.name ?? classId
+    const students = data.students
+      .filter((item) => item.classId === classId && item.status !== "Archived")
+      .sort((a, b) => a.displayName.localeCompare(b.displayName))
+    for (const student of students.slice(0, limitPerClass)) {
+      const summary = studentStrengthSummary(data, student.id, schoolId)
+      rows.push({
+        studentId: student.id,
+        displayName: student.displayName,
+        classId,
+        className,
+        strongIn: summary.strongIn,
+        needsWork:
+          summary.needsWork && summary.needsWork !== summary.strongIn
+            ? summary.needsWork
+            : null,
+        overallMastery: summary.overallMastery,
+        overallBand: summary.overallBand,
+      })
+    }
+  }
+  return rows
 }
 
 export function topicBandStyle(band: Band) {

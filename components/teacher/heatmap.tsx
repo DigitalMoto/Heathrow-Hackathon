@@ -1,10 +1,12 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
-import { ArrowDownAZIcon, ArrowDownWideNarrowIcon, FlameIcon, RotateCcwIcon } from "lucide-react"
+import { useMemo, useState } from "react"
+import { toast } from "sonner"
+import { ArrowDownAZIcon, ArrowDownWideNarrowIcon, CheckIcon, FlameIcon, RotateCcwIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { classSyllabusProposals } from "@/lib/learning/adaptive-syllabus"
 import {
   Sheet,
   SheetContent,
@@ -94,6 +96,14 @@ export function Heatmap({
   const [sort, setSort] = useState<"name" | "low">("name")
   const [strugglingOnly, setStrugglingOnly] = useState(false)
   const [trace, setTrace] = useState<{ studentId: string; column: Column } | null>(null)
+  const [appliedProposalIds, setAppliedProposalIds] = useState<Set<string>>(() => new Set())
+
+  const proposals = useMemo(() => {
+    if (!strugglingOnly || !teacher.staff?.schoolId) return []
+    return classSyllabusProposals(teacher.data, classId, teacher.staff.schoolId, columns).filter(
+      (item) => !appliedProposalIds.has(item.subtopicId),
+    )
+  }, [appliedProposalIds, classId, columns, strugglingOnly, teacher.data, teacher.staff?.schoolId])
 
   const ordered = [...students].sort((a, b) => {
     if (sort === "name") return a.displayName.localeCompare(b.displayName)
@@ -130,6 +140,37 @@ export function Heatmap({
           </Button>
         </div>
       </div>
+      {strugglingOnly && proposals.length ? (
+        <div className="flex flex-col gap-3 rounded-xl border border-emerald/30 bg-emerald/[0.06] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 text-sm">
+            <p className="font-medium">Sabaq suggests opening extra topics</p>
+            <p className="mt-1 text-muted-foreground">
+              {proposals
+                .map((item) => `${item.subtopicName} (${item.subjectName})`)
+                .slice(0, 4)
+                .join(" · ")}
+              {proposals.length > 4 ? ` · +${proposals.length - 4} more` : ""}
+            </p>
+          </div>
+          <Button
+            type="button"
+            className="h-11 shrink-0"
+            onClick={() => {
+              const ids = proposals.map((item) => item.subtopicId)
+              const result = teacher.saveSubtopicOpen(classId, ids[0], true, ids.slice(1))
+              if (!result.ok) {
+                toast.error(result.error)
+                return
+              }
+              setAppliedProposalIds((prev) => new Set([...prev, ...ids]))
+              toast.success(result.message ?? "Suggested topics are now open in the scheme.")
+            }}
+          >
+            <CheckIcon data-icon="inline-start" />
+            Use Sabaq&apos;s suggestion
+          </Button>
+        </div>
+      ) : null}
       <HeatLegend />
       <div className="overflow-hidden rounded-2xl border border-border/70 bg-card elevation">
         <div className="max-w-full overflow-auto">

@@ -1,5 +1,6 @@
 "use client"
 
+import { StudentAdaptivePlan } from "@/components/teacher/student-adaptive-plan"
 import { Meta, Pill } from "@/components/meta"
 import { EmptyState } from "@/components/teacher/states"
 import {
@@ -98,8 +99,11 @@ export function StudentStrengthsPanel({
     )
   }
 
+  const student = data.students.find((item) => item.id === studentId)
+
   return (
     <div className="flex flex-col gap-6">
+      {student ? <StudentAdaptivePlan data={data} student={student} /> : null}
       <div className="rounded-xl border border-border/70 bg-secondary/40 p-4">
         <p className="text-sm text-muted-foreground">At a glance</p>
         <p className="mt-1 font-heading text-xl leading-snug">
