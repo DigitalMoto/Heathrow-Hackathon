@@ -2,10 +2,10 @@
 
 import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
+import { cn } from "cn"
 
 import { Pill } from "@/components/meta"
-import { CurriculumCustomise } from "@/components/teacher/curriculum-customise"
-import { CurriculumExpand } from "@/components/teacher/curriculum-expand"
+import { CurriculumSubtopicPanel } from "@/components/teacher/curriculum-subtopic-panel"
 import { LessonBlocks } from "@/components/teacher/lesson-blocks"
 import { Button } from "@/components/ui/button"
 import { hasContent, subjectTree } from "@/lib/teacher/read"
@@ -20,6 +20,7 @@ export default function CurriculumPage() {
   const [subtopicId, setSubtopicId] = useState(
     tree[0]?.topics[0]?.subtopics[0]?.id ?? "",
   )
+  const [panelOpen, setPanelOpen] = useState(false)
 
   const subject = tree.find((item) => item.id === subjectId)
   const topic = subject?.topics.find((item) => item.id === topicId)
@@ -37,6 +38,11 @@ export default function CurriculumPage() {
   useEffect(() => {
     if (!subtopic && subtopics[0]) setSubtopicId(subtopics[0].id)
   }, [subtopic, subtopics])
+
+  function selectSubtopic(id: string) {
+    setSubtopicId(id)
+    setPanelOpen(true)
+  }
 
   const content = useMemo(() => {
     if (!subtopic) return null
@@ -57,9 +63,33 @@ export default function CurriculumPage() {
     return { lessons, questions, approvedLessons, approvedQuestions }
   }, [subtopic, teacher.data, teacher.staff?.schoolId])
 
+  const customTagCount = subtopic
+    ? (subtopic.lessonPreferences?.length ?? 0) + (subtopic.lessonAdaptations?.length ?? 0)
+    : 0
+
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="font-heading text-[1.75rem] leading-none">Curriculum</h1>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="font-heading text-[1.75rem] leading-none">Curriculum</h1>
+          {subtopic && subject && topic ? (
+            <p className="mt-2 text-sm text-muted-foreground">
+              <span className="text-foreground">{subject.name}</span>
+              <span aria-hidden> → </span>
+              <span className="text-foreground">{topic.name}</span>
+              <span aria-hidden> → </span>
+              <span className="font-medium text-foreground">{subtopic.name}</span>
+            </p>
+          ) : (
+            <p className="mt-2 text-sm text-muted-foreground">Pick a subtopic to see content and customise lessons.</p>
+          )}
+        </div>
+        {subtopic ? (
+          <Button type="button" className="h-11 w-fit shrink-0" onClick={() => setPanelOpen(true)}>
+            Customise lessons
+          </Button>
+        ) : null}
+      </div>
       {head ? null : <p className="text-sm">Only the head can change the curriculum.</p>}
       <div className="grid gap-4 xl:grid-cols-4 lg:grid-cols-2">
         <Column title="Subjects">
@@ -67,12 +97,16 @@ export default function CurriculumPage() {
             <button
               key={item.id}
               type="button"
-              className={`flex h-11 items-center justify-between gap-2 text-left text-sm ${item.id === subjectId ? "font-medium" : ""}`}
+              className={cn(
+                "flex h-11 items-center justify-between gap-2 rounded-lg px-2 text-left text-sm transition-colors",
+                item.id === subjectId ? "bg-muted font-medium" : "hover:bg-muted/60",
+              )}
               onClick={() => {
                 setSubjectId(item.id)
                 const first = item.topics[0]
                 setTopicId(first?.id ?? "")
                 setSubtopicId(first?.subtopics[0]?.id ?? "")
+                setPanelOpen(false)
               }}
             >
               <span>{item.name}</span>
@@ -92,10 +126,14 @@ export default function CurriculumPage() {
             <button
               key={item.id}
               type="button"
-              className={`h-11 text-left text-sm ${item.id === topicId ? "font-medium" : ""}`}
+              className={cn(
+                "min-h-11 rounded-lg px-2 py-2 text-left text-sm transition-colors",
+                item.id === topicId ? "bg-muted font-medium" : "hover:bg-muted/60",
+              )}
               onClick={() => {
                 setTopicId(item.id)
                 setSubtopicId(item.subtopics[0]?.id ?? "")
+                setPanelOpen(false)
               }}
             >
               {item.name}
@@ -105,41 +143,61 @@ export default function CurriculumPage() {
         <Column title="Subtopics">
           {subtopics.map((item) => {
             const ready = hasContent(teacher.data, item.id)
+            const selected = item.id === subtopicId
+            const tags =
+              (item.lessonPreferences?.length ?? 0) + (item.lessonAdaptations?.length ?? 0)
             return (
-              <div key={item.id} className="flex flex-col gap-1 border-b border-border pb-2 last:border-0">
+              <p key={item.id} className="m-0">
                 <button
                   type="button"
-                  className={`text-left text-sm ${item.id === subtopicId ? "font-medium" : ""}`}
-                  onClick={() => setSubtopicId(item.id)}
+                  aria-current={selected ? "true" : undefined}
+                  className={cn(
+                    "flex w-full flex-col gap-1.5 rounded-xl border px-3 py-3 text-left text-sm transition-colors",
+                    selected
+                      ? "border-primary/30 bg-primary/5 ring-1 ring-primary/20"
+                      : "border-border hover:bg-muted/40",
+                  )}
+                  onClick={() => selectSubtopic(item.id)}
                 >
-                  <span className="flex flex-wrap items-center gap-1">
+                  <span className="flex flex-wrap items-center gap-1 font-medium leading-snug">
                     {item.name}
                     {item.teacherLed ? <Pill>Teacher-led</Pill> : null}
                     {item.tradition ? <Pill>{item.tradition}</Pill> : null}
                   </span>
+                  <span className="text-xs text-muted-foreground">
+                    {ready ? "Lesson or questions linked" : "No content yet"}
+                    {item.notes ? " · Notes" : ""}
+                    {tags > 0 ? ` · ${tags} lesson tag${tags === 1 ? "" : "s"}` : ""}
+                  </span>
                 </button>
-                <p className="text-xs text-muted-foreground">
-                  {ready ? "Lesson or questions linked" : "No content yet"}
-                  {item.notes ? " · Your notes" : ""}
-                </p>
-                {head ? (
+                {head && selected ? (
                   <Button
                     variant="outline"
-                    className="h-9 w-fit"
+                    className="mt-2 h-9 w-fit"
                     onClick={() => teacher.archiveSubtopic(item.id)}
                   >
                     Archive
                   </Button>
                 ) : null}
-              </div>
+              </p>
             )
           })}
         </Column>
-        <Column title="Content">
+        <Column title={subtopic ? subtopic.name : "Content"}>
           {!subtopic ? (
             <p className="text-sm text-muted-foreground">Pick a subtopic to see lessons and questions.</p>
           ) : (
             <div className="flex flex-col gap-3 text-sm">
+              <div className="flex flex-wrap items-center gap-2">
+                <Button type="button" variant="outline" className="h-9" onClick={() => setPanelOpen(true)}>
+                  Notes &amp; formats
+                </Button>
+                {customTagCount > 0 ? (
+                  <span className="text-xs text-muted-foreground">
+                    {customTagCount} customisation tag{customTagCount === 1 ? "" : "s"}
+                  </span>
+                ) : null}
+              </div>
               {subtopic.madrasahReason ? (
                 <p className="text-muted-foreground">{subtopic.madrasahReason}</p>
               ) : null}
@@ -147,16 +205,6 @@ export default function CurriculumPage() {
                 <p>
                   <span className="font-medium">Your notes: </span>
                   {subtopic.notes}
-                </p>
-              ) : null}
-              {subtopic.lessonPreferences?.length || subtopic.lessonAdaptations?.length ? (
-                <p className="text-muted-foreground">
-                  <span className="font-medium text-foreground">Lesson customisation: </span>
-                  {[...(subtopic.lessonPreferences ?? []), ...(subtopic.lessonAdaptations ?? [])].length} tag
-                  {[...(subtopic.lessonPreferences ?? []), ...(subtopic.lessonAdaptations ?? [])].length === 1
-                    ? ""
-                    : "s"}{" "}
-                  set on this syllabus point
                 </p>
               ) : null}
               {topic?.notes ? (
@@ -186,8 +234,8 @@ export default function CurriculumPage() {
                 </section>
               ) : (
                 <p className="text-muted-foreground">
-                  No approved lesson yet. Oak slide decks are not imported in Phase 1; add a lesson in
-                  Content → Lessons.
+                  No approved lesson yet. Open <strong className="font-medium text-foreground">Customise lessons</strong>{" "}
+                  to add notes, set formats, or generate a draft.
                 </p>
               )}
               {content && content.approvedQuestions.length > 0 ? (
@@ -217,13 +265,14 @@ export default function CurriculumPage() {
           )}
         </Column>
       </div>
-      <CurriculumCustomise
+      <CurriculumSubtopicPanel
+        open={panelOpen}
+        onOpenChange={setPanelOpen}
         subject={subject}
         topic={topic}
         subtopic={subtopic}
         topicCount={subject?.topics.length ?? 0}
       />
-      <CurriculumExpand subtopic={subtopic} />
     </div>
   )
 }
@@ -232,7 +281,7 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
   return (
     <div className="flex flex-col gap-2 rounded-xl border p-3">
       <h2 className="text-sm font-medium">{title}</h2>
-      {children}
+      <div className="flex flex-col gap-2">{children}</div>
     </div>
   )
 }

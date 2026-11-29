@@ -22,6 +22,7 @@ type Props = {
   topic: Topic | undefined
   subtopic: Subtopic | undefined
   topicCount: number
+  embedded?: boolean
 }
 
 export function CurriculumCustomise({
@@ -29,6 +30,7 @@ export function CurriculumCustomise({
   topic,
   subtopic,
   topicCount,
+  embedded,
 }: Props) {
   const teacher = useTeacher()
   const head = teacher.staff?.role === "SchoolAdmin"
@@ -141,16 +143,18 @@ export function CurriculumCustomise({
   }
 
   return (
-    <div className="flex max-w-2xl flex-col gap-6 border p-4">
-      <div>
-        <h2 className="text-sm font-medium">Bespoke for your madrasah</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Add topics and subtopics and write teaching notes your students can see.{" "}
-          {head
-            ? "You can also archive nodes from the tree above."
-            : "Only the head can archive nodes or change prerequisites."}
-        </p>
-      </div>
+    <div className={embedded ? "flex flex-col gap-6" : "flex max-w-2xl flex-col gap-6 border p-4"}>
+      {embedded ? null : (
+        <div>
+          <h2 className="text-sm font-medium">Bespoke for your madrasah</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Add topics and subtopics and write teaching notes your students can see.{" "}
+            {head
+              ? "You can also archive nodes from the tree above."
+              : "Only the head can archive nodes or change prerequisites."}
+          </p>
+        </div>
+      )}
       {level ? (
         <FieldGroup>
           <Field>
@@ -186,6 +190,8 @@ export function CurriculumCustomise({
           </Button>
         </section>
       ) : null}
+      {embedded ? null : (
+        <>
       <form className="flex flex-col gap-3" onSubmit={addTopic}>
         <Field>
           <FieldLabel htmlFor="new-topic-name">Add topic in {subject?.name ?? "this subject"}</FieldLabel>
@@ -218,6 +224,8 @@ export function CurriculumCustomise({
           Add subtopic
         </Button>
       </form>
+        </>
+      )}
     </div>
   )
 }

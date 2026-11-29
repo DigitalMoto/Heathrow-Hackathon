@@ -21,9 +21,10 @@ import { useTeacher } from "@/lib/teacher/store"
 
 type Props = {
   subtopic: Subtopic | undefined
+  embedded?: boolean
 }
 
-export function CurriculumExpand({ subtopic }: Props) {
+export function CurriculumExpand({ subtopic, embedded }: Props) {
   const teacher = useTeacher()
   const staff = teacher.staff
   const [focus, setFocus] = useState("")
@@ -127,14 +128,16 @@ export function CurriculumExpand({ subtopic }: Props) {
   }
 
   return (
-    <div className="flex max-w-2xl flex-col gap-4 rounded-xl border p-4">
-      <div>
-        <h2 className="text-sm font-medium">Expand with Gemini</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Generates draft lessons and questions for {subtopic?.name ?? "the selected subtopic"}. Always
-          review in Content before approval.
-        </p>
-      </div>
+    <div className={embedded ? "flex flex-col gap-4" : "flex max-w-2xl flex-col gap-4 rounded-xl border p-4"}>
+      {embedded ? null : (
+        <div>
+          <h2 className="text-sm font-medium">Expand with Gemini</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Generates draft lessons and questions for {subtopic?.name ?? "the selected subtopic"}. Always
+            review in Content before approval.
+          </p>
+        </div>
+      )}
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="gemini-focus">What should it emphasise? (optional)</FieldLabel>
