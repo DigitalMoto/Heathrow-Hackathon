@@ -5,9 +5,9 @@ import { useParams, useRouter, useSearchParams } from "next/navigation"
 import { Suspense, useState } from "react"
 import { toast } from "sonner"
 
+import { Meta, Pill } from "@/components/meta"
 import { Heatmap } from "@/components/teacher/heatmap"
 import { EmptyState, ErrorState } from "@/components/teacher/states"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -39,7 +39,7 @@ import { Switch } from "@/components/ui/switch"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
-import { formatDay, initials, randomPin, suggestUsername } from "@/lib/teacher/format"
+import { formatDay, randomPin, suggestUsername } from "@/lib/teacher/format"
 import {
   activeStudents,
   openSubtopics,
@@ -71,10 +71,8 @@ function ClassPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h1 className="text-xl font-medium">{room.name}</h1>
-        <p className="text-sm text-muted-foreground">
-          {room.level} · {room.audience} · {sessionsLabel(room.sessions)} · {teachers}
-        </p>
+        <h1 className="font-heading text-[1.75rem] leading-none">{room.name}</h1>
+        <Meta className="mt-2" parts={[room.level, room.audience, sessionsLabel(room.sessions), teachers]} />
         <Button variant="outline" className="h-11 w-fit" render={<Link href={`/teacher/reports/${room.id}`} />} nativeButton={false}>Print reports</Button>
       </div>
       <Tabs
@@ -114,7 +112,7 @@ function StudentsTab({ classId }: { classId: string }) {
     <div className="flex flex-col gap-3">
       <Button className="h-11 w-fit" onClick={() => setOpen(true)}>Add student</Button>
       {students.length === 0 ? <EmptyState title="No students in this class yet." action={<Button className="h-11" onClick={() => setOpen(true)}>Add student</Button>} /> : (
-        <div className="overflow-auto border">
+        <div className="overflow-auto rounded-xl border">
           <Table>
             <TableHeader>
               <TableRow>
@@ -130,10 +128,7 @@ function StudentsTab({ classId }: { classId: string }) {
               {students.map((student) => (
                 <TableRow key={student.id}>
                   <TableCell>
-                    <span className="flex items-center gap-2">
-                      <Avatar><AvatarFallback>{initials(student.displayName)}</AvatarFallback></Avatar>
-                      {student.displayName}
-                    </span>
+                    {student.displayName}
                   </TableCell>
                   <TableCell>{student.username}</TableCell>
                   <TableCell>{student.ageBand}</TableCell>
@@ -297,12 +292,12 @@ function SchemeTab({ classId }: { classId: string }) {
         <Switch checked={openOnly} onCheckedChange={setOpenOnly} />
         <span className="text-sm">Show open only</span>
       </div>
-      {openCount === 0 ? <p className="text-sm">Nothing is open for Class {room?.name} yet. Open the subtopics you are teaching this term.</p> : null}
+      {openCount === 0 ? <p className="text-sm">Nothing is open for Class {room?.name} yet.</p> : null}
       {tree.map((subject) => (
         <div key={subject.id} className="flex flex-col gap-2">
           <h2 className="text-sm font-medium">{subject.name}</h2>
           {subject.topics.map((topic) => (
-            <div key={topic.id} className="flex flex-col gap-2 border p-3">
+            <div key={topic.id} className="flex flex-col gap-2 rounded-xl border p-3">
               <div className="flex items-center justify-between gap-2">
                 <p className="font-medium">{topic.name}</p>
                 <Button variant="outline" className="h-11" onClick={() => {
@@ -334,7 +329,8 @@ function SchemeTab({ classId }: { classId: string }) {
                           teacher.saveSubtopicOpen(classId, item.id, true)
                         }}
                       />
-                      <span className="text-xs text-muted-foreground">{row?.open ? "Open" : "Closed"}{row?.openedAt ? ` ${formatDay(row.openedAt)}` : ""}</span>
+                      {row?.open ? <Pill>Open</Pill> : <Pill>Closed</Pill>}
+                      {row?.openedAt ? <Pill>{formatDay(row.openedAt)}</Pill> : null}
                       {exceptions.length ? <Badge>Exceptions ({exceptions.length})</Badge> : null}
                     </div>
                   )
@@ -391,7 +387,7 @@ function WorkTab({ classId }: { classId: string }) {
     return <EmptyState title="No work set yet." action={<Button className="h-11" render={<Link href="/teacher/work" />} nativeButton={false}>Set work</Button>} />
   }
   return (
-    <div className="overflow-auto border">
+    <div className="overflow-auto rounded-xl border">
       <Table>
         <TableHeader>
           <TableRow>
@@ -469,7 +465,7 @@ function BoardTab({ classId }: { classId: string }) {
       <div className="flex flex-col gap-2">
         {rows.every((student) => !(board.weeklyXp[student.id] ?? 0)) ? <p className="text-sm">Nobody has earned XP this week yet.</p> : null}
         {rows.map((student, index) => (
-          <div key={student.id} className="flex items-center justify-between gap-2 border px-3 py-2 text-sm">
+          <div key={student.id} className="flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm">
             <span>{board.tiers ? (index < 3 ? "Leading" : index < 8 ? "Rising" : "Starting") : index + 1}. {student.displayName}</span>
             <span>{board.weeklyXp[student.id] ?? 0} XP</span>
             {board.hiddenStudentIds.includes(student.id) ? <Badge>Hidden</Badge> : null}

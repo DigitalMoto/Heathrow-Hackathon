@@ -4,8 +4,10 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 
+import { Pill } from "@/components/meta"
+import { AuthFrame } from "@/components/auth-frame"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { pictures, useStudent } from "@/lib/student/store"
@@ -24,11 +26,15 @@ export default function StudentLoginPage() {
   const picture = Boolean(person && person.ageBand === "A")
 
   return (
-    <main className="student-app mx-auto flex min-h-svh w-full max-w-md flex-col justify-center gap-6 px-4" data-motion="auto">
-      <Card>
-        <CardHeader>
-          <CardTitle>Sign in</CardTitle>
-        </CardHeader>
+    <AuthFrame
+      title="Sign in"
+      footer={
+        <Link href="/login" className="underline">
+          I am staff
+        </Link>
+      }
+    >
+      <Card className="student-app text-base" data-motion="auto">
         <CardContent>
           <form
             className="flex flex-col gap-5"
@@ -47,36 +53,40 @@ export default function StudentLoginPage() {
           >
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="code">School code</FieldLabel>
-                <Input id="code" className="h-12 uppercase" value={code} onChange={(event) => setCode(event.target.value.toUpperCase())} />
+                <FieldLabel htmlFor="code" className="text-sm">School code</FieldLabel>
+                <Input id="code" className="h-12 text-base uppercase md:text-base" value={code} onChange={(event) => setCode(event.target.value.toUpperCase())} />
               </Field>
               <Field>
-                <FieldLabel htmlFor="username">Username</FieldLabel>
-                <Input id="username" className="h-12" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} />
+                <FieldLabel htmlFor="username" className="text-sm">Username</FieldLabel>
+                <Input id="username" className="h-12 text-base md:text-base" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} />
               </Field>
               {picture ? (
                 <Field>
-                  <FieldLabel>Picture password</FieldLabel>
+                  <FieldLabel className="text-sm">Picture password</FieldLabel>
                   <div className="grid grid-cols-3 gap-2">
-                    {pictures.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        className={`student-press h-14 border text-sm ${picturesChosen.includes(item.id) ? "bg-accent/10" : ""}`}
-                        onClick={() => setPictures((current) => (current.length >= 3 ? current : [...current, item.id]))}
-                      >
-                        {item.name}
-                      </button>
-                    ))}
+                    {pictures.map((item) => {
+                      const picked = picturesChosen.indexOf(item.id)
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          className={`student-press h-14 rounded-lg border text-sm ${picked >= 0 ? "border-accent bg-accent/10 text-accent" : "border-border bg-background"}`}
+                          onClick={() => setPictures((current) => (current.length >= 3 ? current : [...current, item.id]))}
+                        >
+                          {item.name}
+                          {picked >= 0 ? <span className="ml-1 tabular-nums">{picked + 1}</span> : null}
+                        </button>
+                      )
+                    })}
                   </div>
-                  <p className="text-sm text-muted-foreground">{picturesChosen.length} of 3</p>
+                  <Pill className="tabular-nums">{picturesChosen.length} of 3</Pill>
                 </Field>
               ) : (
                 <Field>
-                  <FieldLabel htmlFor="pin">PIN</FieldLabel>
+                  <FieldLabel htmlFor="pin" className="text-sm">PIN</FieldLabel>
                   <Input
                     id="pin"
-                    className="h-12 tracking-[0.4em]"
+                    className="h-12 text-base tracking-[0.4em] md:text-base"
                     inputMode="numeric"
                     autoComplete="off"
                     maxLength={4}
@@ -88,14 +98,13 @@ export default function StudentLoginPage() {
               )}
             </FieldGroup>
             {error ? <FieldError>{error}</FieldError> : null}
-            <FieldDescription>
+            <Button type="submit" className="h-12 text-base">Sign in</Button>
+            <FieldDescription className="text-sm">
               Demo: DEMO, aminar, PIN 4073. Band A: samia, pictures Star, Lantern, Dome.
             </FieldDescription>
-            <Button type="submit" className="h-12">Sign in</Button>
           </form>
         </CardContent>
       </Card>
-      <Link href="/login" className="text-base underline">I am staff</Link>
-    </main>
+    </AuthFrame>
   )
 }

@@ -47,7 +47,7 @@ export default function LessonEditorPage() {
         router.push("/teacher/lessons")
       }}
     >
-      <h1 className="text-xl font-medium">Lesson</h1>
+      <h1 className="font-heading text-[1.75rem] leading-none">Lesson</h1>
       <FieldGroup>
         <Field data-invalid={error ? true : undefined}>
           <FieldLabel htmlFor="title">Title</FieldLabel>

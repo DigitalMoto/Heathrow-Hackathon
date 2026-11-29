@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { toast } from "sonner"
 
+import { Pill } from "@/components/meta"
 import { Button } from "@/components/ui/button"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -19,7 +20,7 @@ export default function CurriculumPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-xl font-medium">Curriculum</h1>
+      <h1 className="font-heading text-[1.75rem] leading-none">Curriculum</h1>
       {head ? null : <p className="text-sm">Only the head can change the curriculum.</p>}
       <div className="grid gap-4 lg:grid-cols-3">
         <Column title="Subjects">
@@ -39,7 +40,11 @@ export default function CurriculumPage() {
         <Column title="Subtopics">
           {(tree.find((item) => item.id === subjectId)?.topics.find((item) => item.id === topicId)?.subtopics ?? []).map((item) => (
             <div key={item.id} className="flex items-center justify-between gap-2 text-sm">
-              <span>{item.name}{item.teacherLed ? " · Teacher-led" : ""}{item.tradition ? ` · ${item.tradition}` : ""}</span>
+              <span className="flex flex-wrap items-center gap-1">
+                {item.name}
+                {item.teacherLed ? <Pill>Teacher-led</Pill> : null}
+                {item.tradition ? <Pill>{item.tradition}</Pill> : null}
+              </span>
               {head ? <Button variant="outline" className="h-11" onClick={() => teacher.archiveSubtopic(item.id)}>Archive</Button> : null}
             </div>
           ))}
@@ -70,7 +75,7 @@ export default function CurriculumPage() {
 
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-2 border p-3">
+    <div className="flex flex-col gap-2 rounded-xl border p-3">
       <h2 className="text-sm font-medium">{title}</h2>
       {children}
     </div>

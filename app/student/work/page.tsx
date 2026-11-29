@@ -2,13 +2,13 @@
 
 import { useRouter } from "next/navigation"
 import { useState } from "react"
-import { CalendarIcon } from "lucide-react"
 
+import { Pill } from "@/components/meta"
 import { CardAction, CardFact, CardTitle, Stars, Surface } from "@/components/student/bits"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { formatDay, formatWhen, todayIso } from "@/lib/teacher/format"
+import { formatDay, formatWhen } from "@/lib/teacher/format"
 import { starCount, studentWord, weekdayName } from "@/lib/student/engine"
 import { bandOfMean } from "@/lib/teacher/format"
 import { studentProgress, subtopicPath } from "@/lib/teacher/read"
@@ -53,25 +53,24 @@ export default function WorkPage() {
     const closed = work.status === "Closed" || new Date(work.opensAt).getTime() > now
     const subject = path?.subject?.name
     const topic = path?.topic?.name
-    const note = [
-      assessment.kind,
-      paper ? "On paper" : null,
-      paper && closed ? `Opens ${formatDay(work.opensAt)}` : null,
-    ].filter(Boolean).join(" · ")
     const status = late ? "Late" : band !== "Not started" ? studentWord(band) : undefined
     return (
       <Surface key={work.id} className="flex flex-col gap-8 p-5">
         <div className="flex flex-col gap-6">
           <CardTitle title={assessment.title} trailing={<Stars count={starCount(band)} />} />
           <div className="flex flex-col gap-3">
-            {subject || topic || note ? (
-              <div className="flex flex-col items-start gap-1.5">
-                {subject ? <Badge variant="secondary" className="bg-accent/10 text-accent">{subject}</Badge> : null}
-                {topic ? <p className="text-sm text-secondary-foreground">{topic}</p> : null}
-                {note ? <p className="text-sm text-secondary-foreground">{note}</p> : null}
+            {subject || topic || assessment.kind ? (
+              <div className="flex flex-col items-start gap-2">
+                <div className="flex flex-wrap items-center gap-1">
+                  {subject ? <Badge variant="secondary" className="bg-accent/10 text-accent">{subject}</Badge> : null}
+                  <Pill>{assessment.kind}</Pill>
+                  {paper ? <Pill>On paper</Pill> : null}
+                </div>
+                {topic ? <p className="font-sans text-sm text-secondary-foreground">{topic}</p> : null}
+                {paper && closed ? <p className="font-sans text-sm text-secondary-foreground">Opens {formatDay(work.opensAt)}</p> : null}
               </div>
             ) : null}
-            <CardFact label={late ? "Was due" : "Due"} value={formatWhen(work.dueAt)} status={status} />
+            <CardFact label={late ? "Was due" : "Due"} value={formatWhen(work.dueAt)} status={status ? <Pill tone={status === "Late" ? "accent" : "quiet"}>{status}</Pill> : undefined} />
           </div>
         </div>
         {paper ? null : submission && submission.status !== "Not started" ? (
@@ -135,9 +134,9 @@ export default function WorkPage() {
                 <CardTitle title={assessment.title} />
                 <div className="flex flex-col gap-3">
                   {path?.subject?.name ? (
-                    <div className="flex flex-col items-start gap-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
                       <Badge variant="secondary" className="bg-accent/10 text-accent">{path.subject.name}</Badge>
-                      {path.topic?.name ? <p className="text-sm text-secondary-foreground">{path.topic.name}</p> : null}
+                      {path.topic?.name ? <span className="font-sans text-sm text-secondary-foreground">{path.topic.name}</span> : null}
                     </div>
                   ) : null}
                   <CardFact
@@ -153,18 +152,13 @@ export default function WorkPage() {
         })}</div>}
       </TabsContent>
       <TabsContent value="agenda" className="flex flex-col gap-4 pt-4 text-base">
-        <p className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-          <CalendarIcon className="size-4" aria-hidden />
-          Today is {formatDay(todayIso())}.
-        </p>
         {agenda.map((day) => (
           <section key={day.iso} className="flex flex-col gap-2">
             <h2 className="font-medium">{day.label}</h2>
-            {day.items.length === 0 ? <p className="text-sm text-muted-foreground">Clear</p> : <div className="flex flex-col gap-3">{day.items.map(({ work, assessment }) => (
+            {day.items.length === 0 ? <p className="font-sans text-sm text-muted-foreground">Clear</p> : <div className="flex flex-col gap-3">{day.items.map(({ work, assessment }) => (
                 <Surface key={work.id} className="flex items-center justify-between gap-4 p-5">
                 <div className="min-w-0">
-                  <p className="font-sans text-[11px] font-medium uppercase text-muted-foreground">Plan</p>
-                  <p className="mt-1 font-sans text-2xl leading-none">{assessment.title}</p>
+                  <p className="font-sans text-2xl leading-none">{assessment.title}</p>
                 </div>
                 <Select
                   items={days.map((name) => ({ label: name, value: name }))}
@@ -188,7 +182,7 @@ export default function WorkPage() {
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="text-sm text-muted-foreground">{title}</h2>
+      <h2 className="font-sans text-sm text-muted-foreground">{title}</h2>
       <div className="flex flex-col gap-3">{children}</div>
     </section>
   )

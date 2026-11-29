@@ -4,15 +4,15 @@ import { useParams } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 
+import { Pill } from "@/components/meta"
 import { ErrorState, EmptyState } from "@/components/teacher/states"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { formatDay, initials, ratingWord } from "@/lib/teacher/format"
+import { formatDay, ratingWord } from "@/lib/teacher/format"
 import { staffName, studentProgress, subjectTree } from "@/lib/teacher/read"
 import { useTeacher } from "@/lib/teacher/store"
 
@@ -44,15 +44,11 @@ export default function StudentPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-3">
-        <Avatar className="size-11"><AvatarFallback>{initials(student.displayName)}</AvatarFallback></Avatar>
-        <div>
-          <h1 className="text-xl font-medium">{student.displayName}</h1>
-          <p className="text-sm text-muted-foreground">
-            {room?.name} · Band {student.ageBand} · {room?.level} · Streak {student.streak} · {student.status}
-            {student.lastActive ? ` · Last active ${formatDay(student.lastActive)}` : ""}
-          </p>
-        </div>
+      <div>
+        <h1 className="font-heading text-[1.75rem] leading-none">{student.displayName}</h1>
+        <p className="mt-1 font-sans text-sm text-muted-foreground">
+          {[room?.name, `Band ${student.ageBand}`, room?.level, `Streak ${student.streak}`, student.status, student.lastActive ? `Last active ${formatDay(student.lastActive)}` : null].filter(Boolean).join(" · ")}
+        </p>
       </div>
       <Tabs defaultValue="curriculum">
         <TabsList>
@@ -72,7 +68,7 @@ export default function StudentPage() {
                     return (
                       <div key={item.id} className="flex flex-wrap items-center gap-2 text-sm">
                         <span className="font-medium">{item.name}</span>
-                        <span className="text-muted-foreground">{row ? `${Math.round(row.mastery)}` : "Not started"}</span>
+                        {row ? <span className="tabular-nums">{Math.round(row.mastery)}</span> : <Pill>Not started</Pill>}
                         {row?.struggling ? <Badge>Struggling</Badge> : null}
                         {row?.reviewDue ? <Badge>Review due</Badge> : null}
                         {row?.exempt ? <Badge>Exempt</Badge> : null}
@@ -117,10 +113,10 @@ export default function StudentPage() {
           </FieldGroup>
           <div className="mt-4 flex flex-col gap-2">
             {focus.map((item) => (
-              <div key={item.id} className="flex flex-col gap-3 border p-3">
+              <div key={item.id} className="flex flex-col gap-3 rounded-xl border p-3">
                 <div>
                   <p className="font-medium">{teacher.data.subtopics.find((entry) => entry.id === item.subtopicId)?.name}</p>
-                  <p className="text-sm text-muted-foreground">{item.kind} · {staffName(teacher.data, item.madeBy)} · {formatDay(item.openedAt)} · {item.status}{item.pinned ? " · Pinned" : ""}</p>
+                  <p className="mt-1 font-sans text-sm text-secondary-foreground">{item.kind} · {staffName(teacher.data, item.madeBy)} · {formatDay(item.openedAt)} · {item.status}{item.pinned ? " · Pinned" : ""}</p>
                 </div>
                 <Button variant="outline" className="h-11" onClick={() => teacher.updateFocus(item.id, { pinned: !item.pinned })}>{item.pinned ? "Unpin" : "Pin"}</Button>
                 <Button variant="outline" className="h-11" onClick={() => teacher.updateFocus(item.id, { status: "Resolved" })}>Resolve</Button>
@@ -138,7 +134,7 @@ export default function StudentPage() {
               return (
                 <div key={item.id}>
                   <p className="font-medium">{title}</p>
-                  <p className="text-sm text-muted-foreground">{submission?.status ?? "Not started"}{submission?.late ? " · Late" : ""}</p>
+                  <p className="mt-1 font-sans text-sm text-secondary-foreground">{submission?.status ?? "Not started"}{submission?.late ? " · Late" : ""}</p>
                 </div>
               )
             })}
@@ -146,14 +142,19 @@ export default function StudentPage() {
         </TabsContent>
         <TabsContent value="recitation">
           <div className="flex flex-col gap-3">
-            {marks.length === 0 ? <p className="text-sm text-muted-foreground">No hifz marks yet.</p> : null}
+            {marks.length === 0 ? (
+              <div className="flex max-w-lg flex-col gap-2 rounded-xl bg-card p-6 elevation">
+                <h2 className="font-heading text-2xl leading-none">No marks yet</h2>
+              </div>
+            ) : null}
             {marks.map((item) => (
-              <div key={item.id}>
-                <p className="font-medium">{item.part}</p>
-                <p className="text-sm text-muted-foreground">{formatDay(item.at)} · {item.portion} · {ratingWord(item.rating)} · {item.source}</p>
+              <div key={item.id} className="flex flex-col gap-1 rounded-xl bg-card p-5 elevation">
+                <p className="font-heading text-2xl leading-none">{item.portion}</p>
+                <p className="mt-1 font-sans text-sm text-secondary-foreground">{item.part}</p>
+                <p className="mt-1 font-sans text-sm text-secondary-foreground">{formatDay(item.at)} · {ratingWord(item.rating)} · {item.source}</p>
               </div>
             ))}
-            {plan ? <p>Plan: {plan.unit}, new lesson {plan.newLessonSize}, recent {plan.recentWindow}, old {plan.oldCycle}.</p> : null}
+            {plan ? <p className="font-sans text-sm text-secondary-foreground">{plan.unit} · new lesson {plan.newLessonSize} · recent {plan.recentWindow} · old {plan.oldCycle}</p> : null}
           </div>
         </TabsContent>
         <TabsContent value="placement">

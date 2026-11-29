@@ -4,6 +4,7 @@ import { useParams } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
 
+import { Pill } from "@/components/meta"
 import { ErrorState, EmptyState } from "@/components/teacher/states"
 import { Button } from "@/components/ui/button"
 import { Field, FieldLabel } from "@/components/ui/field"
@@ -40,12 +41,15 @@ export default function MarkingScreenPage() {
         })}
       </div>
       <div className="flex flex-col gap-4">
-        <h1 className="text-xl font-medium">{teacher.data.assessments.find((item) => item.id === work.assessmentId)?.title}</h1>
+        <h1 className="font-heading text-[1.75rem] leading-none">{teacher.data.assessments.find((item) => item.id === work.assessmentId)?.title}</h1>
         {current.items.map((item, index) => (
-          <div key={item.questionId ?? index} className="flex flex-col gap-3 border p-3">
+          <div key={item.questionId ?? index} className="flex flex-col gap-3 rounded-xl border p-3">
             <div>
               <p className="font-medium">{item.prompt}</p>
-              <p className="text-sm text-muted-foreground">Answer: {item.answer || "—"}{item.auto ? ` · ${item.auto}` : ""}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-1">
+                <span className="font-sans text-sm">{item.answer || "—"}</span>
+                {item.auto ? <Pill tone="accent">{item.auto}</Pill> : null}
+              </div>
               {item.modelAnswer ? <p className="text-sm text-muted-foreground">Model: {item.modelAnswer}</p> : null}
             </div>
             <div className="flex flex-wrap gap-2">

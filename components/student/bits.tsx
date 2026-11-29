@@ -12,13 +12,14 @@ import {
   TrendingUpIcon,
 } from "lucide-react"
 
+import { Meta, Pill } from "@/components/meta"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import type { NextCard } from "@/lib/student/engine"
 import { cn } from "cn"
 
 export function Surface({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <section className={cn("border border-transparent bg-card elevation", className)}>{children}</section>
+  return <section className={cn("rounded-xl border border-transparent bg-card elevation", className)}>{children}</section>
 }
 
 export function Stack({ className, children }: { className?: string; children: React.ReactNode }) {
@@ -27,7 +28,7 @@ export function Stack({ className, children }: { className?: string; children: R
 
 export function ListLink({ href, children, onClick }: { href: string; children: React.ReactNode; onClick?: () => void }) {
   return (
-    <Link href={href} onClick={onClick} className="student-press card-interactive flex min-h-12 items-center justify-between gap-4 border border-transparent bg-card px-4 py-3 elevation">
+    <Link href={href} onClick={onClick} className="student-press card-interactive flex min-h-12 items-center justify-between gap-4 rounded-xl border border-transparent bg-card px-4 py-3 elevation">
       {children}
     </Link>
   )
@@ -48,15 +49,28 @@ function factValue(label: string, value: React.ReactNode) {
   return value.replace(new RegExp(`^${escaped}\\s+`, "i"), "")
 }
 
+export function QuranPortion({ surah, from, to }: { surah: number; from: number; to: number }) {
+  return (
+    <div className="flex flex-col gap-5">
+      <div>
+        <p className="mt-1 font-heading text-2xl leading-none">Surah {surah}, ayah {from} to {to}</p>
+      </div>
+      <div className="flex flex-col gap-2 rounded-lg bg-background px-4 py-6">
+        <p className="font-heading text-xl leading-none">The ayahs are not on this screen yet</p>
+      </div>
+    </div>
+  )
+}
+
 export function CardFact({ label, value, status }: { label: string; value?: React.ReactNode; status?: React.ReactNode }) {
   const shown = factValue(label, value)
   return (
     <div className="flex items-end justify-between gap-4">
       <div className="min-w-0">
-        <p className="font-sans text-[11px] font-medium uppercase text-muted-foreground">{label}</p>
+        <p className="font-sans text-sm text-muted-foreground">{label}</p>
         {shown ? <div className="mt-1 font-sans text-base">{shown}</div> : null}
       </div>
-      {status ? <p className="shrink-0 font-sans text-sm italic text-secondary-foreground">{status}</p> : null}
+      {status ? <div className="shrink-0 font-sans text-sm text-secondary-foreground">{status}</div> : null}
     </div>
   )
 }
@@ -117,7 +131,7 @@ export function StudyCard({
   sentence?: boolean
 }) {
   return (
-    <Link href={href} onClick={onClick} className="student-press card-interactive flex flex-col gap-6 border border-transparent bg-card p-5 elevation">
+    <Link href={href} onClick={onClick} className="student-press card-interactive flex flex-col gap-6 rounded-xl border border-transparent bg-card p-5 elevation">
       {sentence ? (
         <h2 className="font-heading text-2xl leading-snug">{title}</h2>
       ) : (
@@ -126,15 +140,13 @@ export function StudyCard({
       {label || value ? (
         <div className="flex items-end justify-between gap-4">
           <div className="min-w-0">
-            {label ? (
-              <p className="font-sans text-[11px] font-medium uppercase text-muted-foreground">{label}</p>
-            ) : null}
+            {label ? <p className="font-sans text-sm text-muted-foreground">{label}</p> : null}
             {value ? (
               <p className={cn("font-sans text-base", label && "mt-1")}>{factValue(label ?? "", value)}</p>
             ) : null}
           </div>
-          <span className="flex shrink-0 items-center gap-2 font-sans text-sm italic text-secondary-foreground">
-            {status}
+          <span className="flex shrink-0 items-center gap-2">
+            {status ? <Pill>{status}</Pill> : null}
             <Chevron />
           </span>
         </div>
@@ -193,11 +205,15 @@ export function TitleBlock({ title, meta, trailing, prominent }: { title: string
     <div className="flex min-w-0 flex-1 items-start justify-between gap-3">
       <div className="min-w-0">
         <p className={prominent ? "font-heading text-xl" : "font-heading text-base"}>{title}</p>
-        {meta ? <p className="mt-0.5 text-sm text-muted-foreground">{meta}</p> : null}
+        {meta ? <MetaLine meta={meta} /> : null}
       </div>
       {trailing ? <div className="mt-1 shrink-0">{trailing}</div> : null}
     </div>
   )
+}
+
+function MetaLine({ meta }: { meta: string }) {
+  return <Meta className="mt-2" parts={meta.split(" · ")} />
 }
 
 export function Stars({ count, dim }: { count: number; dim?: boolean }) {
@@ -305,7 +321,7 @@ function supportLine(card: NextCard, young: boolean) {
 }
 
 export function NextCards({ cards, young, onOpen }: { cards: NextCard[]; young: boolean; onOpen: (card: NextCard) => void }) {
-  if (!cards.length) return <p className="text-base">All done for now. Your teacher will open something new soon.</p>
+  if (!cards.length) return <p className="text-base">All done for now.</p>
   return (
     <div className="flex flex-col gap-3">
       {cards.map((card, index) => {
@@ -322,12 +338,12 @@ export function NextCards({ cards, young, onOpen }: { cards: NextCard[]; young: 
               <CardTitle title={card.title} trailing={<Stars count={card.stars} dim={card.dim} />} />
               <div className="flex flex-col gap-3">
                 {subject || topic ? (
-                  <div className="flex flex-col items-start gap-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
                     {subject ? <Badge variant="secondary" className="bg-accent/10 text-accent">{subject}</Badge> : null}
-                    {topic ? <p className="text-sm text-secondary-foreground">{topic}</p> : null}
+                    {topic ? <span className="font-sans text-sm text-secondary-foreground">{topic}</span> : null}
                   </div>
                 ) : null}
-                <CardFact label={eyebrow} value={when} status={overdue ? "Late" : undefined} />
+                <CardFact label={eyebrow} value={when} status={overdue ? <Pill tone="accent">Late</Pill> : undefined} />
                 {detail ? <p className="text-sm">{detail}</p> : null}
               </div>
             </div>

@@ -2,7 +2,7 @@
 
 import { useParams } from "next/navigation"
 
-import { Surface } from "@/components/student/bits"
+import { QuranPortion, Surface } from "@/components/student/bits"
 import { useStudent } from "@/lib/student/store"
 
 export default function LessonPage() {
@@ -25,11 +25,7 @@ export default function LessonPage() {
           )
         }
         if (block.type === "quran") {
-          return (
-            <p key={index}>
-              Surah {block.surah}, ayah {block.from} to {block.to}. Text is served from Tanzil when the school is connected.
-            </p>
-          )
+          return <QuranPortion key={index} surah={block.surah} from={block.from} to={block.to} />
         }
         return (
           <a key={index} href={block.href} className="underline">{block.label}</a>

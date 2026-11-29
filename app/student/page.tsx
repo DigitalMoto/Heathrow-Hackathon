@@ -67,12 +67,9 @@ export default function HomePage() {
             </div>
           </Surface>
         ) : null}
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-muted-foreground">Finish three cards today</span>
-          <Badge variant="secondary" className="tabular-nums">+20 XP</Badge>
-        </div>
+        <Badge variant="secondary" className="tabular-nums">+20 XP</Badge>
         {cards.length === 0 && student.data.assignments.every((work) => !work.studentIds.includes(person.id)) ? (
-          <p>Assalamu alaikum, {person.displayName.split(" ")[0]}. Your teacher will set your first work soon.</p>
+          <p>Your teacher will set your first work soon.</p>
         ) : (
           <NextCards cards={cards} young={young} onOpen={open} />
         )}
@@ -84,7 +81,7 @@ export default function HomePage() {
               <LevelRing level={ring.level} into={ring.into} span={ring.span} />
               <span>
                 <span className="font-heading block text-[1.75rem] leading-none">Level {ring.level}</span>
-                <span className="mt-2 block text-sm text-secondary-foreground tabular-nums">{ring.left} XP to level {ring.level + 1}</span>
+                <span className="mt-2 block font-sans text-sm text-secondary-foreground tabular-nums">{ring.left} XP to level {ring.level + 1}</span>
               </span>
             </span>
           </Link>
@@ -97,7 +94,7 @@ export default function HomePage() {
                 return <span key={index} className={`size-6 ${litWeek && !paused ? "bg-accent" : "bg-muted"}`} />
               })}
             </div>
-            <p className="text-sm text-secondary-foreground">Best {person.streak + 2}w</p>
+            <p className="font-sans text-sm text-secondary-foreground tabular-nums">Best {person.streak + 2}w</p>
           </div>
           <Link href="/student/boards" className="student-press flex flex-col gap-3 border-t border-border/70 pt-5">
             <CardFact label="Class goal" value={<span className="tabular-nums">{soFar} of {goal.toLocaleString("en-GB")} XP</span>} status={`${Math.min(100, Math.round((soFar / Math.max(goal, 1)) * 100))}%`} />

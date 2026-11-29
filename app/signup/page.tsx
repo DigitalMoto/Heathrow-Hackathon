@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 
+import { Logo } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
@@ -22,7 +23,8 @@ export default function SignupPage() {
   })
 
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-md flex-col justify-center px-4">
+    <main className="mx-auto flex min-h-svh w-full max-w-md flex-col justify-center gap-6 px-4">
+      <Logo href="/" />
       <Card>
         <CardHeader>
           <CardTitle>Create a school</CardTitle>

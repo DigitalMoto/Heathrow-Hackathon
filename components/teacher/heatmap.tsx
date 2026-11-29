@@ -72,12 +72,12 @@ export function Heatmap({
       <div className="flex flex-wrap gap-2 text-xs">
         {(["Not started", "Learning", "Practising", "Secure", "Mastered"] as Band[]).map((band) => (
           <span key={band} className="inline-flex items-center gap-1">
-            <span className="inline-block size-4 border" style={{ background: bandFill[band].fill, borderColor: bandFill[band].border ?? bandFill[band].fill }} />
+            <span className="inline-block size-4 rounded-sm border" style={{ background: bandFill[band].fill, borderColor: bandFill[band].border ?? bandFill[band].fill }} />
             {band}
           </span>
         ))}
       </div>
-      <div className="max-w-full overflow-auto border">
+      <div className="max-w-full overflow-auto rounded-xl border">
         <div
           className="grid w-max gap-0.5 p-2"
           style={{ gridTemplateColumns: `160px repeat(${columns.length}, 44px)` }}
@@ -160,7 +160,7 @@ function Cell({
   return (
     <button
       type="button"
-      className="relative size-11 text-xs"
+      className="relative size-11 rounded-md text-xs"
       style={{
         background: hatch
           ? "repeating-linear-gradient(45deg, #ffffff, #ffffff 4px, #c3c2b7 4px, #c3c2b7 5px)"

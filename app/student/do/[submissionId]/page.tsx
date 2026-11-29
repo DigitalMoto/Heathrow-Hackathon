@@ -3,7 +3,7 @@
 import { useParams, useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 
-import { CardAction, CardFact, CardTitle, Surface } from "@/components/student/bits"
+import { CardAction, CardFact, CardTitle, QuranPortion, Surface } from "@/components/student/bits"
 import { Textarea } from "@/components/ui/textarea"
 import { useStudent } from "@/lib/student/store"
 import type { Question } from "@/lib/teacher/types"
@@ -76,12 +76,16 @@ export default function DoPage() {
 
   if (recording && subtopicId) {
     const name = student.data.subtopics.find((item) => item.id === subtopicId)?.name ?? "Recitation"
+    const portion = student.data.questions.find((item) => item.type === "Recitation" && item.quran && item.subtopicIds.includes(subtopicId))
     return (
       <section className="flex max-w-lg flex-col gap-4">
         <Surface className="flex flex-col gap-8 p-5">
           <div className="flex flex-col gap-6">
             <CardTitle title={name} />
-            <CardFact label="Record" value="Your teacher will listen. The clip stays for 90 days." status={<span className="tabular-nums">{seconds}s</span>} />
+            {portion?.quran ? <QuranPortion surah={portion.quran.surah} from={portion.quran.from} to={portion.quran.to} /> : (
+              <p className="font-heading text-xl leading-none">The portion is with your teacher</p>
+            )}
+            <CardFact label="Kept" value="90 days" status={<span className="tabular-nums">{seconds}s</span>} />
           </div>
           <div className="flex flex-col gap-2">
             <CardAction onClick={() => setLive((value) => !value)}>{live ? "Stop" : "Start"}</CardAction>
@@ -97,7 +101,6 @@ export default function DoPage() {
             </CardAction>
           </div>
         </Surface>
-        <p className="text-sm text-muted-foreground">Quran text is not shown here. Your teacher set the portion.</p>
       </section>
     )
   }
@@ -113,9 +116,9 @@ export default function DoPage() {
         status={left !== null ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}` : undefined}
       />
       {questions.map((question, index) => (
-        <article key={question.id} className="flex flex-col gap-6 border border-transparent bg-card p-5 elevation">
+        <article key={question.id} className="flex flex-col gap-6 rounded-xl border border-transparent bg-card p-5 elevation">
           <div>
-            <p className="font-sans text-[11px] font-medium uppercase text-muted-foreground">Question {index + 1}</p>
+            <p className="font-sans text-sm text-muted-foreground">Question {index + 1}</p>
             <h2 className="mt-2 font-sans text-2xl leading-snug">{question.text}</h2>
           </div>
           <Answer question={question} value={answers[question.id] ?? ""} onChange={(value) => student.saveAnswer(id, question.id, value)} />
@@ -139,7 +142,7 @@ function Answer({ question, value, onChange }: { question: Question; value: stri
     return (
       <div className="flex flex-col gap-2">
         {question.options.map((option, index) => (
-          <button key={option} type="button" className={`student-press h-12 border px-3 text-left ${value === String(index) ? "bg-accent/10" : ""}`} onClick={() => onChange(String(index))}>
+          <button key={option} type="button" className={`student-press h-12 rounded-lg border px-3 text-left ${value === String(index) ? "bg-accent/10" : ""}`} onClick={() => onChange(String(index))}>
             {option}
           </button>
         ))}
@@ -150,7 +153,7 @@ function Answer({ question, value, onChange }: { question: Question; value: stri
     return (
       <div className="flex gap-2">
         {["True", "False"].map((option) => (
-          <button key={option} type="button" className={`student-press h-12 flex-1 border ${value === option ? "bg-accent/10" : ""}`} onClick={() => onChange(option)}>
+          <button key={option} type="button" className={`student-press h-12 flex-1 rounded-lg border ${value === option ? "bg-accent/10" : ""}`} onClick={() => onChange(option)}>
             {option}
           </button>
         ))}
@@ -165,7 +168,7 @@ function Answer({ question, value, onChange }: { question: Question; value: stri
           <label key={pair.left} className="flex items-center justify-between gap-3">
             <span>{pair.left}</span>
             <select
-              className="h-12 border bg-background px-2"
+              className="h-12 rounded-lg border bg-background px-2"
               value={chosen[pair.left] ?? ""}
               onChange={(event) => {
                 const next = { ...chosen, [pair.left]: event.target.value }
@@ -185,7 +188,7 @@ function Answer({ question, value, onChange }: { question: Question; value: stri
     return (
       <div className="flex flex-col gap-2">
         {order.map((item, index) => (
-          <div key={item} className="flex items-center justify-between gap-3 border px-3">
+          <div key={item} className="flex items-center justify-between gap-3 rounded-lg border px-3">
             <span>{item}</span>
             <button
               type="button"
@@ -213,7 +216,7 @@ function Answer({ question, value, onChange }: { question: Question; value: stri
         <p>{question.gapText}</p>
         <div className="flex flex-wrap gap-2">
           {words.map((word) => (
-            <button key={word} type="button" className={`student-press h-12 border px-3 ${value === word ? "bg-accent/10" : ""}`} onClick={() => onChange(word)}>
+            <button key={word} type="button" className={`student-press h-12 rounded-lg border px-3 ${value === word ? "bg-accent/10" : ""}`} onClick={() => onChange(word)}>
               {word}
             </button>
           ))}
@@ -222,10 +225,10 @@ function Answer({ question, value, onChange }: { question: Question; value: stri
     )
   }
   if (question.type === "Recitation" && question.quran) {
-    return <p className="text-sm">Surah {question.quran.surah}, ayah {question.quran.from} to {question.quran.to}. Record with your teacher’s portion. Text is served from Tanzil when the school is connected.</p>
+    return <QuranPortion surah={question.quran.surah} from={question.quran.from} to={question.quran.to} />
   }
   if (question.type === "Teacher check") {
-    return <p className="text-sm">Your teacher checks this one. There is nothing to type.</p>
+    return <p className="text-sm">Nothing to type.</p>
   }
   return <Textarea className="min-h-24" value={value} onChange={(event) => onChange(event.target.value)} />
 }

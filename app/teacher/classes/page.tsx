@@ -39,7 +39,7 @@ export default function ClassesPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-xl font-medium">Classes</h1>
+        <h1 className="font-heading text-[1.75rem] leading-none">Classes</h1>
         {teacher.staff?.role === "SchoolAdmin" ? (
           <Button className="h-11" onClick={() => setOpen(true)}>New class</Button>
         ) : null}
@@ -47,7 +47,7 @@ export default function ClassesPage() {
       {rooms.length === 0 ? (
         <EmptyState title="Create your first class" action={<Button className="h-11" onClick={() => setOpen(true)}>New class</Button>} />
       ) : (
-        <div className="overflow-auto border">
+        <div className="overflow-auto rounded-xl border">
           <Table>
             <TableHeader>
               <TableRow>

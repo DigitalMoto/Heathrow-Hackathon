@@ -69,13 +69,13 @@ export default function BoardsPage() {
             />
             <Mosaic lit={lit} compact />
           </div>
-          <p className="text-sm tabular-nums text-secondary-foreground">{Math.min(100, Math.round((soFar / Math.max(goal, 1)) * 100))}% of the class goal{selfRow ? ` · ${selfRow.xp} XP from you` : ""}</p>
+          <p className="font-sans text-sm tabular-nums text-secondary-foreground">{Math.min(100, Math.round((soFar / Math.max(goal, 1)) * 100))}% of the class goal{selfRow ? ` · ${selfRow.xp} XP from you` : ""}</p>
         </Surface>
         <Board rows={visible.top} selfId={person.id} rise />
         {visible.gap ? <p className="text-sm text-muted-foreground">There is a gap before your place.</p> : null}
         {visible.around.length ? <Board rows={visible.around} selfId={person.id} /> : null}
         {visible.wait ? (
-          <p className="inline-flex items-center gap-1.5 text-sm text-muted-foreground tabular-nums">
+          <p className="inline-flex items-center gap-1.5 font-sans text-sm text-secondary-foreground tabular-nums">
             <ZapIcon className="size-4 text-accent" aria-hidden />
             {visible.wait} XP to the next place.
           </p>
@@ -110,7 +110,7 @@ function Board({ rows, selfId, rise }: { rows: { studentId: string; name: string
         return (
           <li
             key={row.studentId}
-            className={`flex min-h-12 items-center justify-between gap-3 border border-transparent px-4 py-2.5 elevation ${rise ? "student-rise" : ""} ${self ? "bg-accent/10" : "bg-card"}`}
+            className={`flex min-h-12 items-center justify-between gap-3 rounded-xl border border-transparent px-4 py-2.5 elevation ${rise ? "student-rise" : ""} ${self ? "bg-accent/10" : "bg-card"}`}
             style={rise ? { animationDelay: `${index * 40}ms` } : undefined}
           >
             <span className="flex min-w-0 items-center gap-3">
@@ -118,9 +118,9 @@ function Board({ rows, selfId, rise }: { rows: { studentId: string; name: string
                 {row.rank === 1 ? <TrophyIcon className="size-3.5" aria-hidden /> : row.rank}
               </span>
               <span className="font-heading text-xl leading-none">{row.name}</span>
-              {self ? <span className="text-sm italic text-secondary-foreground">You</span> : null}
+              {self ? <span className="font-sans text-sm text-secondary-foreground">You</span> : null}
             </span>
-            <span className="text-sm italic tabular-nums text-secondary-foreground">{row.xp} XP</span>
+            <span className="font-sans text-sm tabular-nums text-secondary-foreground">{row.xp} XP</span>
           </li>
         )
       })}

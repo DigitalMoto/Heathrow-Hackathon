@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useState } from "react"
 
+import { Pill } from "@/components/meta"
 import { EmptyState } from "@/components/teacher/states"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -29,7 +30,7 @@ export default function QuestionsPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-medium">Question bank</h1>
+        <h1 className="font-heading text-[1.75rem] leading-none">Question bank</h1>
         <Button className="h-11" render={<Link href="/teacher/questions/new" />} nativeButton={false}>New question</Button>
       </div>
       <div className="flex flex-wrap items-center gap-3">
@@ -47,7 +48,7 @@ export default function QuestionsPage() {
       {teacher.data.questions.filter((item) => item.schoolId === teacher.staff?.schoolId).length === 0 ? <EmptyState title="No questions yet." action={<Button className="h-11" render={<Link href="/teacher/questions/new" />} nativeButton={false}>New question</Button>} /> : null}
       {rows.length === 0 && query ? <EmptyState title="No questions match these filters." action={<Button className="h-11" onClick={() => setQuery("")}>Clear filters</Button>} /> : null}
       {rows.length > 0 ? (
-        <div className="overflow-auto border">
+        <div className="overflow-auto rounded-xl border">
           <Table>
             <TableHeader>
               <TableRow>
@@ -74,7 +75,7 @@ export default function QuestionsPage() {
                           ? `Reviewed by ${staffName(teacher.data, item.review.reviewedBy ?? "")}`
                           : "Draft"}
                     </Badge>
-                    {item.review.demo ? <span className="ml-2 text-xs text-muted-foreground">Demo content, not yet reviewed by a scholar</span> : null}
+                    {item.review.demo ? <Pill className="ml-2">Demo content, not yet reviewed by a scholar</Pill> : null}
                   </TableCell>
                   <TableCell>{formatDay(item.updatedAt)}</TableCell>
                 </TableRow>

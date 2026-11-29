@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation"
 import { useState } from "react"
 
+import { Meta } from "@/components/meta"
 import { ErrorState } from "@/components/teacher/states"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
@@ -23,15 +24,15 @@ export default function ReportsPage() {
   return (
     <div className="flex flex-col gap-6 print:gap-0">
       <div className="flex items-center justify-between print:hidden">
-        <h1 className="text-xl font-medium">Print reports</h1>
+        <h1 className="font-heading text-[1.75rem] leading-none">Print reports</h1>
         <Button className="h-11" onClick={() => window.print()}>Print</Button>
       </div>
       {students.map((student) => {
         const hifz = teacher.data.recitation.filter((item) => item.studentId === student.id && item.memorised)
         return (
-          <article key={student.id} className="flex min-h-[100vh] flex-col gap-3 border p-6 print:break-after-page print:border-0">
+          <article key={student.id} className="flex min-h-[100vh] flex-col gap-3 rounded-xl border p-6 print:break-after-page print:border-0">
             <h2 className="text-lg font-medium">{school?.name}</h2>
-            <p className="text-sm">{term?.name} · {student.displayName} · {room.name}</p>
+            <Meta parts={[term?.name, student.displayName, room.name]} />
             {tree.map((subject) => (
               <p key={subject.id} className="text-sm">{subject.name}</p>
             ))}

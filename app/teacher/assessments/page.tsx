@@ -12,10 +12,10 @@ export default function AssessmentsPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-xl font-medium">Assessments</h1>
+        <h1 className="font-heading text-[1.75rem] leading-none">Assessments</h1>
         <Button className="h-11" render={<Link href="/teacher/assessments/new" />} nativeButton={false}>New assessment</Button>
       </div>
-      <div className="overflow-auto border">
+      <div className="overflow-auto rounded-xl border">
         <Table>
           <TableHeader>
             <TableRow>
