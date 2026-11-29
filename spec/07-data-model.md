@@ -115,9 +115,9 @@ The curriculum tree. A tag is a subtopic id. Written by `api` (B-04) and `seed`.
 
 | Collection | Fields |
 |---|---|
-| `subjects` | `slug`, `name`, `arabicName?`, `kind` (`recite` or `understand`), `order` int, `traditionTag` enum (null is the neutral core), `isArchived` |
-| `topics` | `subjectId`, `slug`, `name`, `order`, `bandHint` string[] (`A` to `D`) |
-| `subtopics` | `topicId`, `subjectId`, `slug`, `name`, `order`, `importance` int 1 to 5 (default 3), `prerequisiteIds` string[], `hasContent` bool, `traditionTag`, `bandHint` |
+| `subjects` | `slug`, `name`, `arabicName?`, `kind` (`recite` or `understand`), `order` int, `traditionTag` enum (null is the neutral core), `notes?` (school teaching detail), `isArchived` |
+| `topics` | `subjectId`, `slug`, `name`, `order`, `bandHint` string[] (`A` to `D`), `notes?` |
+| `subtopics` | `topicId`, `subjectId`, `slug`, `name`, `order`, `importance` int 1 to 5 (default 3), `prerequisiteIds` string[], `hasContent` bool, `traditionTag`, `bandHint`, `notes?` (shown on the student subtopic screen) |
 
 - `hasContent` is true when an approved lesson or question carries the tag, or after the first recitation mark. `RefreshSubtopicContent` sets it after any review-status change.
 - A subtopic is never deleted once evidence points at it. It is archived through its subject.

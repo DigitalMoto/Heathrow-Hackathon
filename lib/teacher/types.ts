@@ -119,6 +119,7 @@ export type Subject = {
   name: string
   arabicName?: string
   kind: SubjectKind
+  notes?: string
   archived?: boolean
 }
 
@@ -128,6 +129,7 @@ export type Topic = {
   name: string
   arabicName?: string
   order: number
+  notes?: string
   archived?: boolean
 }
 
@@ -155,6 +157,7 @@ export type Subtopic = {
   bandHint?: AgeBand[]
   madrasahFit?: MadrasahFit
   madrasahReason?: string
+  notes?: string
   archived?: boolean
 }
 

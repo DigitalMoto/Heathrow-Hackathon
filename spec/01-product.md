@@ -50,7 +50,7 @@ Permissions. "Own classes" means the classes a teacher is assigned to. The API e
 
 | What | Head | Teacher | Student |
 |---|---|---|---|
-| Curriculum tree | Edit (D-52) | View | Sees what is open for them, in their curriculum |
+| Curriculum tree | Structure and archive (D-52) | Add topics, subtopics, notes | Sees open items and subtopic notes in their curriculum |
 | Class scheme and student exceptions | Every class | Own classes | None |
 | Questions, lessons, assessments | Create, edit, approve | Create, edit, mark reviewed (B-08) | Approved items in work set to them |
 | Set work, mark, give feedback | Every class | Own classes | Does own work, reads own feedback |
@@ -308,7 +308,7 @@ Source "Owner" means the owner's answer on 27 November 2026. "Research" means a 
 | D-40 | Tenancy and the event worker follow the earlier patterns. Auth, the database and the runtime are Next.js and Supabase. Whether the team may do set-up before day 1 depends on OQ-1. | Owner, 28 November 2026. Research: stack.md |
 | D-50 | A student belongs to one class at a time. Boards, the class goal, the class scheme and curriculum visibility all hang off that class; a class with several teachers covers subject teaching. The head moves a student between classes. | Spec (02, B-02) |
 | D-51 | Frontend routes live under /student and /teacher as the screen maps in 02 and 03 give them. Students sign in at /student/login and staff at /login, as 06 sets. The installed PWA starts at /student. | Spec (02, 03) |
-| D-52 | Only the head edits the curriculum tree. Teachers browse it. | Spec (02, B-04) |
+| D-52 | Teachers add topics, subtopics and teaching notes; only the head archives nodes and changes prerequisites and subject kind. | Spec (02, B-04) |
 | D-53 | The head can do everything a teacher can, in every class, except play recordings of a class the head does not teach (D-08). See OQ-4. | Spec (02) |
 | D-54 | Marks count from return. "Return to student" makes marks final and raises `SubmissionMarked`; evidence, XP and stars follow. Auto-marked work returns at hand-in. "Save for later" leaves a submission at marked, and the student sees "Handed in" until it is returned. | Spec (02, B-11) |
 | D-55 | Homework and practice show the right answers at hand-in. An exam shows them only after a teacher returns it, through the assessment's `showAnswers` setting (07). | Spec (03, C-03) |

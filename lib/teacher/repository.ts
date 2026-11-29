@@ -2,6 +2,7 @@ import "server-only"
 
 import { ensureStudentStats } from "@/lib/learning/xp"
 import { ensureOakCurriculum } from "@/lib/seed/ensure-oak-curriculum"
+import { RECITE_SUBJECT_IDS } from "@/lib/seed/recite-curriculum"
 import { createSeed } from "@/lib/teacher/seed"
 import type { Data } from "@/lib/teacher/types"
 import { createSupabaseAdminClient } from "@/lib/supabase/admin"
@@ -33,9 +34,25 @@ export async function loadTeacherData(): Promise<{ data: Data; version: number }
     xpEntries: merged.xpEntries ?? [],
     studentStats: merged.studentStats ?? [],
   })
+  const version = Number(row.version ?? 1)
+  const hadLegacyFiqh = payload.subjects.some((item) => item.id === "subject-fiqh")
+  const hadRecite = payload.subjects.some((item) => RECITE_SUBJECT_IDS.has(item.id))
+  const hadOak = payload.subjects.some((item) => item.id.startsWith("subject-oak-"))
+  const hadOakQuiz = payload.questions.some((item) =>
+    item.id.startsWith("q-oak-exit"),
+  )
+  const needsPersist =
+    hadLegacyFiqh ||
+    !hadRecite ||
+    !hadOak ||
+    (!hadOakQuiz && merged.questions.some((item) => item.id.startsWith("q-oak-exit")))
+  if (needsPersist) {
+    const nextVersion = await saveTeacherData(withStats, version)
+    return { data: withStats, version: nextVersion }
+  }
   return {
     data: withStats,
-    version: Number(row.version ?? 1),
+    version,
   }
 }
 

@@ -18,6 +18,7 @@ import {
 import { pinError, suggestUsername, todayIso } from "@/lib/teacher/format"
 import { teacherBackendEnabled } from "@/lib/teacher/backend-enabled"
 import { loops } from "@/lib/teacher/loops"
+import { ensureOakCurriculum } from "@/lib/seed/ensure-oak-curriculum"
 import { createSeed } from "@/lib/teacher/seed"
 import { uid } from "@/lib/teacher/uid"
 import type {
@@ -171,7 +172,7 @@ function subscribe() {
 
 export function TeacherProvider({ children }: { children: React.ReactNode }) {
   const stored = useSyncExternalStore(subscribe, readStored, () => emptyStored)
-  const [data, setData] = useState<Data>(() => createSeed())
+  const [data, setData] = useState<Data>(() => ensureOakCurriculum(createSeed()))
   const [sessionOverride, setSession] = useState<Session | null | undefined>(undefined)
   const [classOverride, setSelected] = useState<string | undefined>(undefined)
   const [noticeOverride, setNotice] = useState<string | null | undefined>(undefined)

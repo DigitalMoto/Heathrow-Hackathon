@@ -25,6 +25,7 @@ export default function SubtopicPage() {
         <div className="flex flex-col gap-6">
           <CardTitle title={subtopic.name} trailing={<Stars count={starCount(band)} />} />
           <CardFact label="Mastery" status={studentWord(band)} />
+          {subtopic.notes ? <p className="text-sm text-muted-foreground">{subtopic.notes}</p> : null}
         </div>
         {subtopic.teacherLed ? (
           <CardAction onClick={() => router.push(`/student/do/record-${subtopic.id}`)}>Record</CardAction>

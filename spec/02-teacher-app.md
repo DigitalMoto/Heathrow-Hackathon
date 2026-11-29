@@ -140,7 +140,7 @@ Priority: P1. The seed provides the tree for P0.
 
 Purpose: browse the school's subjects, topics and subtopics, and let the head change them.
 
-Screen: three columns on desktop (Subjects, Topics, Subtopics); on a tablet each level opens the next. Each row shows the English name, the Arabic name if set, and chips: "Teacher-led", the tradition tag and "No content yet". The head sees "Add" under each column and "Edit" on each row; teachers see the note "Only the head can change the curriculum." (D-52).
+Screen: three columns on desktop (Subjects, Topics, Subtopics); on a tablet each level opens the next. Each row shows the English name, the Arabic name if set, and chips: "Teacher-led", the tradition tag and "No content yet". A "Bespoke for your madrasah" panel lets any teacher add topics and subtopics and save free-text notes on a subject, topic or subtopic; subtopic notes appear on the student subtopic screen. The head can still archive nodes and change structure (D-52).
 
 Edit panel:
 - Subject: Name, Arabic name, Subject kind (Recite or Understand).
