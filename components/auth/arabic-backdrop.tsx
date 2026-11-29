@@ -67,6 +67,19 @@ const FLOATERS = LETTERS.map((letter, index) => {
   }
 })
 
+/** Just the drifting letters, for other emerald panels. The parent sets --travel and --scale. */
+export function LetterField({ limit }: { limit?: number }) {
+  return (
+    <>
+      {FLOATERS.slice(0, limit ?? FLOATERS.length).map((item) => (
+        <span key={item.letter} aria-hidden lang="ar" className={styles.letter} style={item.style}>
+          {item.letter}
+        </span>
+      ))}
+    </>
+  )
+}
+
 function StarOutline({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 200 200" className={className}>

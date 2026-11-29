@@ -1,0 +1,61 @@
+/* Home page showcase: letter travel distance and gentle floating previews. */
+
+.field {
+  --travel: 1400px;
+  --scale: 0.85;
+}
+
+@media (min-width: 1024px) {
+  .field {
+    --scale: 1;
+  }
+}
+
+.float {
+  animation: float 7s ease-in-out infinite;
+}
+
+.floatSlow {
+  animation: float 9s ease-in-out -2s infinite;
+}
+
+.floatAlt {
+  animation: float 8s ease-in-out -4s infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+.shine {
+  background: linear-gradient(100deg, #f6d978 0%, #d9a521 35%, #fff4d6 50%, #d9a521 65%, #c9921a 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+@keyframes shine {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: -110% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float,
+  .floatSlow,
+  .floatAlt,
+  .shine {
+    animation: none;
+  }
+}
