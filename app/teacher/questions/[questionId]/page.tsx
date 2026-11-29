@@ -4,6 +4,7 @@ import { useParams, useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
 
+import { SubtopicTagField } from "@/components/teacher/subtopic-tag-field"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
@@ -41,7 +42,6 @@ export default function QuestionEditorPage() {
   const [surah, setSurah] = useState(draft.quran?.surah ?? 112)
   const [from, setFrom] = useState(draft.quran?.from ?? 1)
   const [to, setTo] = useState(draft.quran?.to ?? 4)
-  const subtopics = teacher.data.subtopics.filter((item) => !item.archived)
   const locked = draft.used
 
   return (
@@ -132,19 +132,11 @@ export default function QuestionEditorPage() {
               <Textarea id="steps" disabled={locked} value={(draft.steps ?? []).join("\n")} onChange={(event) => setDraft({ ...draft, steps: event.target.value.split("\n").slice(0, 12) })} />
             </Field>
           ) : null}
-          <Field>
-            <FieldLabel>Tags</FieldLabel>
-            <div className="flex flex-wrap gap-2">
-              {subtopics.map((item) => {
-                const on = draft.subtopicIds.includes(item.id)
-                return (
-                  <Button key={item.id} type="button" variant={on ? "default" : "outline"} className="h-11" disabled={locked} onClick={() => setDraft({ ...draft, subtopicIds: on ? draft.subtopicIds.filter((id) => id !== item.id) : [...draft.subtopicIds, item.id].slice(0, 3) })}>
-                    {item.name}
-                  </Button>
-                )
-              })}
-            </div>
-          </Field>
+          <SubtopicTagField
+            value={draft.subtopicIds}
+            disabled={locked}
+            onChange={(subtopicIds) => setDraft({ ...draft, subtopicIds })}
+          />
         </FieldGroup>
         <div className="flex flex-wrap gap-2">
           <Button type="submit" className="h-11" disabled={locked}>Save</Button>
