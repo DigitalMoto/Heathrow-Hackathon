@@ -4,8 +4,10 @@ import Link from "next/link"
 import { useState } from "react"
 import { toast } from "sonner"
 
-import { Meta, Pill } from "@/components/meta"
+import { ClipboardCheckIcon, ClockIcon, InboxIcon, PlusIcon, RadioIcon } from "lucide-react"
+
 import { EmptyState } from "@/components/teacher/states"
+import { DueChip, FilterChips, HandInBar, KindTile, StatTile, StatusBadge } from "@/components/teacher/work-bits"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -23,57 +25,139 @@ export default function WorkListPage() {
   const [assessmentId, setAssessmentId] = useState(teacher.data.assessments[0]?.id ?? "")
   const [classId, setClassId] = useState(teacher.selectedClassId ?? teacher.myClasses[0]?.id ?? "")
   const [chosen, setChosen] = useState<string[]>([])
+  const [filter, setFilter] = useState<"all" | "mark" | "open" | "past">("all")
+  const [now] = useState(() => Date.now())
   const assessments = teacher.data.assessments.filter((item) => item.schoolId === teacher.staff?.schoolId)
   const assessmentItems = assessments.map((item) => ({ label: item.title, value: item.id }))
   const classItems = teacher.allClasses.map((item) => ({ label: item.name, value: item.id }))
 
+  const enriched = rows.map((work) => {
+    const assessment = teacher.data.assessments.find((item) => item.id === work.assessmentId)
+    const room = teacher.data.classes.find((item) => item.id === work.classId)
+    const handed = teacher.data.submissions.filter((item) => item.assignmentId === work.id && item.status !== "Not started").length
+    const waiting = teacher.data.submissions.filter((item) => item.assignmentId === work.id && item.status === "Handed in").length
+    const whole = activeStudents(teacher.data, work.classId).length === work.studentIds.length
+    return { work, assessment, room, handed, waiting, whole }
+  })
+  const toMark = enriched.reduce((sum, item) => sum + item.waiting, 0)
+  const handedAll = enriched.reduce((sum, item) => sum + item.handed, 0)
+  const totalAll = enriched.reduce((sum, item) => sum + item.work.studentIds.length, 0)
+  const live = enriched.filter((item) => item.work.status === "Open").length
+  const past = enriched.filter((item) => item.work.status === "Past due").length
+  const shown = enriched.filter((item) =>
+    filter === "mark" ? item.waiting > 0 : filter === "open" ? item.work.status === "Open" : filter === "past" ? item.work.status === "Past due" : true,
+  )
+
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="font-heading text-[1.75rem] leading-none">Set work</h1>
-        <Button className="h-11" onClick={() => setOpen(true)}>Set work</Button>
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="font-heading text-[1.75rem] leading-none">Work</h1>
+          <p className="mt-2 text-sm text-muted-foreground">Everything you have set, with hand-ins and marking at a glance.</p>
+        </div>
+        <Button className="h-11" onClick={() => setOpen(true)}>
+          <PlusIcon data-icon="inline-start" />
+          Set work
+        </Button>
       </div>
       {rows.length === 0 ? <EmptyState title="No work set yet." action={<Button className="h-11" onClick={() => setOpen(true)}>Set work</Button>} /> : (
-        <div className="overflow-auto rounded-xl border">
+        <>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <StatTile label="Live now" value={live} tone="bg-emerald/10 text-emerald" icon={RadioIcon} />
+            <StatTile label="To mark" value={toMark} tone="bg-ruby/10 text-ruby" icon={ClipboardCheckIcon} />
+            <StatTile label="Past due" value={past} tone="bg-gold-soft text-gold-ink" icon={ClockIcon} />
+            <StatTile
+              label="Handed in"
+              value={`${totalAll ? Math.round((handedAll / totalAll) * 100) : 0}%`}
+              detail={`${handedAll} of ${totalAll}`}
+              tone="bg-lapis/10 text-lapis"
+              icon={InboxIcon}
+            />
+          </div>
+          <FilterChips
+            value={filter}
+            onChange={setFilter}
+            options={[
+              { value: "all", label: "All", count: enriched.length },
+              { value: "mark", label: "To mark", count: enriched.filter((item) => item.waiting > 0).length },
+              { value: "open", label: "Open", count: live },
+              { value: "past", label: "Past due", count: past },
+            ]}
+          />
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Title</TableHead>
-                <TableHead>Kind</TableHead>
+                <TableHead>Work</TableHead>
                 <TableHead>Set to</TableHead>
-                <TableHead>Opens</TableHead>
                 <TableHead>Due</TableHead>
                 <TableHead>Handed in</TableHead>
                 <TableHead>Status</TableHead>
+                <TableHead className="text-right">
+                  <span className="sr-only">Action</span>
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {rows.map((work) => {
-                const assessment = teacher.data.assessments.find((item) => item.id === work.assessmentId)
-                const room = teacher.data.classes.find((item) => item.id === work.classId)
-                const handed = teacher.data.submissions.filter((item) => item.assignmentId === work.id && item.status !== "Not started").length
-                const waiting = teacher.data.submissions.filter((item) => item.assignmentId === work.id && item.status === "Handed in").length
-                const whole = activeStudents(teacher.data, work.classId).length === work.studentIds.length
-                return (
-                  <TableRow key={work.id}>
-                    <TableCell><Link className="underline" href={`/teacher/work/${work.id}`}>{assessment?.title}</Link></TableCell>
-                    <TableCell>{assessment?.kind}</TableCell>
-                    <TableCell>{whole ? room?.name : `${work.studentIds.length} students`}</TableCell>
-                    <TableCell>{formatDay(work.opensAt)}</TableCell>
-                    <TableCell>{formatDay(work.dueAt)}</TableCell>
-                    <TableCell>{handed} of {work.studentIds.length}</TableCell>
-                    <TableCell>
-                      <span className="inline-flex flex-wrap items-center gap-1">
-                        <Pill>{work.status}</Pill>
-                        {waiting ? <Pill tone="accent">{waiting} to mark</Pill> : null}
+              {shown.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={6} className="py-8 text-center text-muted-foreground">
+                    Nothing here. Try another filter.
+                  </TableCell>
+                </TableRow>
+              ) : null}
+              {shown.map(({ work, assessment, room, handed, waiting, whole }) => (
+                <TableRow key={work.id}>
+                  <TableCell className="min-w-64 whitespace-normal">
+                    <div className="flex items-center gap-3">
+                      <KindTile kind={assessment?.kind} />
+                      <div className="min-w-0">
+                        <Link className="font-semibold hover:text-emerald" href={`/teacher/work/${work.id}`}>
+                          {assessment?.title}
+                        </Link>
+                        <p className="text-xs text-muted-foreground">
+                          {assessment?.kind} · opens {formatDay(work.opensAt)}
+                        </p>
+                      </div>
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <span className="inline-flex items-center gap-2">
+                      <span className="inline-flex size-7 items-center justify-center rounded-lg bg-secondary text-[11px] font-bold text-emerald">
+                        {(room?.name ?? "").slice(0, 2)}
                       </span>
-                    </TableCell>
-                  </TableRow>
-                )
-              })}
+                      <span className="text-sm">{whole ? room?.name : `${work.studentIds.length} students`}</span>
+                    </span>
+                  </TableCell>
+                  <TableCell>
+                    <DueChip dueAt={work.dueAt} now={now} closed={work.status === "Closed"} />
+                  </TableCell>
+                  <TableCell>
+                    <HandInBar handed={handed} total={work.studentIds.length} />
+                  </TableCell>
+                  <TableCell>
+                    <span className="inline-flex flex-wrap items-center gap-1.5">
+                      <StatusBadge status={work.status} />
+                      {waiting ? (
+                        <span className="inline-flex rounded-full bg-ruby px-2.5 py-1 text-xs font-semibold text-white">{waiting} to mark</span>
+                      ) : null}
+                    </span>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    {waiting ? (
+                      <Button render={<Link href={`/teacher/marking/${work.id}`} />} nativeButton={false}>
+                        Mark
+                      </Button>
+                    ) : (
+                      <Button variant="outline" render={<Link href={`/teacher/work/${work.id}`} />} nativeButton={false}>
+                        View
+                      </Button>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))}
             </TableBody>
           </Table>
-        </div>
+        </>
       )}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>

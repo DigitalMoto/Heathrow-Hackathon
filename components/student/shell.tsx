@@ -19,8 +19,8 @@ import { useStudent } from "@/lib/student/store"
 const tabs = [
   { href: "/student", label: "Home", icon: HouseIcon },
   { href: "/student/work", label: "Work", icon: BookOpenIcon },
-  { href: "/student/curriculum", label: "Curriculum", icon: LayoutGridIcon },
-  { href: "/student/boards", label: "Boards", icon: TrophyIcon },
+  { href: "/student/curriculum", label: "Learn", icon: LayoutGridIcon },
+  { href: "/student/boards", label: "Class", icon: TrophyIcon },
   { href: "/student/me", label: "Me", icon: UserIcon },
 ] as const
 
@@ -69,11 +69,11 @@ function DockTab({
 function titleFor(pathname: string, name: string) {
   if (pathname === "/student") return `Home · ${firstName(name)}`
   if (pathname.startsWith("/student/work")) return "Work"
-  if (pathname.startsWith("/student/curriculum")) return "Curriculum"
+  if (pathname.startsWith("/student/curriculum")) return "Learn"
   if (pathname.startsWith("/student/topics")) return "Topic"
-  if (pathname.startsWith("/student/subtopics")) return "Subtopic"
+  if (pathname.startsWith("/student/subtopics")) return "Skill"
   if (pathname.startsWith("/student/lessons")) return "Lesson"
-  if (pathname.startsWith("/student/boards")) return "Boards"
+  if (pathname.startsWith("/student/boards")) return "My class"
   if (pathname.startsWith("/student/me/progress")) return "Progress"
   if (pathname.startsWith("/student/me/achievements")) return "Achievements"
   if (pathname.startsWith("/student/me/settings")) return "Settings"

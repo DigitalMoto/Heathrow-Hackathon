@@ -68,7 +68,7 @@ const nav: NavItem[] = [
     icon: UsersIcon,
     children: [
       { href: "/teacher/classes", label: "Classes" },
-      { href: "/teacher/heatmap", label: "Heatmap" },
+      { href: "/teacher/heatmap", label: "Progress tracker" },
     ],
   },
   {

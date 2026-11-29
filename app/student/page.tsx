@@ -159,7 +159,7 @@ export default function HomePage() {
         ) ? (
           <p>Your teacher will set your first work soon.</p>
         ) : (
-          <NextCards cards={cards} young={young} onOpen={open} />
+          <NextCards cards={cards} young={young} onOpen={open} dueAtOf={(card) => (card.kind === "Due work" ? student.data.assignments.find((item) => item.id === card.key)?.dueAt : undefined)} />
         )}
       </section>
       <aside>

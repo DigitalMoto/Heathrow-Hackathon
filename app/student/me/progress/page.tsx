@@ -38,7 +38,7 @@ export default function ProgressPage() {
         <EightStar className="absolute -top-10 -right-10 size-36 text-gold/20" />
         <div className="relative flex flex-col gap-4">
           <div>
-            <p className="text-sm font-medium text-emerald">Your mastery map</p>
+            <p className="text-sm font-medium text-emerald">Your skills map</p>
             <p className="font-heading text-3xl leading-tight tabular-nums">
               {strong} of {planned.length} skills strong
             </p>

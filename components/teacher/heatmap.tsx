@@ -107,7 +107,7 @@ export function Heatmap({
       )
     : ordered
 
-  if (!students.length) return <p className="text-sm">Add students to see the heatmap.</p>
+  if (!students.length) return <p className="text-sm">Add students to see their progress.</p>
   if (!columns.length) return <p className="text-sm">Nothing is open here yet. Open subtopics in the Scheme tab.</p>
 
   return (
@@ -299,7 +299,7 @@ function Trace({
       ) : null}
       <div className="flex flex-wrap gap-2">
         <Button className="h-11" render={<Link href={`/teacher/students/${studentId}`} />} nativeButton={false}>
-          Open curriculum
+          View student
         </Button>
         <Button variant="outline" className="h-11" render={<Link href={`/teacher/work?class=${classId}&student=${studentId}`} />} nativeButton={false}>
           Set work for {student?.displayName}

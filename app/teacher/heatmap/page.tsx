@@ -32,7 +32,7 @@ export default function ClassesHeatmapPage() {
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-heading text-[1.75rem] leading-none">Heatmap</h1>
+          <h1 className="font-heading text-[1.75rem] leading-none">Progress tracker</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Average mastery for each class{subject ? ` in ${subject.name}, by topic` : ", by subject"}. Select a cell to open that class.
             {subject ? "" : " Select a subject to see its topics."}

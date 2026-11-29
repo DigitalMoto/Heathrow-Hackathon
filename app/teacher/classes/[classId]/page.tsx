@@ -4,8 +4,10 @@ import Link from "next/link"
 import { useParams, useRouter, useSearchParams } from "next/navigation"
 import { Suspense, useState } from "react"
 import { toast } from "sonner"
+import { ChevronDownIcon, ListChecksIcon, MonitorIcon, PrinterIcon } from "lucide-react"
 
-import { Meta, Pill } from "@/components/meta"
+import { Meta } from "@/components/meta"
+import { subjectTone } from "@/components/student/bits"
 import { Heatmap } from "@/components/teacher/heatmap"
 import { EmptyState, ErrorState } from "@/components/teacher/states"
 import { Badge } from "@/components/ui/badge"
@@ -70,19 +72,45 @@ function ClassPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <h1 className="font-heading text-[1.75rem] leading-none">{room.name}</h1>
-        <Meta className="mt-2" parts={[room.level, room.audience, sessionsLabel(room.sessions), teachers]} />
-        <Button variant="outline" className="h-11 w-fit" render={<Link href={`/teacher/reports/${room.id}`} />} nativeButton={false}>Print reports</Button>
-      </div>
+      <section className="relative overflow-hidden rounded-2xl border border-border/70 bg-card p-5 elevation">
+        <div aria-hidden className="pattern-girih-light absolute inset-0" />
+        <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex min-w-0 items-center gap-4">
+            <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-deep font-heading text-lg text-gold">
+              {room.name.slice(0, 2)}
+            </span>
+            <div className="min-w-0">
+              <h1 className="font-heading text-[1.75rem] leading-none">{room.name}</h1>
+              <Meta className="mt-2" parts={[room.level, room.audience, sessionsLabel(room.sessions), teachers, `${students.length} students`]} />
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" render={<Link href={`/teacher/classes/${room.id}/screen`} />} nativeButton={false}>
+              <MonitorIcon data-icon="inline-start" />
+              Class screen
+            </Button>
+            <Button variant="outline" render={<Link href={`/teacher/reports/${room.id}`} />} nativeButton={false}>
+              <PrinterIcon data-icon="inline-start" />
+              Print reports
+            </Button>
+          </div>
+        </div>
+      </section>
       <Tabs
         value={tab}
         onValueChange={(value) => router.replace(`/teacher/classes/${room.id}?tab=${value}`)}
       >
         <TabsList>
-          {["Students", "Heatmap", "Scheme", "Work", "Board", "Attendance"].map((label) => (
-            <TabsTrigger key={label} value={label.toLowerCase()}>
-              {label}
+          {[
+            { value: "students", label: "Students" },
+            { value: "heatmap", label: "Progress" },
+            { value: "scheme", label: "Scheme of work" },
+            { value: "work", label: "Work" },
+            { value: "board", label: "Class board" },
+            { value: "attendance", label: "Attendance" },
+          ].map((item) => (
+            <TabsTrigger key={item.value} value={item.value}>
+              {item.label}
             </TabsTrigger>
           ))}
         </TabsList>
@@ -93,7 +121,6 @@ function ClassPage() {
         <TabsContent value="board"><BoardTab classId={room.id} /></TabsContent>
         <TabsContent value="attendance"><AttendanceTab classId={room.id} /></TabsContent>
       </Tabs>
-      <p className="text-xs text-muted-foreground">{students.length} students</p>
     </div>
   )
 }
@@ -145,7 +172,7 @@ function StudentsTab({ classId }: { classId: string }) {
                             if (result.ok && result.pin) setCard({ code: school?.code ?? "", username: student.username, pin: result.pin })
                           }}>Reset PIN</DropdownMenuItem>
                           <DropdownMenuItem onClick={() => toast("Edit the display name from the student page.")}>Edit</DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => { teacher.auditView(student.id); router.push(`/teacher/students/${student.id}`) }}>Open curriculum</DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => { teacher.auditView(student.id); router.push(`/teacher/students/${student.id}`) }}>View student</DropdownMenuItem>
                           {teacher.staff?.role === "SchoolAdmin" ? (
                             <DropdownMenuItem onClick={() => {
                               const next = teacher.allClasses.find((item) => item.id !== classId)
@@ -285,60 +312,144 @@ function SchemeTab({ classId }: { classId: string }) {
   const [confirm, setConfirm] = useState<{ subtopicId: string; name: string; also: string[]; closing: boolean } | null>(null)
   const openCount = openSubtopics(teacher.data, classId).length
   const room = teacher.data.classes.find((item) => item.id === classId)
+  const isOpen = (subtopicId: string) =>
+    teacher.data.scheme.some((row) => row.classId === classId && row.subtopicId === subtopicId && row.open)
+  const total = tree.reduce((sum, subject) => sum + subject.topics.reduce((count, topic) => count + topic.subtopics.length, 0), 0)
+  const pct = total ? Math.round((openCount / total) * 100) : 0
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-3">
-        <Switch checked={openOnly} onCheckedChange={setOpenOnly} />
-        <span className="text-sm">Show open only</span>
-      </div>
-      {openCount === 0 ? <p className="text-sm">Nothing is open for Class {room?.name} yet.</p> : null}
-      {tree.map((subject) => (
-        <div key={subject.id} className="flex flex-col gap-2">
-          <h2 className="text-sm font-medium">{subject.name}</h2>
-          {subject.topics.map((topic) => (
-            <div key={topic.id} className="flex flex-col gap-2 rounded-xl border p-3">
-              <div className="flex items-center justify-between gap-2">
-                <p className="font-medium">{topic.name}</p>
-                <Button variant="outline" className="h-11" onClick={() => {
-                  topic.subtopics.forEach((item) => teacher.saveSubtopicOpen(classId, item.id, true))
-                  toast.success(`Opened ${topic.name}`)
-                }}>Open all</Button>
-              </div>
-              {topic.subtopics
-                .filter((item) => !openOnly || teacher.data.scheme.some((row) => row.classId === classId && row.subtopicId === item.id && row.open))
-                .map((item) => {
-                  const row = teacher.data.scheme.find((entry) => entry.classId === classId && entry.subtopicId === item.id)
-                  const exceptions = teacher.data.exceptions.filter((entry) => entry.subtopicId === item.id && studentsInClass(teacher, classId, entry.studentId))
-                  return (
-                    <div key={item.id} className="flex flex-wrap items-center gap-3">
-                      <span className="text-sm">{item.name}</span>
-                      {item.arabicName ? <span lang="ar" dir="rtl" className="font-arabic">{item.arabicName}</span> : null}
-                      <Switch
-                        checked={!!row?.open}
-                        onCheckedChange={(checked) => {
-                          if (!checked) {
-                            setConfirm({ subtopicId: item.id, name: item.name, also: [], closing: true })
-                            return
-                          }
-                          const closed = prerequisitesClosed(teacher.data, classId, item)
-                          if (closed.length) {
-                            setConfirm({ subtopicId: item.id, name: item.name, also: closed, closing: false })
-                            return
-                          }
-                          teacher.saveSubtopicOpen(classId, item.id, true)
-                        }}
-                      />
-                      {row?.open ? <Pill>Open</Pill> : <Pill>Closed</Pill>}
-                      {row?.openedAt ? <Pill>{formatDay(row.openedAt)}</Pill> : null}
-                      {exceptions.length ? <Badge>Exceptions ({exceptions.length})</Badge> : null}
-                    </div>
-                  )
-                })}
+    <div className="flex flex-col gap-4">
+      <section className="flex flex-col gap-4 rounded-2xl border border-border/70 bg-card p-5 elevation">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-emerald/10 text-emerald">
+              <ListChecksIcon className="size-6" aria-hidden />
+            </span>
+            <div>
+              <p className="font-heading text-xl leading-tight tabular-nums">
+                {openCount} of {total} subtopics open
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Students in {room?.name} only practise subtopics that are open. Closing one keeps their results.
+              </p>
             </div>
-          ))}
+          </div>
+          <label className="flex w-fit shrink-0 items-center gap-2.5 rounded-full border border-border bg-background px-3.5 py-2 text-sm font-medium">
+            <Switch checked={openOnly} onCheckedChange={setOpenOnly} />
+            Show open only
+          </label>
         </div>
-      ))}
+        <div className="h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Subtopics open">
+          <div className="h-full rounded-full bg-gradient-to-r from-emerald to-turquoise" style={{ width: `${Math.max(pct, openCount ? 2 : 0)}%` }} />
+        </div>
+      </section>
+      {openCount === 0 ? (
+        <p className="rounded-xl border border-dashed border-gold/60 bg-gold-soft/60 px-4 py-3 text-sm text-gold-ink">
+          Nothing is open for Class {room?.name} yet. Open the topics you are teaching so students can practise them.
+        </p>
+      ) : null}
+      {tree.map((subject, index) => {
+        const subtopics = subject.topics.flatMap((topic) => topic.subtopics)
+        const opened = subtopics.filter((item) => isOpen(item.id)).length
+        if (openOnly && opened === 0) return null
+        return (
+          <details key={subject.id} open={opened > 0 || index === 0} className="group rounded-2xl border border-border/70 bg-card elevation">
+            <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
+              <span className="flex items-center gap-3">
+                <span className={`rounded-full px-3 py-1 text-sm font-semibold ${subjectTone(subject.name)}`}>{subject.name}</span>
+                <span className="text-sm text-muted-foreground">
+                  {subject.topics.length} {subject.topics.length === 1 ? "topic" : "topics"}
+                </span>
+              </span>
+              <span className="flex items-center gap-3">
+                <span className="hidden h-2 w-28 overflow-hidden rounded-full bg-muted sm:block" aria-hidden>
+                  <span className="block h-full rounded-full bg-emerald" style={{ width: `${subtopics.length ? (opened / subtopics.length) * 100 : 0}%` }} />
+                </span>
+                <span className="text-sm font-semibold tabular-nums">
+                  {opened} of {subtopics.length} open
+                </span>
+                <ChevronDownIcon className="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180" aria-hidden />
+              </span>
+            </summary>
+            <div className="flex flex-col gap-3 border-t border-border/60 p-4">
+              {subject.topics.map((topic) => {
+                const shown = topic.subtopics.filter((item) => !openOnly || isOpen(item.id))
+                if (!shown.length) return null
+                const topicOpen = topic.subtopics.filter((item) => isOpen(item.id)).length
+                const allOpen = topicOpen === topic.subtopics.length
+                return (
+                  <div key={topic.id} className="overflow-hidden rounded-xl border border-border/70">
+                    <div className="flex items-center justify-between gap-3 bg-secondary/60 px-4 py-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-base font-semibold text-emerald-deep">{topic.name}</p>
+                        <p className="text-xs text-muted-foreground tabular-nums">
+                          {topicOpen} of {topic.subtopics.length} open
+                        </p>
+                      </div>
+                      <Button
+                        variant={allOpen ? "secondary" : "outline"}
+                        className="shrink-0"
+                        disabled={allOpen}
+                        onClick={() => {
+                          topic.subtopics.forEach((item) => teacher.saveSubtopicOpen(classId, item.id, true))
+                          toast.success(`Opened ${topic.name}`)
+                        }}
+                      >
+                        {allOpen ? "All open" : "Open all"}
+                      </Button>
+                    </div>
+                    <ul className="divide-y divide-border/50">
+                      {shown.map((item) => {
+                        const row = teacher.data.scheme.find((entry) => entry.classId === classId && entry.subtopicId === item.id)
+                        const exceptions = teacher.data.exceptions.filter((entry) => entry.subtopicId === item.id && studentsInClass(teacher, classId, entry.studentId))
+                        const on = Boolean(row?.open)
+                        return (
+                          <li key={item.id} className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5 ${on ? "bg-emerald/[0.04]" : ""}`}>
+                            <span className={`size-2.5 rounded-full ${on ? "bg-emerald ring-3 ring-emerald/15" : "bg-border"}`} aria-hidden />
+                            <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                              <span className={`text-sm ${on ? "font-semibold text-foreground" : "text-secondary-foreground"}`}>{item.name}</span>
+                              {item.arabicName ? (
+                                <span lang="ar" dir="rtl" className="font-arabic text-base text-emerald">
+                                  {item.arabicName}
+                                </span>
+                              ) : null}
+                              {on && row?.openedAt ? <span className="text-xs text-muted-foreground">Opened {formatDay(row.openedAt)}</span> : null}
+                              {exceptions.length ? (
+                                <span className="rounded-full bg-gold-soft px-2 py-0.5 text-xs font-semibold text-gold-ink">Exceptions ({exceptions.length})</span>
+                              ) : null}
+                            </div>
+                            <div className="flex items-center gap-2.5">
+                              <span className={`hidden w-12 text-right text-xs font-semibold sm:inline ${on ? "text-emerald" : "text-muted-foreground"}`}>
+                                {on ? "Open" : "Closed"}
+                              </span>
+                              <Switch
+                                aria-label={`${item.name}: ${on ? "open" : "closed"} for Class ${room?.name ?? ""}`}
+                                checked={on}
+                                onCheckedChange={(checked) => {
+                                  if (!checked) {
+                                    setConfirm({ subtopicId: item.id, name: item.name, also: [], closing: true })
+                                    return
+                                  }
+                                  const closed = prerequisitesClosed(teacher.data, classId, item)
+                                  if (closed.length) {
+                                    setConfirm({ subtopicId: item.id, name: item.name, also: closed, closing: false })
+                                    return
+                                  }
+                                  teacher.saveSubtopicOpen(classId, item.id, true)
+                                }}
+                              />
+                            </div>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </div>
+                )
+              })}
+            </div>
+          </details>
+        )
+      })}
       <Dialog open={!!confirm} onOpenChange={(value) => !value && setConfirm(null)}>
         <DialogContent>
           <DialogHeader>
@@ -346,7 +457,7 @@ function SchemeTab({ classId }: { classId: string }) {
           </DialogHeader>
           <p className="text-sm">
             {confirm?.closing
-              ? `Close ${confirm.name} for Class ${room?.name}? ${confirm.name} will not be offered as a New card. Results so far stay.`
+              ? `Close ${confirm.name} for Class ${room?.name}? Students will stop getting new practice on it. Their results so far stay.`
               : `${confirm?.name} needs a subtopic which is not open. Open both?`}
           </p>
           <DialogFooter>

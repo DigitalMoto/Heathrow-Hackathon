@@ -15,7 +15,7 @@ export default function SubjectPage() {
   const person = student.data.students.find((item) => item.id === student.session?.studentId)
   if (!person) return null
   const subject = subjectTree(student.data, person.schoolId).find((item) => item.id === params.subjectId)
-  if (!subject) return <p>This subject is not on your curriculum.</p>
+  if (!subject) return <p>This subject is not in your lessons.</p>
   return (
     <div className="flex flex-col gap-3">
       <h2 className="text-xl font-medium">{subject.name}</h2>

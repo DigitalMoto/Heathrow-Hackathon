@@ -533,15 +533,83 @@ function supportLine(card: NextCard, young: boolean) {
   return line.endsWith(".") ? line : `${line}.`
 }
 
+const LONDON = "Europe/London"
+const DAY_MS = 24 * 60 * 60 * 1000
+
+function londonDay(date: Date) {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: LONDON, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date)
+  const get = (type: string) => Number(parts.find((part) => part.type === type)?.value ?? 0)
+  return Date.UTC(get("year"), get("month") - 1, get("day"))
+}
+
+/** How urgent a due date is, in calendar days (UK time). */
+export function dueState(dueAt: string, now: number) {
+  const due = new Date(dueAt)
+  const gap = Math.round((londonDay(due) - londonDay(new Date(now))) / DAY_MS)
+  const late = due.getTime() < now
+  const tone: "late" | "soon" | "calm" = late ? "late" : gap <= 3 ? "soon" : "calm"
+  const headline = late
+    ? gap >= 0
+      ? "Late · was due earlier today"
+      : gap === -1
+        ? "Late · was due yesterday"
+        : `Late · was due ${-gap} days ago`
+    : gap === 0
+      ? "Due today"
+      : gap === 1
+        ? "Due tomorrow"
+        : `Due in ${gap} days`
+  return { tone, headline, gap, late }
+}
+
+const dueTones = {
+  late: { box: "bg-ruby/[0.07] ring-1 ring-ruby/20", strip: "bg-ruby", text: "text-ruby" },
+  soon: { box: "bg-gold-soft/70 ring-1 ring-gold/30", strip: "bg-gold", text: "text-gold-ink" },
+  calm: { box: "bg-secondary/70 ring-1 ring-emerald/15", strip: "bg-emerald", text: "text-emerald" },
+  done: { box: "bg-muted/60 ring-1 ring-border", strip: "bg-secondary-foreground", text: "text-secondary-foreground" },
+}
+
+/** Calendar tile + countdown + exact day and time. */
+export function DueBlock({ dueAt, now, done }: { dueAt: string; now: number; done?: boolean }) {
+  const due = new Date(dueAt)
+  const state = dueState(dueAt, now)
+  const tone = done ? dueTones.done : dueTones[state.tone]
+  const month = new Intl.DateTimeFormat("en-GB", { timeZone: LONDON, month: "short" }).format(due)
+  const day = new Intl.DateTimeFormat("en-GB", { timeZone: LONDON, day: "numeric" }).format(due)
+  const long = new Intl.DateTimeFormat("en-GB", { timeZone: LONDON, weekday: "long", day: "numeric", month: "long" }).format(due)
+  const time = new Intl.DateTimeFormat("en-GB", { timeZone: LONDON, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(due)
+  return (
+    <div className={cn("flex items-center gap-3 rounded-xl p-2 pe-3", tone.box)}>
+      <span className="flex w-12 shrink-0 flex-col overflow-hidden rounded-lg bg-white text-center shadow-[0_1px_2px_rgba(0,0,0,0.08)] ring-1 ring-black/5" aria-hidden>
+        <span className={cn("py-0.5 text-[10px] font-bold tracking-wider text-white uppercase", tone.strip)}>{month}</span>
+        <span className="py-1 font-heading text-xl leading-none text-foreground tabular-nums">{day}</span>
+      </span>
+      <div className="min-w-0">
+        <p className={cn("text-sm font-bold", tone.text)}>{done ? `Was due ${long}` : state.headline}</p>
+        <p className="mt-0.5 flex items-center gap-1 text-xs text-secondary-foreground">
+          <ClockIcon className="size-3" aria-hidden />
+          {done ? `by ${time}` : `${long} · by ${time}`}
+        </p>
+      </div>
+      {!done && state.late ? (
+        <span className="ms-auto hidden shrink-0 rounded-full bg-white/85 px-2 py-0.5 text-[11px] font-semibold text-ruby sm:inline">Still counts</span>
+      ) : null}
+    </div>
+  )
+}
+
 export function NextCards({
   cards,
   young,
   onOpen,
+  dueAtOf,
 }: {
   cards: NextCard[]
   young: boolean
   onOpen: (card: NextCard) => void
+  dueAtOf?: (card: NextCard) => string | undefined
 }) {
+  const [now] = useState(() => Date.now())
   if (!cards.length) return <p className="text-base">All done for now.</p>
   return (
     <div className="flex flex-col gap-3">
@@ -552,13 +620,14 @@ export function NextCards({
           card.kind === "Due work"
             ? "Due"
             : card.kind === "Focus point"
-              ? "Focus"
+              ? "From your teacher"
               : card.kind
         const overdue = card.due === "Late"
         const when =
           !overdue && card.due ? card.due.replace(/^Due /, "") : undefined
         const [subject, ...rest] = card.where.split(" · ").filter(Boolean)
         const topic = rest.join(" · ")
+        const dueAt = dueAtOf?.(card)
         return (
           <Surface
             key={card.key}
@@ -602,11 +671,15 @@ export function NextCards({
                     ) : null}
                   </div>
                 ) : null}
-                <CardFact
-                  label={eyebrow}
-                  value={when}
-                  status={overdue ? <Pill tone="accent">Late</Pill> : undefined}
-                />
+                {dueAt ? (
+                  <DueBlock dueAt={dueAt} now={now} />
+                ) : (
+                  <CardFact
+                    label={eyebrow}
+                    value={when}
+                    status={overdue ? <Pill tone="accent">Late</Pill> : undefined}
+                  />
+                )}
                 {detail ? <p className="text-sm">{detail}</p> : null}
               </div>
             </div>

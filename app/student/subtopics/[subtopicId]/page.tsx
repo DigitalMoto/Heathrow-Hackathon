@@ -15,7 +15,7 @@ export default function SubtopicPage() {
   const person = student.data.students.find((item) => item.id === student.session?.studentId)
   if (!person) return null
   const subtopic = student.data.subtopics.find((item) => item.id === params.subtopicId)
-  if (!subtopic) return <p>This part is not on your curriculum.</p>
+  if (!subtopic) return <p>This skill is not in your lessons.</p>
   const row = studentProgress(student.data, person.id, subtopic.id)
   const band = !row || row.evidenceCount === 0 ? "Not started" : bandOfMean(row.mastery)
   const lessons = student.data.lessons.filter((item) => item.subtopicIds.includes(subtopic.id) && item.review.status === "Approved" && !item.archived)

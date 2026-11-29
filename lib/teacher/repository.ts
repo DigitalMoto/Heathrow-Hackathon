@@ -1,6 +1,7 @@
 import "server-only"
 
 import { ensureStudentStats } from "@/lib/learning/xp"
+import { ensureDemoShowcase } from "@/lib/seed/demo-showcase"
 import { ensureOakCurriculum } from "@/lib/seed/ensure-oak-curriculum"
 import { RECITE_SUBJECT_IDS } from "@/lib/seed/recite-curriculum"
 import { createSeed } from "@/lib/teacher/seed"
@@ -29,11 +30,13 @@ export async function loadTeacherData(): Promise<{ data: Data; version: number }
 
   const payload = row.payload as Data
   const merged = ensureOakCurriculum(payload)
-  const withStats = ensureStudentStats({
+  // Adds the showcase demo records that are missing; never changes existing ones.
+  const showcase = ensureDemoShowcase({
     ...merged,
     xpEntries: merged.xpEntries ?? [],
     studentStats: merged.studentStats ?? [],
   })
+  const withStats = ensureStudentStats(showcase.data)
   const version = Number(row.version ?? 1)
   const hadLegacyFiqh = payload.subjects.some((item) => item.id === "subject-fiqh")
   const hadRecite = payload.subjects.some((item) => RECITE_SUBJECT_IDS.has(item.id))
@@ -45,7 +48,8 @@ export async function loadTeacherData(): Promise<{ data: Data; version: number }
     hadLegacyFiqh ||
     !hadRecite ||
     !hadOak ||
-    (!hadOakQuiz && merged.questions.some((item) => item.id.startsWith("q-oak-exit")))
+    (!hadOakQuiz && merged.questions.some((item) => item.id.startsWith("q-oak-exit"))) ||
+    showcase.added
   if (needsPersist) {
     const nextVersion = await saveTeacherData(withStats, version)
     return { data: withStats, version: nextVersion }
