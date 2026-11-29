@@ -49,6 +49,7 @@ import {
   sessionsLabel,
   subjectTree,
 } from "@/lib/teacher/read"
+import { studentStrengthSummary } from "@/lib/teacher/student-strengths"
 import { useTeacher } from "@/lib/teacher/store"
 import type { AgeBand, AttendanceStatus, BoardMode } from "@/lib/teacher/types"
 
@@ -144,6 +145,8 @@ function StudentsTab({ classId }: { classId: string }) {
             <TableHeader>
               <TableRow>
                 <TableHead>Student</TableHead>
+                <TableHead>Strong in</TableHead>
+                <TableHead>Needs work</TableHead>
                 <TableHead>Username</TableHead>
                 <TableHead>Age band</TableHead>
                 <TableHead>Last active</TableHead>
@@ -152,11 +155,17 @@ function StudentsTab({ classId }: { classId: string }) {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {students.map((student) => (
+              {students.map((student) => {
+                const strengths = studentStrengthSummary(teacher.data, student.id, student.schoolId)
+                return (
                 <TableRow key={student.id}>
                   <TableCell>
-                    {student.displayName}
+                    <Link className="font-medium underline" href={`/teacher/students/${student.id}?tab=strengths`}>
+                      {student.displayName}
+                    </Link>
                   </TableCell>
+                  <TableCell>{strengths.strongIn ?? "—"}</TableCell>
+                  <TableCell>{strengths.needsWork && strengths.needsWork !== strengths.strongIn ? strengths.needsWork : "—"}</TableCell>
                   <TableCell>{student.username}</TableCell>
                   <TableCell>{student.ageBand}</TableCell>
                   <TableCell>{student.lastActive ? formatDay(student.lastActive) : "—"}</TableCell>
@@ -172,7 +181,8 @@ function StudentsTab({ classId }: { classId: string }) {
                             if (result.ok && result.pin) setCard({ code: school?.code ?? "", username: student.username, pin: result.pin })
                           }}>Reset PIN</DropdownMenuItem>
                           <DropdownMenuItem onClick={() => toast("Edit the display name from the student page.")}>Edit</DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => { teacher.auditView(student.id); router.push(`/teacher/students/${student.id}`) }}>View student</DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => { teacher.auditView(student.id); router.push(`/teacher/students/${student.id}?tab=strengths`) }}>Strengths profile</DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => { teacher.auditView(student.id); router.push(`/teacher/students/${student.id}`) }}>Full student page</DropdownMenuItem>
                           {teacher.staff?.role === "SchoolAdmin" ? (
                             <DropdownMenuItem onClick={() => {
                               const next = teacher.allClasses.find((item) => item.id !== classId)
@@ -190,7 +200,7 @@ function StudentsTab({ classId }: { classId: string }) {
                     </DropdownMenu>
                   </TableCell>
                 </TableRow>
-              ))}
+              )})}
             </TableBody>
           </Table>
         </div>

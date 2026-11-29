@@ -1,6 +1,6 @@
 "use client"
 
-import { useParams } from "next/navigation"
+import { useParams, useSearchParams } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 
@@ -20,12 +20,16 @@ import {
   type LessonPreferenceId,
 } from "@/lib/learning/lesson-customisation"
 import { formatDay, ratingWord } from "@/lib/teacher/format"
+import { StudentStrengthsPanel } from "@/components/teacher/student-strengths-panel"
+import { studentStrengthSummary } from "@/lib/teacher/student-strengths"
 import { staffName, studentProgress, subjectTree } from "@/lib/teacher/read"
 import { useTeacher } from "@/lib/teacher/store"
 
 export default function StudentPage() {
   const params = useParams<{ studentId: string }>()
+  const search = useSearchParams()
   const teacher = useTeacher()
+  const tabFromUrl = search.get("tab")
   const student = teacher.data.students.find((item) => item.id === params.studentId)
   const [studentWords, setStudentWords] = useState(false)
   const [note, setNote] = useState("Listen for the nasal sound")
@@ -56,6 +60,11 @@ export default function StudentPage() {
   const work = teacher.data.assignments.filter((item) => item.studentIds.includes(student.id))
   const marks = teacher.data.recitation.filter((item) => item.studentId === student.id)
   const plan = teacher.data.hifzPlans.find((item) => item.studentId === student.id)
+  const strengthHint = studentStrengthSummary(teacher.data, student.id, student.schoolId)
+  const defaultTab =
+    tabFromUrl && ["strengths", "curriculum", "learning", "next-up", "focus-points", "work", "recitation", "placement"].includes(tabFromUrl)
+      ? tabFromUrl
+      : "strengths"
 
   return (
     <div className="flex flex-col gap-4">
@@ -64,13 +73,33 @@ export default function StudentPage() {
         <p className="mt-1 font-sans text-sm text-muted-foreground">
           {[room?.name, `Band ${student.ageBand}`, room?.level, `Streak ${student.streak}`, student.status, student.lastActive ? `Last active ${formatDay(student.lastActive)}` : null].filter(Boolean).join(" · ")}
         </p>
+        {strengthHint.strongIn ? (
+          <p className="mt-2 text-sm text-muted-foreground">
+            Strong in <span className="font-medium text-foreground">{strengthHint.strongIn}</span>
+            {strengthHint.needsWork && strengthHint.needsWork !== strengthHint.strongIn ? (
+              <>
+                {" "}
+                · needs more time on{" "}
+                <span className="font-medium text-foreground">{strengthHint.needsWork}</span>
+              </>
+            ) : null}
+          </p>
+        ) : null}
       </div>
-      <Tabs defaultValue="curriculum">
+      <Tabs defaultValue={defaultTab}>
         <TabsList>
-          {["Curriculum", "Learning", "Next up", "Focus points", "Work", "Recitation", "Placement"].map((label) => (
+          {["Strengths", "Curriculum", "Learning", "Next up", "Focus points", "Work", "Recitation", "Placement"].map((label) => (
             <TabsTrigger key={label} value={label.toLowerCase().replace(" ", "-")}>{label}</TabsTrigger>
           ))}
         </TabsList>
+        <TabsContent value="strengths">
+          <StudentStrengthsPanel
+            data={teacher.data}
+            studentId={student.id}
+            schoolId={student.schoolId}
+            classId={student.classId}
+          />
+        </TabsContent>
         <TabsContent value="curriculum">
           {progress.length === 0 ? <EmptyState title="No results yet. Set work or mark a recitation to start." /> : (
             <div className="flex flex-col gap-2">

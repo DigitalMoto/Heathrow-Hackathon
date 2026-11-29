@@ -136,7 +136,7 @@ const plans: Plan[] = [
 ]
 
 /** Extra subjects for the existing class 3A, so Amina and her classmates have a fuller map. */
-const class3aSubjects = ["Aqidah", "Seerah", "Worship and practice"]
+const class3aSubjects = ["Tajweed", "Aqidah", "Seerah", "Worship and practice"]
 
 const surahs = [
   "Surah Al-Asr, ayah 1 to 3",
@@ -403,9 +403,12 @@ export function buildShowcase(data: Data): Built {
         const key = `${student.id}-${subtopic.id}`
         const late = index >= subtopics.length - 2
         if (rand(`${key}-covered`) > (late ? 0.55 : 0.95)) return
+        const topic = data.topics.find((item) => item.id === subtopic.topicId)
+        const subject = topic ? data.subjects.find((item) => item.id === topic.subjectId) : undefined
+        const subjectBias = subject ? (rand(`${student.id}-${subject.id}`) - 0.5) * 38 : 0
         const ease = (rand(`${subtopic.id}-ease`) - 0.5) * 16
         const noise = (rand(`${key}-noise`) - 0.5) * 28
-        const mastery = Math.round(clamp(64 + ability + ease + noise - (late ? 10 : 0), 8, 99))
+        const mastery = Math.round(clamp(64 + ability + subjectBias + ease + noise - (late ? 10 : 0), 8, 99))
         const evidenceCount = 1 + Math.floor(rand(`${key}-evidence`) * 4)
         const struggling = mastery < 42 && rand(`${key}-struggle`) < 0.6
         const reviewDue = mastery >= 70 && rand(`${key}-review`) < 0.3
