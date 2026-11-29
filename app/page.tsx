@@ -95,7 +95,7 @@ export default function HomePage() {
               means lesson
             </p>
             <h2 className={`${backdrop.rise} text-4xl leading-[1.08] font-extrabold text-white sm:text-5xl xl:text-6xl`} style={{ animationDelay: "0.25s" }}>
-              Learn the Qur&apos;an with <span className={landing.shine}>joy</span>.
+              Learn the deen with <span className={landing.shine}>joy</span>.
               <br />
               Teach with <span className={landing.shine}>clarity</span>.
             </h2>
